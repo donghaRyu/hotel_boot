@@ -1,0 +1,190 @@
+@charset "UTF-8";
+div.allCheck{
+	width: 200px;
+    float: right;
+}
+div.notice-wrap{
+	margin: 0 auto;
+	height: 550px;
+}
+div.notice-wrap div.notice-room-info-allcheck-wrap{
+	width: 25%;
+	display: inline-block;
+	text-align: right;
+	float: left;
+	height: 30px;
+}
+div.notice-wrap div.notice-room-info-allcheck-wrap select.roomBuildingTypeId{
+	height: 26px;
+    width: 100px;
+    position: absolute;
+    padding: 1px;
+    font-size: 15px;
+}
+div.notice-wrap div.notice-room-info-allcheck-wrap label{
+	font-weight: bold;
+}
+div.notice-wrap div.notice-room-info-discription-wrap{
+	width: 69%;
+	float: right;
+	height: 30px;
+}
+div.notice-wrap div.notice-room-info-discription-wrap p{
+	padding: 0;
+	margin: 0;
+	height: 25px;
+}
+div.notice-wrap div.notice-room-list-div{
+	border: 1px solid #dee2e6;
+    height: 90%;
+    width: 25%;
+    float: left;
+    background-color: #f3f3f3;
+	overflow-y: auto;
+    /* padding: 10%; */
+}
+div.room-list{
+	border-bottom: 1px solid #dee2e6;
+	padding: 10px;
+}
+div.notice-wrap div.notice-room-list-div div.room-list-header{
+	height: 30px;
+}
+div.notice-wrap div.notice-room-list-div div.room-list-header strong{
+	height: 25px;
+	display: inline-block;
+	vertical-align: middle;
+	float: left;
+	color: #217fb7;
+	font-size: 20px;
+}
+div.notice-wrap div.notice-room-list-div div.room-list-header div.room-list-checkbox-wrap{
+	height:25px;
+	display: inline-block;
+	vertical-align: middle;
+	float: right;
+}
+div.notice-wrap div.notice-room-list-div div.room-list-header div.room-list-checkbox-wrap label{
+	font-weight: 700;
+}
+
+
+div.notice-wrap div.notice-room-list-div div.room-list-body{
+	width: 100%;
+    display: table;
+    background-color: #fff;
+    box-shadow: 2px 2px 2px;
+    margin-bottom: 10px
+}
+
+div.notice-wrap div.notice-room-list-div div.room-list-body ul.room-list-body-ul{
+	padding: 0;
+	margin: 0;
+	width: 100%;
+	display: table-row;
+}
+
+div.notice-wrap div.notice-room-list-div div.room-list-body ul.room-list-body-ul li.room-list-body-li{
+	list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 50%;
+    display: inline-table;
+    padding: 4px;
+    border: 1px solid #dee2e6;
+    cursor: pointer;
+    /* box-shadow: 2px 2px 2px; */
+}
+div.notice-wrap div.notice-room-list-div div.room-list-body ul.room-list-body-ul li.selected{
+	background-color: cornflowerblue;
+	color: #fff;
+}
+div.notice-wrap div.notice-room-list-div div.room-list-body ul.room-list-body-ul li.room-list-body-li label{
+	width: 100%;
+	text-align: right;
+	cursor: pointer;
+	font-weight: 500;
+}
+div.notice-wrap div.notice-write-div{
+    height: 90%;
+	width: 69%;
+	float: right;
+}
+
+div.notice-wirte-nomal-div{
+	width: 100%;
+}
+div.notice-wirte-nomal-div div.notice-wirte-nomal-wrap{
+	width: 100%;
+}
+div.notice-wirte-nomal-div div.notice-wirte-nomal-wrap div.notice-wirte-nomal-title{
+	width: 100%;
+	height: 45px;
+	background-color: #f3f3f3;
+	text-align: center;
+	display:table;
+}
+div.notice-wirte-nomal-div div.notice-wirte-nomal-wrap div.notice-wirte-nomal-title span{
+	display:table-cell;
+ 	vertical-align:middle;
+ 	font-weight: 700;
+}
+div.notice-wirte-nomal-div div.notice-wirte-nomal-wrap textarea.notice-wirte-nomal-textarea{
+	width: 100%;
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+div.notice-wirte-nomal-div div.notice-wirte-nomal-wrap button{
+	width: 100%;
+	margin-bottom: 20px;
+	font-weight: bold;
+}
+div.notice-wirte-nomal-div div.notice-wirte-nomal-wrap div.notice-wirte-nomal-title button{
+	width: 100%;
+	margin-bottom: 20px;
+	font-weight: bold;
+	height: 100%;
+}
+div.notice-wirte-emergency-div{
+	width: 100%;
+}
+div.notice-wirte-emergency-div div.notice-wirte-emergency-wrap{
+	width: 100%;
+}
+div.notice-wirte-emergency-div div.notice-wirte-emergency-wrap div.notice-wirte-emergency-title{
+	width: 100%;
+	height: 55px;
+	background-color: #f3f3f3;
+	text-align: center;
+	display:table;
+}
+div.notice-wirte-emergency-div div.notice-wirte-emergency-wrap div.notice-wirte-emergency-title span{
+	display: table-cell;
+	vertical-align: middle;
+	font-weight: 700;
+}
+div.notice-wirte-emergency-div div.notice-wirte-emergency-wrap textarea.notice-wirte-emergency-textarea{
+	width: 100%;
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+div.notice-wirte-emergency-div div.notice-wirte-emergency-wrap button{
+	width: 100%;
+	font-weight: bold;
+}
+div.notice-wirte-emergency-div div.notice-wirte-emergency-wrap div.notice-wirte-emergency-title button{
+	width: 150px;
+	float: right;
+	height: 100%;
+}
+input.notice-message{
+	margin-top: 1px;
+    margin-bottom: 1px;
+}
+div.manageModal{
+	max-width:1000px;
+	font-size: 0.8rem;
+}
+th.notice-radio-th{
+	width:50px;
+}

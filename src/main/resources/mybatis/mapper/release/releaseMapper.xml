@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.release.dao.ReleaseDao">
+
+	<insert id="insertAppRelease" parameterType="releaseVo" statementType="PREPARED" >
+		INSERT INTO APP_RELEASE(
+			APP_RELEASE_VERSION
+			,APP_RELEASE_FILE_REAL_PATH
+			,APP_RELEASE_FILE_TYPE
+			,APP_RELEASE_FILE_NAME
+			,APP_RELEASE_FILE_SIZE
+			,APP_RELEASE_FORCE_FLAG
+			,APP_TYPE_ID
+			,REGISTER_DATE
+			,USE_YN
+			,COMPANY_ID
+		)VALUES(
+			#{appReleaseVersion}
+			,#{appReleaseFileRealPath}
+			,#{appReleaseFileType}
+			,#{appReleaseFileName}
+			,#{appReleaseFileSize}
+			,#{appReleaseForceFlag}
+			,#{appTypeId}
+			,NOW()
+			,#{useYn}
+			,#{companyId}
+		)
+		<selectKey resultType="int" keyProperty="appReleaseId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<update id="updateAppRelease" parameterType="releaseVo" statementType="PREPARED">
+		UPDATE APP_RELEASE
+		SET
+		UPDATE_DATE = NOW()
+		,COMPANY_ID = #{companyId}
+		<if test='appReleaseVersion != null and appReleaseVersion != ""'>
+		,APP_RELEASE_VERSION = #{appReleaseVersion}
+		</if>
+		<if test='appReleaseFileRealPath != null and appReleaseFileRealPath != ""'>
+		,APP_RELEASE_FILE_REAL_PATH = #{appReleaseFileRealPath}
+		</if>
+		<if test='appReleaseFileType != null and appReleaseFileType != ""'>
+		,APP_RELEASE_FILE_TYPE = #{appReleaseFileType}
+		</if>
+		<if test='appReleaseFileName != null and appReleaseFileName != ""'>
+		,APP_RELEASE_FILE_NAME = #{appReleaseFileName}
+		</if>
+		<if test='appReleaseFileSize != null and appReleaseFileSize != ""'>
+		,APP_RELEASE_FILE_SIZE = #{appReleaseFileSize}
+		</if>
+		<if test='appReleaseForceFlag != null and appReleaseForceFlag != ""'>
+		,APP_RELEASE_FORCE_FLAG = #{appReleaseForceFlag}
+		</if>
+		<if test="appTypeId != null and appTypeId != 0">
+		,APP_TYPE_ID = #{appTypeId}
+		</if>
+		<if test="useYn != null and useYn !=''">
+		,USE_YN = #{useYn}
+		</if>
+		WHERE 1=1
+		AND APP_RELEASE_ID = #{appReleaseId}
+	</update>
+
+	<select id="selectAppReleaseListCount" parameterType="releaseVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM APP_RELEASE T1
+		WHERE 1=1
+		<if test='startDate != null and startDate != ""'>
+		AND T1.REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+		AND T1.REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		AND T1.USE_YN = #{useYn}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+		AND T1.APP_RELEASE_VERSION LIKE CONCAT('%', #{searchText}, '%')
+		</if>
+		<if test="companyId != null and companyId != 0">
+		AND T1.COMPANY_ID = #{companyId}
+		</if>
+		<if test="appReleaseFileType != null and appReleaseFileType != ''">
+		AND T1.APP_RELEASE_FILE_TYPE = #{appReleaseFileType}
+		</if>
+		<if test="appReleaseForceFlag != null and appReleaseForceFlag != ''">
+		AND T1.APP_RELEASE_FORCE_FLAG = #{appReleaseForceFlag}
+		</if>
+		<if test="appTypeId != null and appTypeId != 0">
+		AND T1.APP_TYPE_ID = #{appTypeId}
+		</if>
+	</select>
+
+
+	<select id="selectAppReleaseList" parameterType="releaseVo" resultType="releaseVo" statementType="PREPARED">
+		SELECT
+			T1.APP_RELEASE_ID
+			,T1.APP_RELEASE_VERSION
+			,T1.APP_RELEASE_FILE_TYPE
+			,T1.APP_RELEASE_FILE_REAL_PATH
+			,T1.APP_RELEASE_FILE_NAME
+			,T1.APP_RELEASE_FILE_SIZE
+			,T1.APP_RELEASE_FORCE_FLAG
+			,T1.COMPANY_ID
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,T3.COMPANY_NAME
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T4.APP_TYPE_NAME_KO as APP_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T4.APP_TYPE_NAME_KO as APP_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T4.APP_TYPE_NAME_KO as APP_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T4.APP_TYPE_NAME_KO as APP_TYPE_NAME
+				</when>
+				<otherwise>
+					,T4.APP_TYPE_NAME_DEFAULT as APP_TYPE_NAME
+				</otherwise>
+			</choose>
+		FROM (
+			SELECT
+				APP_RELEASE_ID
+				,APP_RELEASE_VERSION
+				,APP_RELEASE_FILE_TYPE
+				,APP_RELEASE_FILE_REAL_PATH
+				,APP_RELEASE_FILE_NAME
+				,APP_RELEASE_FILE_SIZE
+				,APP_RELEASE_FORCE_FLAG
+				,COMPANY_ID
+				,APP_TYPE_ID
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY APP_RELEASE_ID DESC) AS ROWNUM
+			FROM APP_RELEASE
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+			AND APP_RELEASE_VERSION LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test="companyId != null and companyId != 0">
+			AND COMPANY_ID = #{companyId}
+			</if>
+			<if test="appReleaseFileType != null and appReleaseFileType != ''">
+			AND APP_RELEASE_FILE_TYPE = #{appReleaseFileType}
+			</if>
+			<if test="appReleaseForceFlag != null and appReleaseForceFlag != ''">
+			AND APP_RELEASE_FORCE_FLAG = #{appReleaseForceFlag}
+			</if>
+			<if test="appTypeId != null and appTypeId != 0">
+			AND APP_TYPE_ID = #{appTypeId}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T1
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+		LEFT OUTER JOIN APP_TYPE T4 ON T1.APP_TYPE_ID = T4.APP_TYPE_ID
+	</select>
+
+	<select id="selectAppReleaseById" parameterType="releaseVo" resultType="releaseVo" statementType="PREPARED">
+		SELECT
+			T1.APP_RELEASE_ID
+			,T1.APP_RELEASE_VERSION
+			,T1.APP_RELEASE_FILE_TYPE
+			,T1.APP_RELEASE_FILE_REAL_PATH
+			,T1.APP_RELEASE_FILE_NAME
+			,T1.APP_RELEASE_FILE_SIZE
+			,T1.APP_RELEASE_FORCE_FLAG
+			,T1.COMPANY_ID
+			,T1.APP_TYPE_ID
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+		FROM APP_RELEASE T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN APP_TYPE T3 ON T1.APP_TYPE_ID = T3.APP_TYPE_ID
+		WHERE 1=1
+		AND APP_RELEASE_ID = #{appReleaseId}
+	</select>
+
+	<select id="checkExistsAppRelease" statementType="PREPARED" parameterType="releaseVo" resultType="int">
+		SELECT
+			COUNT(T1.APP_RELEASE_ID)
+		FROM APP_RELEASE T1
+		WHERE 1=1
+		AND T1.APP_RELEASE_VERSION = #{appReleaseVersion}
+		AND T1.COMPANY_ID = #{companyId}
+		AND T1.APP_TYPE_ID = #{appTypeId}
+		<if test="appReleaseId != null and appReleaseId !=0 ">
+			AND T1.APP_RELEASE_ID <![CDATA[<>]]> #{appReleaseId}
+		</if>
+	</select>
+
+	<select id="selectLastAppReleaseByCompany" statementType="PREPARED" parameterType="releaseVo" resultType="releaseVo">
+		SELECT
+			T1.APP_RELEASE_ID
+			,T1.APP_RELEASE_VERSION
+			,T1.APP_RELEASE_FILE_REAL_PATH
+			,T1.APP_RELEASE_FILE_TYPE
+			,T1.APP_RELEASE_FILE_NAME
+			,T1.APP_RELEASE_FILE_SIZE
+			,T1.APP_RELEASE_FORCE_FLAG
+			,T1.COMPANY_ID
+			,T1.APP_TYPE_ID
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.APP_TYPE_CODE
+		FROM APP_RELEASE T1
+		INNER JOIN APP_TYPE T2 ON T1.APP_TYPE_ID = T2.APP_TYPE_ID
+		WHERE 1=1
+		AND T1.COMPANY_ID = #{companyId}
+		AND T2.APP_TYPE_CODE = #{appTypeCode}
+		AND T1.USE_YN = #{useYn}
+		ORDER BY T1.APP_RELEASE_ID DESC
+		LIMIT 1
+	</select>
+
+	<delete id="deleteAppRelease" statementType="PREPARED" parameterType="releaseVo">
+		DELETE FROM APP_RELEASE
+		WHERE APP_RELEASE_ID = #{appReleaseId}
+	</delete>
+
+
+
+</mapper>

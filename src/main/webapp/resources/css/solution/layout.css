@@ -1,0 +1,26 @@
+@charset "UTF-8";
+table.custom-layout-table th{
+	text-align: center;
+}
+table.custom-layout-table td{
+	text-align: center;
+}
+table.custom-layout-table td input{
+	width: 100px;
+    margin: 0 auto;
+}
+div.custom-table-info{
+	margin-bottom: 15px;
+}
+td.layout-data-td{
+	width: 20%;
+}
+td.layout-data-td p{
+	width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+

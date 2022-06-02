@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.theme.dao.ThemeDao">
+	<insert id="insertTheme" parameterType="themeVo" statementType="PREPARED" >
+		INSERT INTO THEME(
+			COMPANY_ID
+			,THEME_NAME
+			,THEME_PAGE_COUNT
+			,THEME_RESOURCE_LIST
+			,THEME_PAGE_ID_LIST
+			,THEME_DATA
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		)VALUES(
+			#{companyId}
+			,#{themeName}
+			,#{themePageCount}
+			,#{themeResourceList}
+			,#{themePageIdList}
+			,#{themeData}
+			,NOW()
+			,NOW()
+			,#{useYn}
+		)
+		<selectKey resultType="int" keyProperty="themeId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<!-- 총 리소스 개수를 가져온다. -->
+	<select id="selectThemeListCount" parameterType="themeVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM (
+			SELECT
+				T1.THEME_ID
+				,T1.THEME_NAME
+				,T1.THEME_PAGE_COUNT
+				,T1.REGISTER_DATE
+				,T1.UPDATE_DATE
+				,T1.USE_YN
+				,T1.COMPANY_ID
+				,T1.THEME_RESOURCE_LIST
+			FROM THEME T1
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+			AND T1.REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+			AND T1.REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+			AND T1.USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+			AND T1.THEME_NAME LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test="companyId != null and companyId != 0">
+			AND T1.COMPANY_ID = #{companyId}
+			</if>
+		) as T
+	</select>
+
+	<!-- 테마 리스트를 가져온다. -->
+	<select id="selectThemeList" parameterType="themeVo" resultType="themeVo" statementType="PREPARED">
+		SELECT
+			T1.THEME_ID
+			,T1.THEME_NAME
+			,T1.THEME_PAGE_COUNT
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.COMPANY_ID
+			,T1.ROWNUM
+			,T3.COMPANY_NAME
+		FROM (
+			SELECT
+				THEME_ID
+				,THEME_NAME
+				,THEME_PAGE_COUNT
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,COMPANY_ID
+				,ROW_NUMBER() OVER(ORDER BY THEME_ID ASC) AS ROWNUM
+			FROM THEME
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+			AND THEME_NAME LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test="companyId != null and companyId != 0">
+			AND COMPANY_ID = #{companyId}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T1
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+	</select>
+
+	<select id="selectThemeListByCompanyId" parameterType="themeVo" resultType="themeVo" statementType="PREPARED">
+		SELECT
+			T1.THEME_ID
+			,T1.THEME_NAME
+			,T1.THEME_PAGE_COUNT
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.COMPANY_ID
+		FROM THEME T1
+		WHERE 1=1
+		<if test='useYn != null and useYn != ""'>
+			AND T1.USE_YN = #{useYn}
+		</if>
+		AND (
+		<foreach collection="companyIdList" item="companyId" separator="OR">
+			T1.COMPANY_ID = #{companyId}
+		</foreach>
+		)
+	</select>
+
+	<select id="selectThemeNameIdList" resultType="themeVo" parameterType="themeVo" statementType="PREPARED">
+		SELECT
+			THEME_ID
+			,THEME_NAME
+		FROM THEME
+		WHERE 1=1
+		<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+		</if>
+		ORDER BY THEME_ID DESC
+	</select>
+
+	<select id="selectTheme" resultType="themeVo" parameterType="themeVo" statementType="PREPARED">
+		SELECT
+			THEME_ID
+			,COMPANY_ID
+			,THEME_NAME
+			,THEME_DATA
+			,THEME_PAGE_COUNT
+			,THEME_PAGE_ID_LIST
+			,THEME_RESOURCE_LIST
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM THEME
+		WHERE 1=1
+		AND THEME_ID = #{themeId}
+	</select>
+	<update id="updateTheme" parameterType="themeVo" statementType="PREPARED">
+		UPDATE THEME
+		SET
+		THEME_DATA = #{themeData}
+		,USE_YN = #{useYn}
+		,THEME_NAME = #{themeName}
+		,THEME_PAGE_COUNT = #{themePageCount}
+		,THEME_PAGE_ID_LIST = #{themePageIdList}
+		,THEME_RESOURCE_LIST = #{themeResourceList}
+		,UPDATE_DATE = NOW()
+		<if test="companyId != null and companyId !=0">
+			,COMPANY_ID = #{companyId}
+		</if>
+		WHERE
+		1=1
+		AND
+		THEME_ID = #{themeId}
+	</update>
+
+	<delete id="deleteTheme" parameterType="themeVo" statementType="PREPARED">
+		DELETE
+		FROM THEME
+		WHERE 1=1
+		AND THEME_ID = #{themeId}
+	</delete>
+
+	<select id="selectThemeResourceListByCompanyId" statementType="PREPARED" parameterType="themeVo" resultType="themeVo">
+		SELECT
+			THEME_RESOURCE_LIST
+		FROM THEME
+		WHERE 1=1
+		AND COMPANY_ID = #{companyId}
+		<if test="useYn">
+		AND USE_YN = #{useYn}
+		</if>
+	</select>
+</mapper>

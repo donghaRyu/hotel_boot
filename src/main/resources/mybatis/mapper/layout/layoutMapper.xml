@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.layout.dao.LayoutDao">
+	<!-- 총 리소스 개수를 가져온다. -->
+	<select id="selectLayoutListCount" parameterType="layoutVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM (
+			SELECT
+				T1.LAYOUT_TEMPLATE_ID
+				,T1.LAYOUT_TEMPLATE_NAME_KO
+				,T1.LAYOUT_TEMPLATE_NAME_US
+				,T1.LAYOUT_TEMPLATE_NAME_CN
+				,T1.LAYOUT_TEMPLATE_NAME_JP
+				,T1.LAYOUT_TEMPLATE_NAME_DEFAULT
+				,T1.LAYOUT_TEMPLATE_CODE
+				,T1.LAYOUT_TEMPLATE_PAGE_TYPE
+				,T1.REGISTER_DATE
+				,T1.UPDATE_DATE
+				,T1.USE_YN
+			FROM LAYOUT_TEMPLATE T1
+			WHERE 1=1
+			<if test='searchText != null and searchText != ""'>
+			AND
+			(
+				T1.LAYOUT_TEMPLATE_NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%')
+				OR T1.LAYOUT_TEMPLATE_NAME_KO LIKE CONCAT('%', #{searchText}, '%')
+				OR T1.LAYOUT_TEMPLATE_NAME_US LIKE CONCAT('%', #{searchText}, '%')
+				OR T1.LAYOUT_TEMPLATE_NAME_CN LIKE CONCAT('%', #{searchText}, '%')
+				OR T1.LAYOUT_TEMPLATE_NAME_JP LIKE CONCAT('%', #{searchText}, '%')
+			)
+			</if>
+			<if test='useYn != null and useYn != ""'>
+			AND T1.USE_YN = #{useYn}
+			</if>
+		) as T
+	</select>
+
+	<!-- 레이아웃 리스트를 가져온다. -->
+	<select id="selectLayoutList" parameterType="layoutVo" resultType="layoutVo" statementType="PREPARED">
+		SELECT
+			T1.LAYOUT_TEMPLATE_ID
+			,T1.LAYOUT_TEMPLATE_NAME_KO
+			,T1.LAYOUT_TEMPLATE_NAME_US
+			,T1.LAYOUT_TEMPLATE_NAME_CN
+			,T1.LAYOUT_TEMPLATE_NAME_JP
+			,T1.LAYOUT_TEMPLATE_NAME_DEFAULT
+			,T1.LAYOUT_TEMPLATE_CODE
+			,T1.LAYOUT_TEMPLATE_PAGE_TYPE
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+		FROM LAYOUT_TEMPLATE T1
+		WHERE 1=1
+		<if test='searchText != null and searchText != ""'>
+		AND
+		(
+			T1.LAYOUT_TEMPLATE_NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%')
+			OR T1.LAYOUT_TEMPLATE_NAME_KO LIKE CONCAT('%', #{searchText}, '%')
+			OR T1.LAYOUT_TEMPLATE_NAME_US LIKE CONCAT('%', #{searchText}, '%')
+			OR T1.LAYOUT_TEMPLATE_NAME_CN LIKE CONCAT('%', #{searchText}, '%')
+			OR T1.LAYOUT_TEMPLATE_NAME_JP LIKE CONCAT('%', #{searchText}, '%')
+		)
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		AND T1.USE_YN = #{useYn}
+		</if>
+		ORDER BY LAYOUT_TEMPLATE_ID DESC
+		LIMIT #{start}, #{end}
+	</select>
+
+	<select id="selectLayoutIdListAll" parameterType="layoutVo" resultType="layoutVo" statementType="PREPARED">
+		SELECT
+			LAYOUT_TEMPLATE_ID
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,LAYOUT_TEMPLATE_NAME_KO as LAYOUT_TEMPLATE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,LAYOUT_TEMPLATE_NAME_US as LAYOUT_TEMPLATE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,LAYOUT_TEMPLATE_NAME_CN as LAYOUT_TEMPLATE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,LAYOUT_TEMPLATE_NAME_JP as LAYOUT_TEMPLATE_NAME
+				</when>
+				<otherwise>
+					,LAYOUT_TEMPLATE_NAME_DEFAULT as LAYOUT_TEMPLATE_NAME
+				</otherwise>
+			</choose>
+			,LAYOUT_TEMPLATE_CODE
+			,LAYOUT_TEMPLATE_PAGE_TYPE
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM LAYOUT_TEMPLATE
+		WHERE 1=1
+		<if test="layoutTemplateCode != null and layoutTemplateCode != ''">
+		AND LAYOUT_TEMPLATE_CODE = #{layoutTemplateCode}
+		</if>
+		<if test='layoutTemplatePageType != null and layoutTemplatePageType != ""'>
+		AND LAYOUT_TEMPLATE_PAGE_TYPE = #{layoutTemplatePageType}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY LAYOUT_TEMPLATE_NAME ASC
+	</select>
+
+	<select id="selectLayout" parameterType="layoutVo" resultType="layoutVo" statementType="PREPARED">
+		SELECT
+			LAYOUT_TEMPLATE_ID
+			,LAYOUT_TEMPLATE_NAME_KO
+			,LAYOUT_TEMPLATE_NAME_US
+			,LAYOUT_TEMPLATE_NAME_CN
+			,LAYOUT_TEMPLATE_NAME_JP
+			,LAYOUT_TEMPLATE_NAME_DEFAULT
+			,LAYOUT_TEMPLATE_CODE
+			,LAYOUT_TEMPLATE_PAGE_TYPE
+			,LAYOUT_TEMPLATE_DATA
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM LAYOUT_TEMPLATE
+		WHERE 1=1
+		AND
+		LAYOUT_TEMPLATE_ID = #{layoutTemplateId}
+	</select>
+
+	<select id="selectLayoutByTemplateCode" parameterType="layoutVo" resultType="layoutVo" statementType="PREPARED">
+		SELECT
+			LAYOUT_TEMPLATE_ID
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,LAYOUT_TEMPLATE_NAME_KO as LAYOUT_TEMPLATE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,LAYOUT_TEMPLATE_NAME_US as LAYOUT_TEMPLATE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,LAYOUT_TEMPLATE_NAME_CN as LAYOUT_TEMPLATE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,LAYOUT_TEMPLATE_NAME_JP as LAYOUT_TEMPLATE_NAME
+				</when>
+				<otherwise>
+					,LAYOUT_TEMPLATE_NAME_DEFAULT as LAYOUT_TEMPLATE_NAME
+				</otherwise>
+			</choose>
+			,LAYOUT_TEMPLATE_CODE
+			,LAYOUT_TEMPLATE_PAGE_TYPE
+			,LAYOUT_TEMPLATE_DATA
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM LAYOUT_TEMPLATE
+		WHERE 1=1
+		AND
+		LAYOUT_TEMPLATE_CODE = #{layoutTemplateCode}
+	</select>
+
+	<insert id="insertLayout" parameterType="layoutVo" statementType="PREPARED">
+		INSERT INTO LAYOUT_TEMPLATE(
+			LAYOUT_TEMPLATE_NAME_DEFAULT
+			,LAYOUT_TEMPLATE_NAME_KO
+			,LAYOUT_TEMPLATE_NAME_US
+			,LAYOUT_TEMPLATE_NAME_CN
+			,LAYOUT_TEMPLATE_NAME_JP
+			,LAYOUT_TEMPLATE_CODE
+			,LAYOUT_TEMPLATE_PAGE_TYPE
+			,LAYOUT_TEMPLATE_DATA
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		)VALUES(
+			#{layoutTemplateNameDefault}
+			,#{layoutTemplateNameKo}
+			,#{layoutTemplateNameUs}
+			,#{layoutTemplateNameCn}
+			,#{layoutTemplateNameJp}
+			,#{layoutTemplateCode}
+			,#{layoutTemplatePageType}
+			,#{layoutTemplateData}
+			,NOW()
+			,NOW()
+			,#{useYn}
+		)
+	</insert>
+
+	<update id="updateLayout" parameterType="layoutVo" statementType="PREPARED">
+		UPDATE LAYOUT_TEMPLATE
+		SET
+			LAYOUT_TEMPLATE_NAME_DEFAULT = #{layoutTemplateNameDefault}
+			,LAYOUT_TEMPLATE_NAME_KO = #{layoutTemplateNameKo}
+			,LAYOUT_TEMPLATE_NAME_US = #{layoutTemplateNameUs}
+			,LAYOUT_TEMPLATE_NAME_CN = #{layoutTemplateNameCn}
+			,LAYOUT_TEMPLATE_NAME_JP = #{layoutTemplateNameJp}
+			,LAYOUT_TEMPLATE_CODE = #{layoutTemplateCode}
+			,LAYOUT_TEMPLATE_PAGE_TYPE = #{layoutTemplatePageType}
+			,LAYOUT_TEMPLATE_DATA = #{layoutTemplateData}
+			,UPDATE_DATE = NOW()
+			,USE_YN = #{useYn}
+		WHERE 1=1
+		AND LAYOUT_TEMPLATE_ID = #{layoutTemplateId}
+	</update>
+</mapper>

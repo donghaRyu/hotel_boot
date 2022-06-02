@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.log.dao.LogDao">
+	<!-- 로그인 로그 인서트 -->
+	<insert id="insertAccountLoginLog" parameterType="accountLoginLogVo" statementType="PREPARED">
+		INSERT INTO LOGIN_LOG(
+			ACCOUNT_ID
+			,LOGIN_ACTION_TYPE
+			,LOGIN_DEVICE_TYPE
+			,LOGIN_IP
+			,COMPANY_ID
+			,REGISTER_DATE
+			,ACCOUNT_TYPE_ID
+			,ACCESS_TOKEN
+			,SERVER_IP
+		)VALUES(
+			#{accountId}
+			,#{loginActionType}
+			,#{loginDeviceType}
+			,#{loginIp}
+			,#{companyId}
+			,NOW()
+			,#{accountTypeId}
+			,#{accessToken}
+			,#{serverIp}
+		)
+	</insert>
+
+	<!-- leehs -->
+	<!-- 관리자 레벨별 로그 전체 리스트 카운트 -->
+	<select id="selectAccountLoginLogListCount" parameterType="accountLoginLogVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+		LOGIN_LOG
+		WHERE 1=1
+		<if test="companyId != null and companyId !=0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+		<if test="accountTypeId != null and accountTypeId !=0">
+			AND ACCOUNT_TYPE_ID = #{accountTypeId}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+	</select>
+
+	<!-- 관리자 레벨별 로그 전체 리스트 -->
+	<select id="selectAccountLoginLogList" parameterType="accountLoginLogVo" resultType="accountLoginLogVo" statementType="PREPARED">
+		SELECT
+			T1.LOGIN_LOG_ID
+			,T1.ACCOUNT_ID
+			,T1.LOGIN_ACTION_TYPE
+			,T1.LOGIN_DEVICE_TYPE
+			,T1.COMPANY_ID
+			,T1.ACCOUNT_TYPE_ID
+			,T1.LOGIN_IP
+			,T1.SERVER_IP
+			,T1.ACCESS_TOKEN
+			,T1.REGISTER_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,T2.ACCOUNT
+			,T2.ACCOUNT_NAME
+			,IFNULL(T3.COMPANY_NAME, '-') AS COMPANY_NAME
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T4.ACCOUNT_TYPE_NAME_KO as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T4.ACCOUNT_TYPE_NAME_US as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T4.ACCOUNT_TYPE_NAME_CN as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T4.ACCOUNT_TYPE_NAME_JP as ACCOUNT_TYPE_NAME
+				</when>
+				<otherwise>
+					,T4.ACCOUNT_TYPE_NAME_DEFAULT as ACCOUNT_TYPE_NAME
+				</otherwise>
+			</choose>
+		FROM (
+			SELECT
+				LOGIN_LOG_ID
+				,ACCOUNT_ID
+				,LOGIN_ACTION_TYPE
+				,LOGIN_DEVICE_TYPE
+				,COMPANY_ID
+				,ACCOUNT_TYPE_ID
+				,LOGIN_IP
+				,SERVER_IP
+				,ACCESS_TOKEN
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY REGISTER_DATE ASC) AS ROWNUM
+			FROM LOGIN_LOG
+			WHERE 1=1
+			<if test="companyId != null and companyId !=0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test="accountTypeId != null and accountTypeId !=0">
+				AND ACCOUNT_TYPE_ID = #{accountTypeId}
+			</if>
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T1
+		LEFT OUTER JOIN ACCOUNT T2 ON T1.ACCOUNT_ID = T2.ACCOUNT_ID
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+		LEFT OUTER JOIN ACCOUNT_TYPE T4 ON T1.ACCOUNT_TYPE_ID = T4.ACCOUNT_TYPE_ID
+		WHERE 1=1
+	</select>
+
+	<!-- 로그인 로그 인서트 -->
+	<insert id="insertDisplayLoginLog" parameterType="displayLoginLogVo" statementType="PREPARED">
+		INSERT INTO DISPLAY_LOGIN_LOG(
+			DISPLAY_ID
+			,DISPLAY_TYPE_ID
+			,LOGIN_ACTION_TYPE
+			,ACCESS_TOKEN
+			,COMPANY_ID
+			,LOGIN_IP
+			,SERVER_IP
+			,REGISTER_DATE
+		)VALUES(
+			#{displayId}
+			,#{displayTypeId}
+			,#{loginActionType}
+			,#{accessToken}
+			,#{companyId}
+			,#{loginIp}
+			,#{serverIp}
+			,NOW()
+		)
+	</insert>
+
+	<select id="selectRoomNotiLogListCount" parameterType="roomNotiLogVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM ROOM_NOTI_LOG
+		WHERE 1=1
+		<if test="companyId != 0">
+		AND	COMPANY_ID = #{companyId}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+	</select>
+
+	<select id="selectRoomNotiLogList" parameterType="roomNotiLogVo" resultType="roomNotiLogVo" statementType="PREPARED">
+		SELECT
+			T1.ROOM_NOTI_LOG_ID
+			,T1.ROOM_NOTI_TYPE
+			,T1.ROOM_NOTI_FLAG
+			,T1.ROOM_ID
+			,T1.REGISTER_DATE
+			,T1.ROWNUM
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+		FROM (
+			SELECT
+				ROOM_NOTI_LOG_ID
+				,ROOM_NOTI_TYPE
+				,ROOM_NOTI_FLAG
+				,ROOM_ID
+				,COMPANY_ID
+				,REGISTER_DATE
+				,ROW_NUMBER() OVER(ORDER BY ROOM_NOTI_LOG_ID ASC) AS ROWNUM
+			FROM ROOM_NOTI_LOG
+			WHERE 1=1
+			<if test="companyId !=0">
+			AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+
+		) T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+		WHERE 1=1
+	</select>
+
+	<delete id="deleteRoomNotiLogByroomId" parameterType="roomNotiLogVo" statementType="PREPARED">
+		DELETE
+		FROM ROOM_NOTI_LOG
+		WHERE 1=1
+		AND ROOM_ID = #{roomId}
+	</delete>
+
+	<delete id="deleteRoomNotiLogListByroomId" parameterType="list" statementType="PREPARED">
+	    DELETE
+	    FROM ROOM_NOTI_LOG
+	    WHERE
+	    <foreach collection="list" item="roomVo" separator="or" index="index">
+	    	(ROOM_ID = #{roomVo.roomId} AND COMPANY_ID = #{roomVo.companyId})
+	    </foreach>
+	</delete>
+
+	<select id="selectIotLogListCount" parameterType="iotLogVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM IOT_LOG
+		WHERE 1=1
+		<if test="companyId !=null and companyId != 0">
+			AND	COMPANY_ID = #{companyId}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+	</select>
+
+	<select id="selectIotLogList" parameterType="iotLogVo" resultType="iotLogVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_LOG_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.IOT_ID
+			,T1.IOT_TYPE_CODE
+			,T1.IOT_STATUS
+			,T1.REGISTER_DATE
+			,T1.ROWNUM
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T2.IOT_NAME_KO AS IOT_NAME
+					,T5.IOT_TYPE_NAME_KO AS IOT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T2.IOT_NAME_US AS IOT_NAME
+					,T5.IOT_TYPE_NAME_US AS IOT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T2.IOT_NAME_CN AS IOT_NAME
+					,T5.IOT_TYPE_NAME_CN AS IOT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T2.IOT_NAME_JP AS IOT_NAME
+					,T5.IOT_TYPE_NAME_JP AS IOT_TYPE_NAME
+				</when>
+				<otherwise>
+					,T2.IOT_NAME_DEFAULT AS IOT_NAME
+					,T5.IOT_TYPE_NAME_DEFAULT AS IOT_TYPE_NAME
+				</otherwise>
+			</choose>
+			,T3.COMPANY_NAME
+			,T4.ROOM_NAME
+		FROM
+			(
+			SELECT
+				IOT_LOG_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,IOT_ID
+				,IOT_TYPE_CODE
+				,IOT_STATUS
+				,REGISTER_DATE
+				,ROW_NUMBER() OVER(ORDER BY IOT_LOG_ID ASC) AS ROWNUM
+			FROM IOT_LOG
+			WHERE 1=1
+			<if test="companyId !=null and companyId != 0">
+				AND	COMPANY_ID = #{companyId}
+			</if>
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+			) T1
+		LEFT OUTER JOIN IOT T2 ON T1.IOT_ID = T2.IOT_ID
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+		LEFT OUTER JOIN ROOM T4 ON T1.ROOM_ID = T4.ROOM_ID
+		LEFT OUTER JOIN IOT_TYPE T5 ON T1.IOT_TYPE_CODE = T5.IOT_TYPE_CODE
+
+	</select>
+
+	<select id="selectDisplayLoginLogList" parameterType="displayLoginLogVo" resultType="displayLoginLogVo" statementType="PREPARED">
+		SELECT
+			R1.DISPLAY_LOG_ID
+			,R1.DISPLAY_ID
+			,R1.DISPLAY_TYPE_ID
+			,R1.LOGIN_ACTION_TYPE
+			,R1.ACCESS_TOKEN
+			,R1.COMPANY_ID
+			,R1.LOGIN_IP
+			,R1.SERVER_IP
+			,R1.REGISTER_DATE
+			,R1.USE_YN
+			,R1.ROWNUM
+			,R1.COMPANY_NAME
+			,R1.DISPLAY_TYPE_NAME
+			,R1.MODEL
+			,R2.ROOM_NAME
+		FROM
+			(
+			SELECT
+				T1.DISPLAY_LOG_ID
+				,T1.DISPLAY_ID
+				,T1.DISPLAY_TYPE_ID
+				,T1.LOGIN_ACTION_TYPE
+				,T1.ACCESS_TOKEN
+				,T1.COMPANY_ID
+				,T1.LOGIN_IP
+				,T1.SERVER_IP
+				,T1.REGISTER_DATE
+				,T1.USE_YN
+				,T1.ROWNUM
+				,T2.COMPANY_NAME
+				<choose>
+					<when test='lang != null and lang == "ko"'>
+						,T3.DISPLAY_TYPE_NAME_KO AS DISPLAY_TYPE_NAME
+					</when>
+					<when test='lang != null and lang == "us"'>
+						,T3.DISPLAY_TYPE_NAME_US AS DISPLAY_TYPE_NAME
+					</when>
+					<when test='lang != null and lang == "cn"'>
+						,T3.DISPLAY_TYPE_NAME_CN AS DISPLAY_TYPE_NAME
+					</when>
+					<when test='lang != null and lang == "jp"'>
+						,T3.DISPLAY_TYPE_NAME_JP AS DISPLAY_TYPE_NAME
+					</when>
+					<otherwise>
+						,T3.DISPLAY_TYPE_NAME_DEFAULT AS DISPLAY_TYPE_NAME
+					</otherwise>
+				</choose>
+				,T4.MODEL
+				,T4.ROOM_ID
+			FROM
+				(
+				SELECT
+					DISPLAY_LOG_ID
+					,DISPLAY_ID
+					,DISPLAY_TYPE_ID
+					,LOGIN_ACTION_TYPE
+					,ACCESS_TOKEN
+					,COMPANY_ID
+					,LOGIN_IP
+					,SERVER_IP
+					,REGISTER_DATE
+					,USE_YN
+					,ROW_NUMBER() OVER(ORDER BY DISPLAY_LOG_ID ASC) AS ROWNUM
+				FROM DISPLAY_LOGIN_LOG
+				WHERE 1=1
+				<if test="companyId != null and companyId !=0">
+					AND COMPANY_ID = #{companyId}
+				</if>
+				<if test='startDate != null and startDate != ""'>
+					AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+				</if>
+				<if test='endDate != null and endDate != ""'>
+					AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+				</if>
+				ORDER BY ROWNUM DESC
+				LIMIT #{start}, #{end}
+				)T1
+			LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+			LEFT OUTER JOIN DISPLAY_TYPE T3 ON T1.DISPLAY_TYPE_ID = T3.DISPLAY_TYPE_ID
+			LEFT OUTER JOIN DISPLAY T4 ON T1.DISPLAY_ID = T4.DISPLAY_ID
+			)R1
+		LEFT OUTER JOIN ROOM R2 ON R1.ROOM_ID = R2.ROOM_ID
+		WHERE 1=1
+	</select>
+
+	<select id="selectDisplayLoginLogListCount" parameterType="displayLoginLogVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM DISPLAY_LOGIN_LOG
+		WHERE 1=1
+		<if test="companyId !=null and companyId != 0">
+			AND	COMPANY_ID = #{companyId}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+	</select>
+
+	<select id="selectNoticeLogList" parameterType="noticeLogVo" resultType="noticeLogVo" statementType="PREPARED">
+		SELECT
+			T1.NOTICE_LOG_ID
+			,T1.COMPANY_ID
+			,T1.NOTICE_TYPE
+			,T1.ACCOUNT_ID
+			,T1.MESSAGE_KO
+			,T1.MESSAGE_US
+			,T1.MESSAGE_CN
+			,T1.MESSAGE_JP
+			,T1.REGISTER_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+			,T3.ACCOUNT_NAME
+			,T1.ROWNUM
+		FROM
+			(SELECT
+				NOTICE_LOG_ID
+				,COMPANY_ID
+				,NOTICE_TYPE
+				,ACCOUNT_ID
+				,MESSAGE_KO
+				,MESSAGE_US
+				,MESSAGE_CN
+				,MESSAGE_JP
+				,REGISTER_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY NOTICE_LOG_ID ASC) AS ROWNUM
+			FROM NOTICE_LOG
+			WHERE 1=1
+			<if test="companyId != null and companyId !=0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+			)T1
+			LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+			LEFT OUTER JOIN ACCOUNT T3 ON T1.ACCOUNT_ID = T3.ACCOUNT_ID
+	</select>
+
+	<select id="selectNoticeLogListCount" parameterType="noticeLogVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM NOTICE_LOG
+		WHERE 1=1
+		<if test="companyId !=null and companyId != 0">
+			AND	COMPANY_ID = #{companyId}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+	</select>
+</mapper>

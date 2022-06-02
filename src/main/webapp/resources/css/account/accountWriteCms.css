@@ -1,0 +1,9 @@
+@charset "UTF-8";
+
+div.email-input-wrap{
+	padding: 0;
+}
+div.email-input-wrap .email-input{
+	width: 32%;
+	display: inline-block;
+}

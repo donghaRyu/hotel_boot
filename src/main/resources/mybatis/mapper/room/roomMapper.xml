@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.room.dao.RoomDao">
+
+	<insert id="insertRoom" parameterType="roomVo" statementType="PREPARED" >
+		INSERT INTO ROOM(
+			COMPANY_ID
+			,ROOM_BUILDING_TYPE_ID
+			,ROOM_FLOOR_TYPE_ID
+			,ROOM_TYPE_ID
+			,ROOM_NAME
+			,USE_YN
+			,REGISTER_DATE
+		)VALUES(
+			#{companyId}
+			,#{roomBuildingTypeId}
+			,#{roomFloorTypeId}
+			,#{roomTypeId}
+			,#{roomName}
+			,#{useYn}
+			,NOW()
+		)
+		<selectKey resultType="int" keyProperty="roomId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<select id="selectRoomListCount" parameterType="roomVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM (
+			SELECT
+				T1.ROOM_ID
+				,T1.ROOM_BUILDING_TYPE_ID
+				,T1.ROOM_FLOOR_TYPE_ID
+				,T1.ROOM_TYPE_ID
+				,T1.ROOM_NAME
+				,T1.ROOM_USER_NAME
+				,T1.USE_YN
+				,T1.REGISTER_DATE
+				,T1.UPDATE_DATE
+			FROM ROOM T1
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND T1.REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND T1.REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND T1.COMPANY_ID = #{companyId}
+			</if>
+			<if test='roomBuildingTypeId != null and roomBuildingTypeId != 0'>
+				AND T1.ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+			</if>
+			<if test='roomFloorTypeId != null and roomFloorTypeId != 0'>
+				AND T1.ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+			</if>
+			<if test='roomTypeId != null and roomTypeId != 0'>
+				AND T1.ROOM_TYPE_ID = #{roomTypeId}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND T1.ROOM_NAME LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				AND T1.USE_YN = #{useYn}
+			</if>
+		) as T
+	</select>
+
+	<select id="selectRoomList" parameterType="roomVo" resultType="roomVo" statementType="PREPARED">
+		SELECT
+			T1.ROOM_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_BUILDING_TYPE_ID
+			,T1.ROOM_FLOOR_TYPE_ID
+			,T1.ROOM_NAME
+			,T1.ROOM_TYPE_ID
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.ROOM_NOTI_INTERRUPTION
+			,T1.ROOM_NOTI_CLEANING
+			,T1.ROOM_NOTI_WATER
+			,T1.ROOM_NOTI_TOWEL
+			,T1.ROOM_NOTI_ETC
+			,T1.ROOM_CHECK_IN
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,IFNULL(T4.ROOM_BUILDING_TYPE_NAME, '미지정') AS ROOM_BUILDING_TYPE_NAME
+			,IFNULL(T5.ROOM_FLOOR_TYPE_NAME, '미지정') AS ROOM_FLOOR_TYPE_NAME
+			,IFNULL(T6.ROOM_TYPE_NAME,'미지정') AS ROOM_TYPE_NAME
+			,T7.COMPANY_NAME
+		FROM (
+			SELECT
+				ROOM_ID
+				,COMPANY_ID
+				,ROOM_BUILDING_TYPE_ID
+				,ROOM_FLOOR_TYPE_ID
+				,ROOM_NAME
+				,ROOM_TYPE_ID
+				,ROOM_USER_GRADE
+				,ROOM_USER_REGION
+				,ROOM_USER_NAME
+				,ROOM_NOTI_INTERRUPTION
+				,ROOM_NOTI_CLEANING
+				,ROOM_NOTI_WATER
+				,ROOM_NOTI_TOWEL
+				,ROOM_NOTI_ETC
+				,ROOM_CHECK_IN
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY ROOM_ID ASC) AS ROWNUM
+			FROM ROOM
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId !=0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='roomBuildingTypeId != null and roomBuildingTypeId != 0'>
+				AND ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+			</if>
+			<if test='roomFloorTypeId != null and roomFloorTypeId != 0'>
+				AND ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+			</if>
+			<if test='roomTypeId != null and roomTypeId != 0'>
+				AND ROOM_TYPE_ID = #{roomTypeId}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND ROOM_NAME LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				AND USE_YN = #{useYn}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) AS T1
+		LEFT OUTER JOIN ROOM_BUILDING_TYPE T4 ON T4.ROOM_BUILDING_TYPE_ID = T1.ROOM_BUILDING_TYPE_ID
+		LEFT OUTER JOIN ROOM_FLOOR_TYPE T5 ON T5.ROOM_FLOOR_TYPE_ID = T1.ROOM_FLOOR_TYPE_ID
+		LEFT OUTER JOIN ROOM_TYPE T6 ON T6.ROOM_TYPE_ID = T1.ROOM_TYPE_ID
+		LEFT OUTER JOIN COMPANY T7 ON T1.COMPANY_ID = T7.COMPANY_ID
+		WHERE 1=1
+	</select>
+
+	<select id="selectRoomByRoomId" resultType="roomVo" parameterType="roomVo" statementType="PREPARED">
+		SELECT
+			ROOM_ID
+			,COMPANY_ID
+			,ROOM_BUILDING_TYPE_ID
+			,ROOM_FLOOR_TYPE_ID
+			,ROOM_NAME
+			,ROOM_TYPE_ID
+			,ROOM_USER_GRADE
+			,ROOM_USER_REGION
+			,ROOM_USER_NAME
+			,ROOM_NOTI_INTERRUPTION
+			,ROOM_NOTI_CLEANING
+			,ROOM_NOTI_WATER
+			,ROOM_NOTI_TOWEL
+			,USE_YN
+		FROM ROOM
+		WHERE 1=1
+		AND ROOM_ID = #{roomId}
+		<if test="companyId != null and companyId !=0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<select id="selectRoom" resultType="roomVo" parameterType="roomVo" statementType="PREPARED">
+		SELECT
+			T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.ROOM_BUILDING_TYPE_ID
+			,T4.ROOM_BUILDING_TYPE_NAME
+			,T1.ROOM_FLOOR_TYPE_ID
+			,T5.ROOM_FLOOR_TYPE_NAME
+			,T1.ROOM_NAME
+			,T1.ROOM_TYPE_ID
+			,T6.ROOM_TYPE_NAME
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.USE_YN
+			,ROOM_NOTI_INTERRUPTION
+			,ROOM_NOTI_CLEANING
+			,ROOM_NOTI_WATER
+			,ROOM_NOTI_TOWEL
+			,ROOM_NOTI_ETC
+			,ROOM_CHECK_IN
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+		FROM ROOM T1
+		LEFT OUTER JOIN ROOM_BUILDING_TYPE T4 ON T4.ROOM_BUILDING_TYPE_ID = T1.ROOM_BUILDING_TYPE_ID
+		LEFT OUTER JOIN ROOM_FLOOR_TYPE T5 ON T5.ROOM_FLOOR_TYPE_ID = T1.ROOM_FLOOR_TYPE_ID
+		LEFT OUTER JOIN ROOM_TYPE T6 ON T6.ROOM_TYPE_ID = T1.ROOM_TYPE_ID
+		WHERE 1=1
+		AND T1.ROOM_ID = #{roomId}
+		<if test="companyId != null and companyId != 0">
+			AND T1.COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<update id="updateRoom" parameterType="roomVo" statementType="PREPARED">
+		UPDATE ROOM
+		SET
+		UPDATE_DATE = NOW()
+		<if test='companyId != null and companyId != 0'>
+		,COMPANY_ID = #{companyId}
+		</if>
+		<if test='roomBuildingTypeId != null and roomBuildingTypeId != 0'>
+		,ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+		</if>
+		<if test='roomFloorTypeId != null and roomFloorTypeId != 0'>
+		,ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+		</if>
+		<if test='roomName != null and roomName != ""'>
+		,ROOM_NAME = #{roomName}
+		</if>
+		<if test='roomTypeId != null and roomTypeId != 0'>
+		,ROOM_TYPE_ID = #{roomTypeId}
+		</if>
+		<if test='roomUserGrade != null and roomUserGrade != ""'>
+		,ROOM_USER_GRADE = #{roomUserGrade}
+		</if>
+		<if test='roomUserRegion != null and roomUserRegion != ""'>
+		,ROOM_USER_REGION = #{roomUserRegion}
+		</if>
+		<if test='roomUserName != null and roomUserName != ""'>
+		,ROOM_USER_NAME = #{roomUserName}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		,USE_YN = #{useYn}
+		</if>
+		<if test='roomNotiInterruption != null and roomNotiInterruption != ""'>
+		,ROOM_NOTI_INTERRUPTION = #{roomNotiInterruption}
+		</if>
+		<if test='roomNotiCleaning != null and roomNotiCleaning != ""'>
+		,ROOM_NOTI_CLEANING = #{roomNotiCleaning}
+		</if>
+		<if test='roomNotiWater != null and roomNotiWater != ""'>
+		,ROOM_NOTI_WATER = #{roomNotiWater}
+		</if>
+		<if test='roomNotiTowel != null and roomNotiTowel != ""'>
+		,ROOM_NOTI_TOWEL = #{roomNotiTowel}
+		</if>
+		<if test='roomNotiEtc != null and roomNotiEtc != ""'>
+		,ROOM_NOTI_ETC = #{roomNotiEtc}
+		</if>
+		<if test='roomCheckIn != null and roomCheckIn != ""'>
+		,ROOM_CHECK_IN = #{roomCheckIn}
+		</if>
+		WHERE 1=1
+		AND ROOM_ID = #{roomId}
+	</update>
+
+	<delete id="deleteRoom" parameterType="roomVo" statementType="PREPARED">
+		DELETE
+		FROM ROOM
+		WHERE 1=1
+		AND ROOM_ID = #{roomId}
+		AND COMPANY_ID = #{companyId}
+	</delete>
+
+	<delete id="deleteRoomList" parameterType="list" statementType="PREPARED">
+	    DELETE FROM ROOM
+	    WHERE
+	    <foreach open="(" close=")" collection="list" item="roomVo" separator="OR" index="index">
+			(ROOM_ID = #{roomVo.roomId} AND COMPANY_ID = #{roomVo.companyId})
+	    </foreach>
+	</delete>
+
+	<select id="selectRoomListByCompanyId" parameterType="roomVo" resultType="roomVo" statementType="PREPARED">
+		SELECT
+			ROOM_ID
+			,COMPANY_ID
+			,ROOM_BUILDING_TYPE_ID
+			,ROOM_FLOOR_TYPE_ID
+			,ROOM_NAME
+			,ROOM_TYPE_ID
+			,ROOM_USER_GRADE
+			,ROOM_USER_REGION
+			,ROOM_USER_NAME
+			,ROOM_NOTI_INTERRUPTION
+			,ROOM_NOTI_CLEANING
+			,ROOM_NOTI_WATER
+			,ROOM_NOTI_TOWEL
+			,ROOM_NOTI_ETC
+			,ROOM_CHECK_IN
+			,USE_YN
+		FROM ROOM
+		WHERE 1=1
+		<if test="companyId !=null and companyId !=0">
+		AND COMPANY_ID =#{companyId}
+		</if>
+		<if test="useYn !=null and useYn !=''">
+		AND USE_YN =#{useYn}
+		</if>
+	</select>
+
+
+	<!-- 캐싱용 -->
+	<select id="selectRoomListAll" resultType="roomVo" statementType="PREPARED">
+		SELECT
+			ROOM_ID
+			,COMPANY_ID
+			,ROOM_BUILDING_TYPE_ID
+			,ROOM_FLOOR_TYPE_ID
+			,ROOM_NAME
+			,ROOM_TYPE_ID
+			,ROOM_USER_GRADE
+			,ROOM_USER_REGION
+			,ROOM_USER_NAME
+			,ROOM_NOTI_INTERRUPTION
+			,ROOM_NOTI_CLEANING
+			,ROOM_NOTI_WATER
+			,ROOM_NOTI_TOWEL
+			,ROOM_NOTI_ETC
+			,ROOM_CHECK_IN
+			,USE_YN
+		FROM ROOM
+		WHERE 1=1
+	</select>
+
+
+	<!-- 방정보 List 조회 -->
+	<select id="selectRoomListByType" parameterType="roomVo" resultType="roomVo" statementType="PREPARED">
+		SELECT
+			T1.ROOM_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_BUILDING_TYPE_ID
+			,T1.ROOM_FLOOR_TYPE_ID
+			,T1.ROOM_NAME
+			,T1.ROOM_TYPE_ID
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.ROOM_NOTI_INTERRUPTION
+			,T1.ROOM_NOTI_CLEANING
+			,T1.ROOM_NOTI_WATER
+			,T1.ROOM_NOTI_TOWEL
+			,T1.ROOM_NOTI_ETC
+			,T1.ROOM_CHECK_IN
+			,IFNULL(B.ROOM_BUILDING_TYPE_NAME, '미지정') AS ROOM_BUILDING_TYPE_NAME
+			,IFNULL(F.ROOM_FLOOR_TYPE_NAME, '미지정') AS ROOM_FLOOR_TYPE_NAME
+			,IFNULL(R.ROOM_TYPE_NAME,'미지정') AS ROOM_TYPE_NAME
+			,T1.USE_YN
+		FROM (
+			SELECT
+				ROOM_ID
+				,COMPANY_ID
+				,ROOM_BUILDING_TYPE_ID
+				,ROOM_FLOOR_TYPE_ID
+				,ROOM_NAME
+				,ROOM_TYPE_ID
+				,ROOM_USER_GRADE
+				,ROOM_USER_REGION
+				,ROOM_USER_NAME
+				,ROOM_NOTI_INTERRUPTION
+				,ROOM_NOTI_CLEANING
+				,ROOM_NOTI_WATER
+				,ROOM_NOTI_TOWEL
+				,ROOM_NOTI_ETC
+				,ROOM_CHECK_IN
+				,USE_YN
+			FROM ROOM
+			WHERE 1=1
+			AND COMPANY_ID = #{companyId}
+			<if test='roomBuildingTypeId != null and roomBuildingTypeId != 0'>
+			AND ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+			</if>
+			<if test='roomFloorTypeId != null and roomFloorTypeId != 0'>
+			AND ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+			</if>
+			<if test='roomTypeId != null and roomTypeId != 0'>
+			AND ROOM_TYPE_ID = #{roomTypeId}
+			</if>
+			<if test="useYn != null and useYn !=''">
+			AND USE_YN = #{useYn}
+			</if>
+		) AS T1
+		LEFT OUTER JOIN ROOM_BUILDING_TYPE B ON B.ROOM_BUILDING_TYPE_ID = T1.ROOM_BUILDING_TYPE_ID
+		LEFT OUTER JOIN ROOM_FLOOR_TYPE F ON F.ROOM_FLOOR_TYPE_ID = T1.ROOM_FLOOR_TYPE_ID
+		LEFT OUTER JOIN ROOM_TYPE R ON R.ROOM_TYPE_ID = T1.ROOM_TYPE_ID
+		WHERE 1=1
+	</select>
+
+</mapper>

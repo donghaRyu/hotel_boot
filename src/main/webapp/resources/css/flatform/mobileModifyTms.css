@@ -1,0 +1,62 @@
+table.custom-resource-table td input{
+/* 	width: 100px;
+    margin: 0 auto; */
+}
+table.custom-resource-table td.thumbnail-td{
+	background-color: #f1f1f1;
+	width: 100px;
+}
+td.thumbnail-td img {
+	width: 100%;
+	min-height: 100px;
+}
+td.resource-btn{
+	height: 100%;
+	vertical-align: middle;
+}
+td.resource-btn button{
+	width: 100px;
+	margin-top: 10px;
+}
+
+
+.label {
+	width: 120px;
+    border: 2px dashed grey;
+    border-radius: 5px;
+    display: block;
+    padding: 2px;
+    transition: border 300ms ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.label i, .label{
+    color: grey;
+    transition: 200ms color;
+    margin: 0;
+}
+
+.label i{
+	min-height: 100px;
+	padding-top: 40px;
+}
+
+input[type=file] {
+	outline: 0;
+	opacity: 0;
+	pointer-events: none;
+	user-select: none;
+	position: absolute;
+}
+
+
+.name-td span {
+  display: block;
+  width: 200px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+

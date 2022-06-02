@@ -1,0 +1,4218 @@
+@charset "UTF-8";
+div.search-form-wrap div.search-form div.search-form-row .control-label{
+	padding-left:10px;
+}
+
+div.template-header-div select{
+	width: 300px;
+    display: inline-block;
+    vertical-align: middle;
+}
+div.search-form-wrap div#templateImageWrap{
+	height: 150px;
+}
+div.search-form-wrap div#templateImageWrap img{
+	height: 100%;
+}
+
+div.custom-themeModify-wrap{
+	position: fixed;
+	top: 0%;
+	width: 90%;
+	padding: 0;
+	margin: 0 auto;
+	z-index: 10;
+}
+.custom-themeModify-wrap .card-body{
+	/* overflow: auto; */
+}
+.custom-themeModify-wrap .card-body::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-themeModify-wrap .card-body::-webkit-scrollbar-thumb {
+  background-color: #2f3542;
+  border-radius: 10px;
+  background-clip: padding-box;
+  border: 1px solid transparent;
+}
+.custom-themeModify-wrap .card-body::-webkit-scrollbar-track {
+  background-color: grey;
+  border-radius: 15px;
+  box-shadow: inset 0px 0px 5px white;
+}
+
+
+
+div.custom-themeModify-wrap div.custom-themeModify-card{
+	width: 50%;
+	margin: 0;
+	padding: 0;
+	box-shadow: 5px 5px 5px;
+	border: 10px solid #525f78;
+	border-radius: 0px;
+}
+/*저장,삭제 버튼 Div 공통*/
+div.save-delete-btn-div{
+	right:5%;
+	z-index: 10;
+}
+div.save-delete-btn-div .btn{
+	width: 200px;
+	height:55px;
+}
+div.save-delete-btn-div .btn-primary{
+	background-color: #19849b;
+	border-color:#19849b;
+}
+.btn-primary{
+	height : 38px;
+}
+.btn-warning{
+	height : 38px;
+}
+/*저장,삭제 버튼 Div 공통 끝*/
+/*테마 제목 , 다국어 아아콘*/
+#template-body-header{
+	padding: 20px;
+}
+#template-body-header div.lang-icon-div{
+
+}
+#template-body-header div.lang-icon-div a.lang-icon-a{
+    margin: 0 10px;
+}
+
+#template-body-header div.lang-icon-div a.lang-icon-a img.lang-icon-img{
+	width: 50px;
+}
+
+#template-body-header div.lang-icon-div a.lang-icon-a img.selected{
+	border: 1px solid black;
+}
+.h5-common{
+	font-weight: bold;
+}
+div.popup-btn-div{
+	text-align: center;
+	position : absolute;
+	bottom:5px;
+	width:90%;
+}
+.popup-save-btn{
+	background-color: #19849b;
+	border-color: #19849b;
+	width: 30%;
+}
+.popup-cancel-btn{
+	width: 30%;
+}
+.custom-checkbox{
+	padding-left: 2rem;
+}
+div.custom-themeModify-wrap .form-control{
+	height: 30px;
+	padding: 0;
+	padding-bottom: 2px;
+	font-size:13px;
+}
+
+/*미리보기 공통*/
+div.template-body-div{
+	margin:0 auto;
+	width:100%;
+	text-align: center;
+	vertical-align: middle;
+	min-height: 400px;
+	padding: 20px;
+}
+
+div.template-body-div ul,li{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+div.template-body-div ul.template-preview-ul{
+    vertical-align: middle;
+    margin-bottom:200px;
+    width: 100%;
+    list-style: none;
+    height: 590px;
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-header{
+	height: 50px;
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-header input.alias-input{
+	width: 200px;
+    display: inline-block;
+    margin: 0 10px;
+    vertical-align: middle;
+}
+div.template-body-div ul.template-preview-ul li.template-item-header button.alias-button{
+
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-content{
+	width:1000px;
+	position: relative;
+	height: 85%;
+	margin : 0 auto;
+	margin-top: 100px;
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-footer{
+	height: 10%;
+	margin-top: 20px;
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-content::after{
+	content:"";
+	display: block;
+ 	clear:both;
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-content div.view-wrap{
+	position: absolute;
+}
+
+/* 추가 버튼 */
+div.template-body-div ul.template-preview-ul li.template-item-content div.view-wrap div.addView-div{
+	position: absolute;
+    width: 20px;
+    /* left: -25px; */
+    left : 5px;
+    top: 5px;
+    z-index: 6;
+}
+div.template-body-div ul.template-preview-ul li.template-item-content div.view-wrap div.addView-div a.addView-a{
+	width: 100%;
+}
+
+div.template-body-div ul.template-preview-ul li.template-item-content div.view-wrap div.addView-div a.addView-a img.addView-img{
+	width: 100%;
+}
+/* 삭제 버튼 */
+li.preview-item{
+	position: relative;
+}
+
+li.preview-item div.removeView-div{
+	position: absolute;
+	width: 20px;
+    right: 5px;
+    top: 5px;
+	z-index: 9;
+}
+
+li.preview-item div.removeView-div  a.removeView-a{
+	width: 100%;
+}
+
+li.preview-item div.removeView-div  a.removeView-a img.removeView-img{
+	width: 100%;
+}
+
+/*슬라이더 버튼*/
+div.slider-move-btn-left{
+	position: absolute;
+	width: 10%;
+	left: 0px;
+	z-index: 7;
+	display:inline-block;
+	height: 30%;
+	top: 30%;
+}
+div.slider-move-btn-left a{
+	width: 100%;
+}
+div.slider-move-btn-left a img{
+	width: 100%;
+	height: 100%
+}
+div.slider-move-btn-right{
+	position: absolute;
+	width: 10%;
+	right: 0px;
+	z-index: 7;
+	display:inline-block;
+	height: 30%;
+	top: 30%;
+}
+div.slider-move-btn-right a{
+	width: 100%;
+}
+div.slider-move-btn-right a img{
+	width: 100%;
+	height: 100%
+}
+div.content-background-button{
+	width:100%;
+	height:70px;
+	top: -70px;
+}
+div.content-background-button button{
+	border:1px dashed #387883;
+	width:100%;
+	height: 100%;
+	background-color: white;
+	color:black;
+}
+div.select-page-div{
+	text-align: left;
+	margin-top: 30px;
+}
+div.select-page-div label{
+	font-size: 30px;
+}
+div.select-page-div .page-id-label{
+	font-size:10px;
+	vertical-align : middle;
+	color: gray;
+}
+div.select-page-div button{
+	float : right;
+}
+div.select-page-div input[type=checkbox]{
+	width: 20px;
+	height: 20px;
+	margin-right:10px;
+}
+div.select-lang-div{
+	font-size: 18px;
+	width : 100%;
+	height: 50px;
+	margin : 0 auto;
+}
+div.select-lang-div .col-md-3{
+	border: 1px solid #c0c0c0;
+	background-color: white;
+	font-weight:bold;
+}
+div.select-lang-div button:hover{
+	border: 2px solid #0000ff;
+	cursor: pointer;
+}
+.file-upload-atag{
+	font-size: 0.7rem;
+	color: #b3b3b3;
+}
+div.return-file-upload{
+	padding:20px;
+}
+.red-strong{
+	color: red;
+}
+div.select-lang-div .col-md-3{
+	border: 1px solid gray;
+	border-bottom:#19759b;
+}
+div.content-background ul li img.background{
+	border:1px dashed #387883;
+}
+.alias-input{
+	max-width: 300px;
+	float:right;
+}
+div.common-div{
+	text-align:center;
+}
+/*각 ViewItem별 이미지 Label*/
+div.content-background .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #ecf3f5;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:20;
+	top : 0;
+}
+div.content-menu .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #d7d7d7;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:5;
+	top : 0;
+}
+div.content-logo .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #d7d7d7;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:5;
+	top : 0;
+}
+div.content-banner .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #ffffff;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:5;
+	top : 0;
+}
+div.content-center .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #ffffff;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:5;
+	top : 0;
+}
+div.content-album .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #ffffff;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:5;
+}
+div.content-gallery .common-div{
+	width: 100%;
+	height: 100%;
+	background-color: #ffffff;
+	border : 1px dashed #387883;
+	position:absolute;
+	z-index:5;
+	top : 0;
+}
+pre.pre-select-img{
+	color: #808080;
+	font-size: 0.7rem;
+}
+div.common-select-label-div{
+	top:20%;
+}
+div.common-select-label-div pre{
+	margin: 0 auto;
+}
+div.content-background-button .select-img-span{
+	color: #808080;
+	font-size: 0.7rem;
+}
+img.lang-icon-img{
+	width: 6%;
+}
+.preview-item a{
+	display: block;
+	height: 100%;
+}
+.preview-item img{
+  	-webkit-transition: all .5s ease;
+  	-moz-transition: all .5s ease;
+ 	-ms-transition: all .5s ease;
+  	-o-transition: all .5s ease;
+  	transition: all .5s ease;
+}
+.preview-item img:hover{
+	-webkit-transform:scale(1.2);
+    -moz-transform:scale(1.2);
+    -ms-transform:scale(1.2);
+    -o-transform:scale(1.2);
+    transform:scale(1.2);
+}
+
+.drop {
+	overflow: hidden;
+}
+.preview-item .common-div{
+ 	-webkit-transition: all .5s ease;
+  	-moz-transition: all .5s ease;
+  	-ms-transition: all .5s ease;
+ 	-o-transition: all .5s ease;
+  	transition: all .5s ease;
+}
+.preview-item .common-div:hover{
+	-webkit-transform:scale(1.2);
+    -moz-transform:scale(1.2);
+    -ms-transform:scale(1.2);
+    -o-transform:scale(1.2);
+    transform:scale(1.2);
+}
+/* background에는 적용하지 않는다. */
+div.content-background img:hover{
+	-webkit-transform:scale(1);
+    -moz-transform:scale(1);
+    -ms-transform:scale(1);
+    -o-transform:scale(1);
+    transform:scale(1);
+}
+div.content-background .common-div:hover{
+	-webkit-transform:scale(1);
+    -moz-transform:scale(1);
+    -ms-transform:scale(1);
+    -o-transform:scale(1);
+    transform:scale(1);
+}
+/*미리 보기 공통 끝*/
+
+/*레이어 팝업*/
+#template-layer-popup div.card-body{
+    height: 700px;
+	overflow: auto;
+}
+div.custom-themeModify-wrap img.custom-edit-preview{
+	width: 100%;
+	height:160px;
+	background: #f1f1f1;
+	border:1px solid #c0c0c0;
+}
+#template-layer-popup div.card-body div.view-item{
+    padding: 17px;
+    box-shadow: 2px 2px 2px;
+    background: #fcfcfc;
+    color:#495057;
+}
+#template-layer-popup div.card-body div.page-header label{
+	color: #f1f1f1;
+}
+#template-layer-popup div.card-header div.scrollButtonWrap{
+    position: absolute;
+    top: 100px;
+    right: 60px;
+    width: 100px;
+    padding: 0;
+    margin: 0;
+    z-index: 4;
+}
+#template-layer-popup div.card-header div.scrollButtonWrap a{
+	width: 50%;
+    padding: 0;
+    margin: 0;
+    float: left;
+}
+#template-layer-popup div.card-header div.scrollButtonWrap a img{
+	width: 100%;
+}
+
+/*레이어 팝업 끝*/
+
+
+/*####################### T001 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T001 레이아웃 템플릿 가로 메뉴형
+사용view : background logo banner center menu
+*/
+.T001 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T001 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T001 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T001 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T001 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T001 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T001 div.content-logo {
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T001 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T001 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T001 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T001 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+
+.T001 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-logo ul li a .logo .common-select-label-div{
+	margin-top: 4%;
+}
+
+/*------------banner----------- */
+.T001 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T001 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T001 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+.T001 div.content-banner ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T001 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T001 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T001 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T001 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-banner ul li a .banner .common-select-label-div{
+	margin-top: 50%;
+}
+/*------------center----------- */
+.T001 div.content-center {
+	width: 56%;
+    z-index: 1;
+    left: 22%;
+    top: 22%;
+    height: 50%;
+}
+.T001 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T001 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T001 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T001 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T001 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-center ul li a .center .common-select-label-div{
+	margin-top: 17%;
+}
+/*------------menu----------- */
+.T001 div.content-menu{
+	width: 100%;
+    bottom: 7%;
+    z-index: 1;
+	height: 21%;
+}
+.T001 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T001 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 10%;
+	height: 100%;
+}
+
+.T001 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T001 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T001 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-menu ul li a .menu .common-select-label-div{
+	margin-top: 23%;
+}
+/*------------title----------- */
+.T001 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T001 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T001 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T001 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T001 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T001 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T001 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T001 템플릿에 따른 고유 디자인 끝 #################### */
+
+
+/*####################### T002 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T002 레이아웃 템플릿 세로 메뉴형
+사용view : background logo center menu
+*/
+.T002 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T002 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T002 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T002 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T002 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------logo----------- */
+/* logo*/
+.T002 div.content-logo {
+	width: 14%;
+    z-index: 1;
+    left: 43%;
+    top: 7%;
+    height: 11%;
+}
+.T002 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T002 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T002 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T002 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T002 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-logo ul li a .common-select-label-div{
+	margin-top: 7%;
+}
+/*------------banner----------- */
+.T002 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T002 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T002 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T002 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T002 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T002 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T002 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------center----------- */
+.T002 div.content-center {
+	width: 78%;
+    z-index: 1;
+    top: 22%;
+    left: 1%;
+    height: 77%;
+}
+.T002 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T002 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T002 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T002 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T002 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-center ul li a .common-select-label-div{
+	margin-top: 20%;
+}
+/*------------menu----------- */
+.T002 div.content-menu{
+	width: 20%;
+    bottom: 0%;
+    z-index: 1;
+    height: 78%;
+    right: 0%;
+}
+.T002 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+    display: table;
+    content: "";
+    display: block;
+    clear: both;
+}
+.T002 div.content-menu ul li{
+    width: 100%;
+    height: 16.66666666666667%;
+}
+
+.T002 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T002 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T002 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-menu ul li a .menu .common-select-label-div{
+	margin-top: 7%;
+}
+/*------------title----------- */
+.T002 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T002 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T002 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T002 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T002 div.content-title ul li a img.menu{
+	width: 100%;
+	border: 1px dashed black;
+	height: 100%;
+}
+.T002 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T002 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T002 템플릿에 따른 고유 디자인 끝 #################### */
+
+/*####################### T003 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T003 레이아웃 템플릿 앨범 슬라이더
+사용view : background logo banner center menu
+*/
+.T003 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T003 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T003 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T003 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T003 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T003 div.content-logo {
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T003 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T003 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T003 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T003 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T003 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------banner----------- */
+.T003 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T003 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T003 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T003 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T003 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T003 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T003 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------center----------- */
+.T003 div.content-center {
+	width: 56%;
+    z-index: 1;
+    left: 22%;
+    top: 22%;
+    height: 50%;
+}
+.T003 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T003 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T003 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T003 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T003 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------menu----------- */
+.T003 div.content-menu{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T003 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T003 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T003 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+
+.T003 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.T003 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------title----------- */
+.T003 div.content-title{
+    width: 96%;
+    top: 0%;
+    z-index: 1;
+    height: 18%;
+    left: 2%;
+    /* title은 사용하는지 안하는지 아직 모름. */
+    /* border: 1px dashed #387883; */
+
+}
+.T003 div.content-title ul{
+	width: 100%;
+    height: 100%;
+    display: table;
+    content: "";
+    display: block;
+    clear: both;
+}
+.T003 div.content-title ul li{
+	width: 100%;
+	height: 100%;
+}
+
+.T003 div.content-title ul li a{
+	display: inline-flex;
+  	height: 100%;
+  	width: 100%;
+  	align-items: center;
+}
+
+.T003 div.content-menu ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+
+.T003 div.content-title ul li a span.subject{
+    display: table-cell;
+    height: 50%;
+    vertical-align: middle;
+    border: 1px dashed black;
+    width: 100%;
+    text-align: left;
+    font-size: 26px;
+}
+.T003 div.content-title ul li a span.content{
+    display: table-cell;
+    height: 50%;
+    vertical-align: middle;
+    border: 1px dashed black;
+    width: 100%;
+    text-align: left;
+    font-size: 26px;
+}
+
+/*------------album----------- 현재 T003 에만 있음 */
+.T003 div.content-album {
+	width: 100%;
+    height: 80%;
+    top: 15%;
+    overflow: hidden;
+}
+.T003 div.content-album div.slider{
+	position: absolute;
+	left: 0px;
+	height: 100%;
+}
+
+.T003 div.content-album ul.preview-items{
+	width: 1000px;
+	height: 100%;
+	float: left;
+	height: 96%;
+}
+.T003 div.content-album ul.preview-items li{
+    position: relative;
+    display: table-cell;
+    float: left;
+    padding: 10px;
+}
+.T003 div.content-album ul.preview-items li a{
+	height: 80%;
+	position: absolute;
+	width: 93%
+}
+.T003 div.content-album ul.preview-items li a img.album{
+	width:100%;
+	height:100%;
+	border: 1px dashed black;
+	left: 0;
+	position: absolute;
+}
+.T003 div.content-album ul.preview-items li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-album ul.preview-items li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-album ul li a .common-select-label-div{
+	margin-top: 18%;
+}
+/*------------gallery----------- 현재 T003 에만 있음 */
+.T003 div.content-gallery {
+	width: 100%;
+    height: 80%;
+    top: 20%;
+    overflow: hidden;
+}
+.T003 div.content-gallery div.slider{
+	position: absolute;
+	left: 0px;
+	height: 100%;
+}
+
+.T003 div.content-gallery ul.preview-items{
+	width: 1000px;
+	height: 100%;
+	float: left;
+	height: 96%;
+}
+.T003 div.content-gallery ul.preview-items li{
+    position: relative;
+    display: table-cell;
+    float: left;
+    padding: 10px;
+}
+.T003 div.content-gallery ul.preview-items li a{
+
+}
+.T003 div.content-gallery ul.preview-items li a img.album{
+	width:100%;
+	height:80%;
+	border: 1px dashed black;
+}
+.T003 div.content-gallery ul.preview-items li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T003 div.content-gallery ul.preview-items li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T003 템플릿에 따른 고유 디자인 끝 #################### */
+
+
+
+/*####################### T004 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T004 레이아웃 템플릿 갤러리 슬라이더
+사용view : background logo banner center menu
+*/
+.T004 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T004 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T004 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T004 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T004 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T004 div.content-logo {
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T004 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T004 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T004 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T004 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T004 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------banner----------- */
+.T004 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T004 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T004 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T004 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T004 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T004 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T004 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------center----------- */
+.T004 div.content-center {
+	width: 56%;
+    z-index: 1;
+    left: 22%;
+    top: 22%;
+    height: 50%;
+}
+.T004 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T004 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T004 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T004 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T004 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------menu----------- */
+.T004 div.content-menu{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T004 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T004 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T004 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+
+.T004 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.T004 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------title----------- */
+.T004 div.content-title{
+    width: 96%;
+    top: 0%;
+    z-index: 1;
+    height: 18%;
+    left: 2%;
+}
+.T004 div.content-title ul{
+	width: 100%;
+    height: 100%;
+    display: table;
+    content: "";
+    display: block;
+    clear: both;
+}
+.T004 div.content-title ul li{
+	width: 100%;
+	height: 100%;
+}
+
+.T004 div.content-title ul li a{
+	display: inline-flex;
+  	height: 100%;
+  	width: 100%;
+  	align-items: center;
+}
+
+.T004 div.content-menu ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+
+.T004 div.content-title ul li a span.subject{
+    display: table-cell;
+    height: 50%;
+    vertical-align: middle;
+    border: 1px dashed black;
+    width: 100%;
+    text-align: left;
+    font-size: 26px;
+}
+.T004 div.content-title ul li a span.content{
+    display: table-cell;
+    height: 50%;
+    vertical-align: middle;
+    border: 1px dashed black;
+    width: 100%;
+    text-align: left;
+    font-size: 26px;
+}
+
+/*------------album----------- 현재 T003 에만 있음 */
+.T004 div.content-album {
+	width: 100%;
+    height: 80%;
+    top: 20%;
+    overflow: hidden;
+}
+.T004 div.content-album div.slider{
+	position: absolute;
+	left: 0px;
+	height: 100%;
+}
+
+.T004 div.content-album ul.preview-items{
+	width: 1000px;
+	height: 100%;
+	float: left;
+	height: 96%;
+}
+.T004 div.content-album ul.preview-items li{
+    position: relative;
+    display: table-cell;
+    float: left;
+    padding: 10px;
+}
+.T004 div.content-album ul.preview-items li a{
+
+}
+.T004 div.content-album ul.preview-items li a img.album{
+	width:100%;
+	height:80%;
+	border: 1px dashed black;
+}
+.T004 div.content-album ul.preview-items li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-album ul.preview-items li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+
+/*------------gallery----------- 현재 T004 에만 있음 */
+.T004 div.content-gallery {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.T004 div.content-gallery div.slider{
+	position: absolute;
+	left: 0px;
+	height: 100%;
+}
+
+.T004 div.content-gallery ul.preview-items{
+	width: 1000px;
+	height: 100%;
+	float: left;
+	height: 96%;
+}
+.T004 div.content-gallery ul.preview-items li{
+    position: relative;
+    display: table-cell;
+    float: left;
+    padding:10px;
+}
+.T004 div.content-gallery ul.preview-items li a{
+	position: absolute;
+	width: 98%;
+	height: 100%;
+}
+.T004 div.content-gallery ul.preview-items li a img.gallery{
+	width:100%;
+	height:100%;
+	border: 1px dashed black;
+}
+.T004 div.content-gallery ul.preview-items li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-gallery ul.preview-items li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T004 div.content-gallery .common-div .common-select-label-div{
+	margin-top:20%;
+}
+/*####################### T004 템플릿에 따른 고유 디자인 끝 #################### */
+
+
+/*####################### T005 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T001 레이아웃 템플릿 가로 메뉴형
+사용view : background menu
+*/
+.T005 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T005 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T005 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T005 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T005 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T005 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T005 div.content-logo {
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T005 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T005 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T005 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T005 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T005 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T005 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------banner----------- */
+.T005 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T005 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T005 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T005 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T005 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T005 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T005 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T005 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------center----------- */
+.T005 div.content-center {
+	width: 56%;
+    z-index: 1;
+    left: 22%;
+    top: 22%;
+    height: 50%;
+}
+.T005 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T005 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T005 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T005 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T005 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T005 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+
+/*------------menu----------- */
+.T005 div.content-menu{
+	width: 100%;
+    bottom: 10%;
+    z-index: 1;
+	height: 21%;
+}
+.T005 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T005 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 10%;
+	height: 100%;
+}
+
+.T005 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T005 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T005 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T005 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T005 div.content-menu .common-div .common-select-label-div{
+	margin-top:23%;
+}
+/*------------title----------- */
+.T005 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T005 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T005 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T005 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T005 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T005 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T005 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T005 템플릿에 따른 고유 디자인 끝 #################### */
+
+/*####################### T007 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T007 레이아웃 템플릿 가로 메뉴형
+사용view : background logo banner center menu
+/*
+/*------------background----------- */
+.T007 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T007 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T007 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T007 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T007 div.content-logo{
+	width: 30%;
+    z-index: 1;
+    left: 70%;
+    /* top: 3%; */
+    height: 18%;
+}
+.T007 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T007 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-logo .common-div .common-select-label-div{
+	margin-top: 10%;
+}
+/*------------banner----------- */
+.T007 div.content-banner {
+    z-index: 1;
+    top: 25%;
+    right: 1.5%;
+    height: 73%;
+    width: 21%;
+}
+.T007 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T007 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+.T007 div.content-banner > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T007 div.content-banner > ul li:nth-child(1){
+	width: 100%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T007 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T007 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-banner .common-div .common-select-label-div{
+	margin-top:100%;
+}
+
+/*------------center----------- */
+.T007 div.content-center {
+	width: 75%;
+    z-index: 1;
+    left: 1%;
+    top: 25%;
+    height: 73%;
+}
+.T007 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T007 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-center .common-div .common-select-label-div{
+	margin-top:20%;
+}
+/*------------menu----------- */
+.T007 div.content-menu{
+	width: 70%;
+    z-index: 1;
+    height: 20%;
+    /* top: -0.5%; */
+    /* left: 1%; */
+    height: 18%;
+    left: 0%;
+}
+.T007 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+	display: table;
+	text-align: left;
+}
+.T007 div.content-menu ul li{
+    /* display: inline-table; */
+    /* table-layout: fixed; */
+    width: 100px;
+    height: 100%;
+    display: inline-table;
+    top: -17px;
+}
+
+.T007 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T007 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T007 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-menu .common-div .common-select-label-div{
+	margin-top:25%;
+}
+/*------------title----------- */
+.T007 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T007 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T007 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T007 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T007 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T007 템플릿에 따른 고유 디자인 끝 #################### */
+
+/*####################### T008 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T008 레이아웃 템플릿 세로 메뉴형
+사용view : background logo center menu
+*/
+.T008 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T008 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T008 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T008 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T008 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------logo----------- */
+/* logo*/
+.T008 div.content-logo{
+	width: 10%;
+    z-index: 1;
+    left: 45%;
+    top: 4%;
+    height: 15%;
+}
+.T008 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T008 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T008 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T008 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T008 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-logo ul li a .common-select-label-div{
+	margin-top: 18%;
+}
+/*------------banner----------- */
+.T008 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T008 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T008 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T008 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T008 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T008 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T008 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------center----------- */
+.T008 div.content-center {
+	width: 66%;
+    z-index: 1;
+    top: 22%;
+    left: 1%;
+    height: 75%;
+}
+.T008 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T008 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T008 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T008 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T008 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-center ul li a .common-select-label-div{
+	margin-top: 25%;
+}
+/*------------menu----------- */
+.T008 div.content-menu{
+	width: 32%;
+    bottom: 0;
+    z-index: 1;
+    height: 50%;
+    right: 0;
+    top: 20%;
+}
+.T008 div.content-menu ul{
+	width: 100%;
+    height: 100%;
+    display: table;
+    content: "";
+    display: block;
+    clear: both;
+    text-align: left;
+}
+.T008 div.content-menu ul li{
+	width: 48%;
+    height: 38%;
+    display: inline-block;
+}
+
+.T008 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+}
+
+.T008 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T008 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-menu ul li a .common-select-label-div{
+	margin-top: 20%;
+}
+/*------------title----------- */
+.T008 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T008 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T008 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T008 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T008 div.content-title ul li a img.menu{
+	width: 100%;
+	border: 1px dashed black;
+	height: 100%;
+}
+.T008 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T008 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T008 템플릿에 따른 고유 디자인 끝 #################### */
+
+/*####################### T009 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T009 레이아웃 템플릿 가로 메뉴형
+사용view : background logo banner center menu
+/*
+/*------------background----------- */
+.T009 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T009 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T009 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T009 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T009 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T009 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T009 div.content-logo{
+	width: 14%;
+    z-index: 1;
+    left: 43%;
+    top: 3%;
+    height: 20%;
+}
+.T009 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T009 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T009 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T009 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T009 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-logo .common-div .common-select-label-div{
+	margin-top:20%;
+}
+/*------------banner----------- */
+.T009 div.content-banner {
+	z-index: 1;
+    top: 25%;
+    right: 1.5%;
+    height: 51%;
+    width: 37%;
+}
+.T009 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T009 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+.T009 div.content-banner ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T009 div.content-banner > ul li:nth-child(1){
+	width: 100%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T009 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T009 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T009 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-banner .common-div .common-select-label-div{
+	margin-top:30%;
+}
+/*------------center----------- */
+.T009 div.content-center {
+	width: 60%;
+    z-index: 1;
+    left: 1%;
+    top: 25%;
+    height: 51%;
+}
+.T009 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T009 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T009 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T009 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T009 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-center .common-div .common-select-label-div{
+	margin-top:18%;
+}
+/*------------menu----------- */
+.T009 div.content-menu{
+    width: 98%;
+    z-index: 1;
+    height: 21%;
+    left: 1%;
+    bottom: 5.5%;
+}
+.T009 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T009 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 11%;
+	height: 100%;
+}
+
+.T009 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T009 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+}
+.T009 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-menu .common-div .common-select-label-div{
+	margin-top:23%;
+}
+/*------------title----------- */
+.T009 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T009 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T009 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T009 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T009 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T009 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T009 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T009 템플릿에 따른 고유 디자인 끝 #################### */
+
+
+/*####################### T010 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T010 레이아웃 템플릿 가로 메뉴형
+사용view : background menu
+*/
+.T010 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T010 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T010 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T010 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T010 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T010 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T010 div.content-logo {
+	width: 10%;
+    z-index: 1;
+    left: 45%;
+    top: 3%;
+    height: 15%;
+}
+.T010 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T010 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T010 div.content-logo > ul li a{
+	width: 100%;
+	height: 100%;
+	display: block;
+	position: absolute;
+	left: 0;
+}
+.T010 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T010 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-logo .common-div .common-select-label-div{
+	margin-top:23%;
+}
+/*------------banner----------- */
+.T010 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T010 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T010 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T010 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T010 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T010 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T010 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------center----------- */
+.T010 div.content-center {
+	width: 56%;
+    z-index: 1;
+    left: 22%;
+    top: 22%;
+    height: 50%;
+}
+.T010 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T010 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T010 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T010 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T010 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+
+/*------------menu----------- */
+.T010 div.content-menu{
+	width: 100%;
+    bottom: 38%;
+    z-index: 1;
+    height: 18%;
+}
+.T010 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T010 div.content-menu ul li{
+	display: inline-table;
+    table-layout: fixed;
+    width: 8%;
+    height: 100%;
+    float: right;
+}
+
+.T010 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T010 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T010 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-menu .common-div .common-select-label-div{
+	margin-top:30%;
+}
+/*------------title----------- */
+.T010 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T010 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T010 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T010 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T010 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T010 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T010 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T010 템플릿에 따른 고유 디자인 끝 #################### */
+
+/*####################### T012 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T012 레이아웃 템플릿 가로 메뉴형
+사용view : background logo banner center menu
+*/
+.T012 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T012 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T012 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T012 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T012 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T012 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T012 div.content-logo {
+	width: 10%;
+    z-index: 1;
+    left: 45%;
+    top: 3%;
+    height: 16%;
+}
+.T012 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T012 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T012 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+	left: 0;
+}
+.T012 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T012 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-logo .common-div .common-select-label-div{
+	margin-top:23%;
+}
+/*------------banner----------- */
+.T012 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 64%;
+    height: 20%;
+}
+.T012 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T012 div.content-banner > ul li{
+    height: 100%;
+    display: inline-block;
+    width: 33%;
+}
+.T012 div.content-banner ul li a{
+	width: 100%;
+    position: absolute;
+}
+.T012 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+	/* height: 35%; */
+}
+.T012 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-banner .common-div .common-select-label-div{
+	margin-top:10%;
+}
+/*------------center----------- */
+.T012 div.content-center {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 20%;
+    height: 44%;
+}
+.T012 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T012 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T012 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+	left: 0;
+}
+.T012 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T012 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-center .common-div .common-select-label-div{
+	margin-top:8%;
+}
+/*------------menu----------- */
+.T012 div.content-menu{
+	width: 100%;
+    bottom: 3.5%;
+    z-index: 1;
+    height: 16%;
+}
+.T012 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T012 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 11%;
+	height: 100%;
+}
+
+.T012 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left: 0;
+}
+
+.T012 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.T012 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-menu .common-div .common-select-label-div{
+	margin-top:20%;
+}
+/*------------title----------- */
+.T012 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T012 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T012 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T012 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T012 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T012 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T012 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T012 템플릿에 따른 고유 디자인 끝 #################### */
+
+
+
+/*####################### T013 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T013 레이아웃 템플릿 가로 메뉴형
+사용view : background logo banner center menu
+*/
+.T013 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T013 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T013 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T013 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T013 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T013 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T013 div.content-logo {
+	width: 13%;
+    z-index: 1;
+    height: 20%;
+    top: 2%;
+    left: 2%;
+}
+.T013 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T013 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T013 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T013 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed #000;
+}
+.T013 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-logo .common-div .common-select-label-div{
+	margin-top:23%;
+}
+/*------------banner----------- */
+.T013 div.content-banner {
+	width: 18%;
+    z-index: 1;
+    top: 24%;
+    right: 2%;
+    height: 73%;
+}
+.T013 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T013 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+.T013 div.content-banner ul li a{
+	width: 100%;
+    position: absolute;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T013 div.content-banner > ul li:nth-child(1){
+	width: 100%;
+    height: 50%;
+    float: left;
+    display: block;
+}
+.T013 div.content-banner > ul li:nth-child(2){
+	width: 100%;
+    height: 50%;
+    float: left;
+    display: block;
+}
+.T013 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T013 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-banner .common-div .common-select-label-div{
+	margin-top:40%;
+}
+/*------------center----------- */
+.T013 div.content-center {
+	width: 77%;
+    z-index: 1;
+    left: 2%;
+    top: 24%;
+    height: 73%;
+}
+.T013 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T013 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T013 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+}
+.T013 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T013 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-center .common-div .common-select-label-div{
+	margin-top:20%;
+}
+/*------------menu----------- */
+.T013 div.content-menu{
+	width: 82%;
+    z-index: 1;
+    height: 20%;
+    right: 2%;
+    top: -1.5%;
+}
+.T013 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T013 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T013 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	position: absolute;
+	left:0;
+}
+
+.T013 div.content-menu ul li a img.menu{
+	border: 1px dashed #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.T013 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-menu .common-div .common-select-label-div{
+	margin-top:29%;
+}
+/*------------title----------- */
+.T013 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T013 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T013 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T013 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T013 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T013 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T013 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T013 템플릿에 따른 고유 디자인 끝 #################### */
+

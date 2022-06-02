@@ -1,0 +1,20 @@
+@charset "UTF-8";
+table.custom-resource-table td input{
+	width: 100px;
+    margin: 0 auto;
+}
+table.custom-resource-table td.thumbnail-td{
+	background-color: #f1f1f1;
+	width: 100px;
+}
+td.thumbnail-td img {
+	width: 100%;
+}
+td.resource-btn{
+	height: 100%;
+	vertical-align: middle;
+}
+td.resource-btn button{
+	width: 110px;
+	margin-top: 10px;
+}

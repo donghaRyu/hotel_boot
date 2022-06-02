@@ -1,0 +1,41 @@
+@charset "UTF-8";
+div.form-row > div{
+	text-align: center;
+}
+div.custom-thumbnail-div{
+	text-align: center;
+}
+div.custom-thumbnail-div img{
+	width: 50%;
+}
+<!-- 파일 업로드 페이지 전용 -->
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+.fade.in {
+    opacity: 1;
+}
+div.card{
+	margin-top : 5%;
+}
+#resource-preview-video {
+	display: none;
+	max-width: 100%;
+}
+
+div.col-md-6{
+	margin-top : 1%;
+}
+div.col-md-6 .form-row{
+	margin-bottom:15px;
+}
+div.col-md-6 .form-row .col-md-4{
+	margin-left : 0px;
+}
+
+div.form-row .col-md-4{
+	margin-left: 10%;
+}
+img#resource-preview-image{
+	border : 1px solid #ccc;
+}

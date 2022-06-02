@@ -1,0 +1,320 @@
+@charset "UTF-8";
+/*####################### T007 템플릿에 따른 고유 디자인 #################### */
+/**
+설명 : T007 레이아웃 템플릿 가로 메뉴형
+사용view : background logo banner center menu
+/*
+/*------------background----------- */
+div.content-background-button{
+	right: 0px;
+    top: -38px;
+}
+
+.T007 div.content-background {
+	width: 100%;
+	z-index: 0;
+	height: 100%;
+}
+.T007 div.content-background ul{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-background ul li {
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-background ul li img.background{
+	width: 100%;
+	height: 100%;
+	/* border: 1px dashed black; */
+}
+.T007 div.content-background ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.T007 div.content-background ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------logo----------- */
+/* logo*/
+.T007 div.content-logo{
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T007 div.content-logo {
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T007 div.content-logo {
+	width: 22%;
+    z-index: 1;
+    left: 2.5%;
+    top: 3%;
+    height: 11%;
+}
+.T007 div.content-logo > ul{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-logo > ul li{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-logo > ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T007 div.content-logo > ul li a img.logo{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-logo ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-logo ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------banner----------- */
+.T007 div.content-banner {
+	width: 100%;
+    z-index: 1;
+    left: 0%;
+    top: 22%;
+    height: 50%;
+}
+.T007 div.content-banner > ul{
+    width: 100%;
+    height: 100%;
+}
+.T007 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+.T007 div.content-banner > ul li{
+    width: 100%;
+    height: 100%;
+}
+/*광고 개수에 따른 위치 값 css 필요*/
+.T007 div.content-banner > ul li:nth-child(1){
+	width: 20%;
+	height: 100%;
+	float: left;
+	display: block;
+}
+.T007 div.content-banner > ul li:nth-child(2){
+	width: 20%;
+	height: 100%;
+	float: right;
+	display: block;
+}
+.T007 div.content-banner > ul li a img.banner{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-banner ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-banner ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/*------------center----------- */
+.T007 div.content-center {
+	width: 56%;
+    z-index: 1;
+    left: 22%;
+    top: 22%;
+    height: 50%;
+}
+.T007 div.content-center ul{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-center ul li{
+	width: 100%;
+    height: 100%;
+}
+.T007 div.content-center ul li a{
+	width: 100%;
+    height: 100%;
+    display: block;
+}
+.T007 div.content-center ul li a img.center{
+	width: 100%;
+	height: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-center ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-center ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+
+/*------------menu----------- */
+.T007 div.content-menu{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T007 div.content-menu ul{
+	width: 100%;
+	height: 100%;
+}
+.T007 div.content-menu ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T007 div.content-menu ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+
+.T007 div.content-menu ul li a img.menu{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-menu ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-menu ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*------------title----------- */
+.T007 div.content-title{
+	width: 100%;
+    bottom: 0%;
+    z-index: 1;
+	height: 18%;
+}
+.T007 div.content-title ul{
+	width: 100%;
+	height: 100%;
+}
+.T007 div.content-title ul li{
+	display: inline-table;
+	table-layout:fixed;
+	width: 12%;
+	height: 100%;
+}
+
+.T007 div.content-title ul li a{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+}
+.T007 div.content-title ul li a img.title{
+	width: 100%;
+	border: 1px dashed black;
+}
+.T007 div.content-title ul li a span.subject{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 24px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.T007 div.content-title ul li a span.content{
+	width: 100%;
+	border: 1px dashed black;
+	position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+/*####################### T007 템플릿에 따른 고유 디자인 끝 #################### */

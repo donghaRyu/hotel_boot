@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.manage.dao.ManageDao">
+	<select id="selectRoomList" parameterType="manageVo" resultType="manageVo" statementType="PREPARED">
+		SELECT
+			T1.ROOM_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_BUILDING_TYPE_ID
+			,T1.ROOM_FLOOR_TYPE_ID
+			,T1.ROOM_NAME
+			,T1.ROOM_TYPE_ID
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.USE_YN
+			,T1.ROOM_NOTI_INTERRUPTION
+			,T1.ROOM_NOTI_CLEANING
+			,T1.ROOM_NOTI_WATER
+			,T1.ROOM_NOTI_TOWEL
+			,T1.ROOM_NOTI_ETC
+			,T1.ROOM_CHECK_IN
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T2.ROOM_BUILDING_TYPE_NAME
+			,T2.ROOM_BUILDING_TYPE_CODE
+			,T3.ROOM_FLOOR_TYPE_NAME
+			,T3.ROOM_FLOOR_TYPE_CODE
+			,T4.ROOM_TYPE_NAME
+			,T4.ROOM_TYPE_CODE
+		FROM (
+			SELECT
+				ROOM_ID
+				,COMPANY_ID
+				,ROOM_BUILDING_TYPE_ID
+				,ROOM_FLOOR_TYPE_ID
+				,ROOM_NAME
+				,ROOM_TYPE_ID
+				,ROOM_USER_GRADE
+				,ROOM_USER_REGION
+				,ROOM_USER_NAME
+				,USE_YN
+				,ROOM_NOTI_INTERRUPTION
+				,ROOM_NOTI_CLEANING
+				,ROOM_NOTI_WATER
+				,ROOM_NOTI_TOWEL
+				,ROOM_NOTI_ETC
+				,ROOM_CHECK_IN
+				,DATE_FORMAT(REGISTER_DATE ,'%Y-%m-%d %H:%i:%S') as REGISTER_DATE
+				,DATE_FORMAT(UPDATE_DATE ,'%Y-%m-%d %H:%i:%S') as UPDATE_DATE
+			FROM ROOM
+			WHERE 1=1
+			AND USE_YN = #{useYn}
+			AND COMPANY_ID = #{companyId}
+		) T1
+		LEFT OUTER JOIN ROOM_BUILDING_TYPE T2 ON T2.ROOM_BUILDING_TYPE_ID = T1.ROOM_BUILDING_TYPE_ID
+    	LEFT OUTER JOIN ROOM_FLOOR_TYPE T3 ON T3.ROOM_FLOOR_TYPE_ID = T1.ROOM_FLOOR_TYPE_ID
+    	LEFT OUTER JOIN ROOM_TYPE T4 ON T4.ROOM_TYPE_ID = T1.ROOM_TYPE_ID
+    	WHERE 1=1
+		<choose>
+	    	<when test="sortType != null and sortType == 'floor'">
+	        	ORDER BY T2.ROOM_BUILDING_TYPE_NAME ASC, T3.ROOM_FLOOR_TYPE_NAME ASC, T1.ROOM_NAME ASC
+	      	</when>
+	      	<when test="sortType != null and sortType == 'room'">
+	        	ORDER BY T2.ROOM_BUILDING_TYPE_NAME ASC, T4.ROOM_TYPE_NAME ASC, T1.ROOM_NAME ASC
+	      	</when>
+	      	<otherwise>
+	        	ORDER BY T2.ROOM_BUILDING_TYPE_NAME ASC, T3.ROOM_FLOOR_TYPE_NAME ASC ASC, T1.ROOM_NAME ASC
+	      	</otherwise>
+		</choose>
+	</select>
+	<select id="selectRoomListByRoomBuildingTypeId" parameterType="manageVo" resultType="manageVo" statementType="PREPARED">
+		SELECT
+			T1.ROOM_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_BUILDING_TYPE_ID
+			,T1.ROOM_FLOOR_TYPE_ID
+			,T1.ROOM_TYPE_ID
+			,T1.ROOM_NAME
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.USE_YN
+			,T1.ROOM_NOTI_INTERRUPTION
+			,T1.ROOM_NOTI_CLEANING
+			,T1.ROOM_NOTI_WATER
+			,T1.ROOM_NOTI_TOWEL
+			,T1.ROOM_NOTI_ETC
+			,T1.ROOM_CHECK_IN
+			,DATE_FORMAT(T1.REGISTER_DATE ,'%Y-%m-%d %H:%i:%S') as REGISTER_DATE
+			,DATE_FORMAT(T1.UPDATE_DATE ,'%Y-%m-%d %H:%i:%S') as UPDATE_DATE
+			,T2.ROOM_BUILDING_TYPE_NAME
+			,T3.ROOM_FLOOR_TYPE_NAME
+			,T4.ROOM_TYPE_NAME
+		FROM
+		(
+			SELECT
+				ROOM_ID
+				,COMPANY_ID
+				,ROOM_BUILDING_TYPE_ID
+				,ROOM_FLOOR_TYPE_ID
+				,ROOM_TYPE_ID
+				,ROOM_NAME
+				,ROOM_USER_GRADE
+				,ROOM_USER_REGION
+				,ROOM_USER_NAME
+				,USE_YN
+				,ROOM_NOTI_INTERRUPTION
+				,ROOM_NOTI_CLEANING
+				,ROOM_NOTI_WATER
+				,ROOM_NOTI_TOWEL
+				,ROOM_NOTI_ETC
+				,ROOM_CHECK_IN
+				,DATE_FORMAT(REGISTER_DATE ,'%Y-%m-%d %H:%i:%S') as REGISTER_DATE
+				,DATE_FORMAT(UPDATE_DATE ,'%Y-%m-%d %H:%i:%S') as UPDATE_DATE
+			FROM ROOM
+			WHERE 1=1
+			AND USE_YN = 'Y'
+			<if test="companyId != null and companyId != 0">
+			AND	COMPANY_ID = #{companyId}
+			</if>
+			AND ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+		) T1
+		LEFT OUTER JOIN ROOM_BUILDING_TYPE T2 ON T2.ROOM_BUILDING_TYPE_ID = T1.ROOM_BUILDING_TYPE_ID
+    	LEFT OUTER JOIN ROOM_FLOOR_TYPE T3 ON T3.ROOM_FLOOR_TYPE_ID = T1.ROOM_FLOOR_TYPE_ID
+    	LEFT OUTER JOIN ROOM_TYPE T4 ON T4.ROOM_TYPE_ID = T1.ROOM_TYPE_ID
+        ORDER BY T2.ROOM_BUILDING_TYPE_NAME ASC, T3.ROOM_FLOOR_TYPE_NAME ASC, T1.ROOM_NAME ASC
+	</select>
+
+	<select id="selectRoom" parameterType="manageVo" resultType="manageVo" statementType="PREPARED">
+    	SELECT
+			T1.ROOM_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_BUILDING_TYPE_ID
+			,T1.ROOM_FLOOR_TYPE_ID
+			,T1.ROOM_TYPE_ID
+			,T1.ROOM_NAME
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.USE_YN
+			,T1.ROOM_NOTI_INTERRUPTION
+			,T1.ROOM_NOTI_CLEANING
+			,T1.ROOM_NOTI_WATER
+			,T1.ROOM_NOTI_TOWEL
+			,T1.ROOM_NOTI_ETC
+			,T1.ROOM_CHECK_IN
+			,DATE_FORMAT(T1.REGISTER_DATE ,'%Y-%m-%d %H:%i:%S') as REGISTER_DATE
+			,DATE_FORMAT(T1.UPDATE_DATE ,'%Y-%m-%d %H:%i:%S') as UPDATE_DATE
+			,T2.ROOM_BUILDING_TYPE_NAME
+			,T2.ROOM_BUILDING_TYPE_CODE
+			,T3.ROOM_FLOOR_TYPE_NAME
+			,T3.ROOM_FLOOR_TYPE_CODE
+			,T4.ROOM_TYPE_NAME
+			,T4.ROOM_TYPE_CODE
+    	FROM (
+    		SELECT
+    			ROOM_ID
+				,COMPANY_ID
+				,ROOM_BUILDING_TYPE_ID
+				,ROOM_FLOOR_TYPE_ID
+				,ROOM_TYPE_ID
+				,ROOM_NAME
+				,ROOM_USER_GRADE
+				,ROOM_USER_REGION
+				,ROOM_USER_NAME
+				,USE_YN
+				,ROOM_NOTI_INTERRUPTION
+				,ROOM_NOTI_CLEANING
+				,ROOM_NOTI_WATER
+				,ROOM_NOTI_TOWEL
+				,ROOM_NOTI_ETC
+				,ROOM_CHECK_IN
+				,DATE_FORMAT(REGISTER_DATE ,'%Y-%m-%d %H:%i:%S') as REGISTER_DATE
+				,DATE_FORMAT(UPDATE_DATE ,'%Y-%m-%d %H:%i:%S') as UPDATE_DATE
+    		FROM ROOM
+    		WHERE 1=1
+    		AND USE_YN = 'Y'
+    		AND COMPANY_ID = #{companyId}
+    		AND ROOM_ID = #{roomId}
+    	) T1
+    	LEFT OUTER JOIN ROOM_BUILDING_TYPE T2 ON T2.ROOM_BUILDING_TYPE_ID = T1.ROOM_BUILDING_TYPE_ID
+    	LEFT OUTER JOIN ROOM_FLOOR_TYPE T3 ON T3.ROOM_FLOOR_TYPE_ID = T1.ROOM_FLOOR_TYPE_ID
+    	LEFT OUTER JOIN ROOM_TYPE T4 ON T4.ROOM_TYPE_ID = T1.ROOM_TYPE_ID
+  	</select>
+
+  	<select id="selectDefaultRoomBuildingType" resultType="manageVo" statementType="PREPARED">
+  		SELECT
+  			ROOM_BUILDING_TYPE_ID
+  			,ROOM_BUILDING_TYPE_CODE
+  			,COMPANY_ID
+  		FROM ROOM_BUILDING_TYPE
+  		WHERE 1=1
+  		AND USE_YN = 'Y'
+  		<if test="companyId != null and companyId !=0">
+  			AND COMPANY_ID = #{companyId}
+  		</if>
+  		ORDER BY ROOM_BUILDING_TYPE_ID ASC
+  		LIMIT 1
+  	</select>
+
+  	<!-- 사용중인 건물 타입을 가져온다. -->
+	<select id="selectRoomBuildingTypeList" parameterType="manageVo" resultType="manageVo" statementType="PREPARED">
+		SELECT
+			ROOM_BUILDING_TYPE_ID
+			,COMPANY_ID
+			,ROOM_BUILDING_TYPE_CODE
+			,ROOM_BUILDING_TYPE_NAME
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM
+		ROOM_BUILDING_TYPE
+		WHERE 1=1
+		<if test="companyId != null and companyId !=0">
+		AND COMPANY_ID = #{companyId}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<select id="selectRoomNotiBeingProcessedList" resultType="manageVo" statementType="PREPARED">
+		SELECT
+			T1.ROOM_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_NAME
+			,T1.ROOM_USER_GRADE
+			,T1.ROOM_USER_REGION
+			,T1.ROOM_USER_NAME
+			,T1.ROOM_NOTI_INTERRUPTION
+			,T1.ROOM_NOTI_CLEANING
+			,T1.ROOM_NOTI_WATER
+			,T1.ROOM_NOTI_TOWEL
+			,T1.ROOM_NOTI_ETC
+			,T1.ROOM_CHECK_IN
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+		FROM (
+			SELECT
+				ROOM_ID
+				,COMPANY_ID
+				,ROOM_NAME
+				,ROOM_USER_GRADE
+				,ROOM_USER_REGION
+				,ROOM_USER_NAME
+				,ROOM_NOTI_INTERRUPTION
+				,ROOM_NOTI_CLEANING
+				,ROOM_NOTI_WATER
+				,ROOM_NOTI_TOWEL
+				,ROOM_NOTI_ETC
+				,ROOM_CHECK_IN
+				,USE_YN
+				,REGISTER_DATE
+				,UPDATE_DATE
+			FROM ROOM
+			WHERE 1=1
+			<if test="companyId !=0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			AND (ROOM_NOTI_INTERRUPTION = 'Y' OR ROOM_NOTI_CLEANING = 'Y' OR ROOM_NOTI_WATER = 'Y' OR ROOM_NOTI_TOWEL = 'Y' OR ROOM_NOTI_ETC = 'Y')
+			ORDER BY REGISTER_DATE DESC
+		) T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+	</select>
+
+	<select id="selectRoomNotiBeingProcessedListCount" parameterType="manageVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(T1.ROOM_ID)
+		FROM ROOM T1
+		WHERE 1=1
+		AND T1.COMPANY_ID = #{companyId}
+		AND (T1.ROOM_NOTI_INTERRUPTION = 'Y' OR T1.ROOM_NOTI_CLEANING = 'Y' OR T1.ROOM_NOTI_WATER = 'Y' OR T1.ROOM_NOTI_TOWEL = 'Y' OR T1.ROOM_NOTI_ETC = 'Y')
+		ORDER BY T1.REGISTER_DATE DESC
+	</select>
+
+	<select id="selectNoticeListGroupBy" parameterType="noticeLogVo" resultType="noticeLogVo" statementType="PREPARED">
+		SELECT
+			NOTICE_LOG_ID
+			,COMPANY_ID
+			,NOTICE_TYPE
+			,ACCOUNT_ID
+			,MESSAGE_KO
+			,MESSAGE_US
+			,MESSAGE_CN
+			,MESSAGE_JP
+			,REGISTER_DATE
+			,USE_YN
+		FROM NOTICE_LOG
+		WHERE 1=1
+		<if test="companyId !=null and companyId !=0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+		<if test="noticeType !=null and noticeType !='' ">
+			AND NOTICE_TYPE = #{noticeType}
+		</if>
+		ORDER BY NOTICE_LOG_ID DESC
+		LIMIT 0,10
+	</select>
+</mapper>

@@ -1,0 +1,567 @@
+@charset "UTF-8";
+
+.manage-body{
+	min-width: 1000px;
+    min-height: 1500px;
+}
+.manage-body .manage-body-select{
+	display: inline-block;
+}
+/*채널 선택 영역*/
+div.select-channel-div{
+	padding: 20px;
+    text-align: center;
+}
+div.select-channel-div select.select-channel-select{
+	display: inline-block;
+    width: 60%;
+    margin-bottom: 20px;
+}
+div.select-channel-div button.select-channel-button{
+	display: inline-block;
+    width: 60%;
+}
+.cell-small li.manager-container-cell{
+	width :calc(100%/15);
+	height: 120px;
+	font-size: 0.8em;
+}
+.cell-medium li.manager-container-cell{
+	width :calc(100%/10);
+	height: 160px;
+	font-size: 1.3em;
+}
+.cell-large li.manager-container-cell{
+	width :calc(100%/5);
+	height: 280px;
+	font-size: 1.8em;
+}
+
+div.manager-container{
+	display: table;
+	width: 100%;
+	color: #000;
+}
+div.card-body .custom-radio{
+	width: 80px;
+    display: inline-block;
+}
+div#roomInfoModal .modal-content{
+	box-shadow : 5px 5px 5px;
+	border : 10px solid #525f78;
+	border-radius : 0px;
+}
+div.modal-body .custom-radio{
+	width: 100px;
+}
+div.card-body .frontcall-rarid-wrap .custom-radio{
+	display: inline;
+}
+div#row2 .mb-4{
+	height : 500px;
+	overflow-y: auto;
+}
+div#row2 .mb-4::-webkit-scrollbar {
+  width: 15px;
+}
+div#row2 .mb-4::-webkit-scrollbar-thumb {
+  background-color: #2f3542;
+  border-radius: 10px;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+div#row2 .mb-4::-webkit-scrollbar-track {
+  background-color: grey;
+  border-radius: 15px;
+  box-shadow: inset 0px 0px 5px white;
+}
+
+div.manager-container div.room_building{
+
+}
+div.manager-container div.room_building h1{
+    font-size: 30px;
+    font-weight: bold;
+    padding: 0;
+    margin: 30px;
+	text-align: center;
+}
+div.manager-container div.room_floor{
+	margin: 10px;
+}
+div.manager-container div.room_floor h3{
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+div.manager-container ul.manager-container-row{
+	width: 100%;
+    margin: 0;
+    padding: 0;
+	display: table-row;
+	list-style: none;
+}
+
+div.manager-container ul.manager-container-row li.manager-container-cell{
+	margin: 0;
+    padding: 0;
+	display: inline-table;
+	padding: 5px;
+	cursor: pointer;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card{
+	height: 100%;
+	width: 100%;
+	box-shadow: 2px 2px 2px #000;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-header{
+	width: 100%;
+	height: 30%;
+}
+div.manager-container span{
+	margin: 0;
+	padding: 0;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-header > span.room-name{
+	width: 40%;
+    height: 90%;
+    text-align: left;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-header > span.room-vip{
+	width: 40%;
+	height: 90%;
+	text-align: left;
+	vertical-align: middle;
+	background-color: yellow;
+	color: red;
+	font-weight: bold;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-header > span.room-lang{
+	width: 20%;
+	height: 90%;
+	text-align: left;
+	vertical-align: middle;
+	float: right;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-header > span.room-lang img{
+	width: 100%;
+}
+
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-body{
+	height: 45%;
+    text-align: center;
+    display: table;
+    background-color: rgba(234, 234, 234, 0.5);
+    margin: 0 auto;
+    width: 90%;
+    margin-top: 5%;
+
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-body span{
+	display: table-cell !important;
+    height: 50%;
+    vertical-align: middle !important;
+    text-align: center;
+    word-break: keep-all;
+    font-weight: bold;
+	max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+div.manager-container ul.manager-container-row li.manager-container-cell .room-card .room-card-footer{
+	width: 100%;
+	height: 20%;
+	text-align: center;
+	vertical-align: middle;
+}
+
+div.marker-discription{
+	text-align: right;
+}
+div.marker-discription span.marker{
+	height: 10px;
+    width: 30px;
+    display: inline-block;
+}
+
+
+/*스크립트 다이나믹 클래스*/
+.border-vip{
+	border: 2px solid #ffb900;
+}
+.border-default{
+	border: 2px solid #ddd;
+}
+
+.card-default{
+	background-color: #fff;
+	color: #000;
+}
+.card-interruption{
+	background-color: #161617;
+	color: #fff;
+}
+.card-cleaning{
+	background-color: #28a745;
+	color: #fff;
+}
+.card-water{
+	background-color: #b3d7ff;
+	color: #fff;
+}
+.card-towel{
+	background-color: #ff7f00;
+	color: #fff;
+}
+.card-etc{
+	background-color: #adb5bd;
+	color: #fff;
+}
+/*2개 이상 요청*/
+.card-red{
+	background-color: red;
+	color: #fff;
+}
+
+.card .border-left-primary {
+    border-left: .5rem solid #4e73df!important;
+}
+.card .border-left-success {
+    border-left: .5rem solid #1cc88a!important;
+}
+.card .border-left-info {
+    border-left: .5rem solid #36b9cc!important;
+}
+.card .border-left-warning {
+    border-left: .5rem solid #f6c23e!important;
+}
+/*  */
+.row .card-header{
+	height:50px;
+	padding: 5px;
+	text-align: center;
+}
+.names{
+	float: left;
+	height: 45px;
+	line-height: 2.8;
+}
+.namechecks{
+	padding-top : 10px;
+	float: right;
+	height: 45px;
+	text-align: right;
+}
+.turnAll{
+	width: 15%;
+}
+.card-body{
+	padding: 1.1rem;
+}
+/*  */
+
+.manageModal {
+	width:70%;
+    max-width: 50%;
+    margin: 1.75rem auto;
+}
+.currTemp{
+	margin-right:28px;
+}
+.row{
+	margin: 0 auto;
+	width: 100%;
+}
+.card.shadow.mb-4{
+	margin: 0 auto;
+}
+#row1 .card{
+	width:98%;
+	margin: 0 auto;
+}
+#row2 .card{
+	width:98%;
+}
+.sNames{
+	text-align: center;
+}
+.iot-name{
+	margin-left: 10%;
+}
+.swInput{
+	width: 30%;
+	height: 25px;
+	text-align: center;
+	margin: 0 auto;
+	padding : 0px;
+}
+span.range-Name{
+	margin-left:5%;
+}
+div.range-div .range-input{
+	width : 29%;
+	height: 25px;
+	text-align: center;
+	float: right;
+}
+.status-div{
+	height: 32px;
+}
+.upDownImg{
+	float: right;
+	margin-left:2%;
+	margin-right:2%;
+	cursor: pointer;
+}
+.switch{
+	float: right;
+	margin-right: 5%;
+}
+.sensors{
+	height:32px;
+}
+#row2 .group-div{
+	display : table-cell;
+	width: 206px;
+	min-width: 206px;
+}
+.col-md-6 .mb-6 .names{
+	vertical-align: center;
+}
+.row .card-header{
+	background-color: #dfdfdf;
+}
+#room-info-modal-header{
+	background-color: #dfdfdf;
+}
+#switchBox{
+	border-spacing: 7px;
+}
+/* ////////////////////////// */
+.progress{
+	width: 80%;
+	margin: 0 auto;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+  cursor: pointer;
+}
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 20px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.informationDiv{
+	width: 40%;
+}
+#room-info-modal-header select{
+	width: 30%;
+	float:right;
+	display: inline-table;
+	margin-left: 3%;
+}
+#room-info-modal-header input{
+	width: 30%;
+	float:right;
+	display: inline-table;
+	margin-left: 3%;
+}
+
+.frontCallDiv{
+	width: 45%;
+	display: inline-table;
+}
+
+.frontCallDiv1{
+	float: left;
+}
+.frontCallDiv2{
+	float: right;
+}
+span.marker{
+	height: 10px;
+    width: 30px;
+    display: inline-block;
+}
+
+.noDevice{
+	text-align: center;
+}
+
+.deviceCard{
+	width:48%;
+}
+
+hr{
+	margin-top: 5px;
+}
+.btn{
+	line-height: normal;
+}
+.toggle .btn .btn-primary .btn-sm{
+	width: 32px;
+	height: 21px;
+}
+.toggle.btn-sm {
+    width: 46px;
+    height: 31px;
+    min-width: 3.125rem;
+    min-height: 1.938rem;
+}
+.toggle.btn-sm {
+    min-width: 3.125rem;
+    min-height: 1.938rem;
+}
+.toggle.btn {
+    min-width: 3.7rem;
+    min-height: 2.15rem;
+}
+.btn-sm, .btn-group-sm > .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    border-radius: 0.2rem;
+}
+/*팝업*/
+/* div.custom-roomModify-wrap{
+	position: fixed;
+    top: 0%;
+    width: 90%;
+    padding: 0;
+    margin: 0 auto;
+    z-index: 3;
+    height: 937px;
+    background-color: rgba(8, 8, 8, 0.4);
+}
+div.custom-roomModify-wrap div.custom-themeModify-card{
+	width: 50%;
+    margin: 0;
+    padding: 0;
+    box-shadow: 5px 5px 5px;
+} */
+div.frontCallDivChild{
+	text-align: center;
+}
+div.frontCallDiv > div.interruption-yn-on > div.frontCallDivChild{
+	background-color: #161617;
+}
+div.frontCallDiv > div.interruption-yn-on > div.frontCallDivChild > strong{
+	color: #ffffff;
+}
+div.frontCallDiv > div.interruption-yn-on > div.frontcall-rarid-wrap div:nth-child(1) label{
+	color: #6b80f1;
+    font-weight: bold;
+}
+div.frontCallDiv > div.cleaning-yn-on > div.frontCallDivChild{
+	background-color: #28a745;
+}
+div.frontCallDiv > div.cleaning-yn-on > div.frontCallDivChild > strong{
+	color: #ffffff;
+}
+div.frontCallDiv > div.cleaning-yn-on > div.frontcall-rarid-wrap div:nth-child(1) label{
+	color: #6b80f1;
+    font-weight: bold;
+}
+div.frontCallDiv > div.water-yn-on > div.frontCallDivChild{
+	background-color: #b3d7ff;
+}
+div.frontCallDiv > div.water-yn-on > div.frontCallDivChild > strong{
+	color: #ffffff;
+}
+div.frontCallDiv > div.water-yn-on > div.frontcall-rarid-wrap div:nth-child(1) label{
+	color: #6b80f1;
+    font-weight: bold;
+}
+div.frontCallDiv > div.towel-yn-on > div.frontCallDivChild{
+	background-color: #ff7f00;
+}
+div.frontCallDiv > div.towel-yn-on > div.frontCallDivChild > strong{
+	color: #ffffff;
+}
+div.frontCallDiv > div.towel-yn-on > div.frontcall-rarid-wrap div:nth-child(1) label{
+	color: #6b80f1;
+    font-weight: bold;
+}
+div.frontCallDiv > div.etc-yn-on > div.frontCallDivChild{
+	background-color: #adb5bd;
+}
+div.frontCallDiv > div.etc-yn-on > div.frontCallDivChild > strong{
+	color: #ffffff;
+}
+div.frontCallDiv > div.etc-yn-on > div.frontcall-rarid-wrap div:nth-child(1) label{
+	color: #6b80f1;
+    font-weight: bold;
+}
+div.frontCallDiv > div.off > div.frontCallDivChild{
+	background-color: #ffffff;
+}
+div.frontCallDiv > div.off > div.frontCallDivChild > strong{
+	color: #000000;
+}
+div.frontCallDiv > div.off > div.frontcall-rarid-wrap div:nth-child(2) label{
+	color: #6b80f1;
+    font-weight: bold;
+}
+div.manageModal div.modal-content{
+	min-width: 950px;
+}

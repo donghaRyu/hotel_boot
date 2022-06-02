@@ -1,0 +1,33 @@
+@charset "UTF-8";
+div.form-row > div{
+	text-align: center;
+}
+div.custom-thumbnail-div{
+	text-align: center;
+}
+div.custom-thumbnail-div img{
+	width: 50%;
+}
+<!-- 파일 업로드 페이지 전용 -->
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+.fade.in {
+    opacity: 1;
+}
+/*스크롤 커스텀*/
+.table-responsive{
+	overflow-x: initial;
+}
+div.dragImageWrap{
+	text-align: center;
+}
+
+div.search-form-cell .btn-primary{
+	width : 80%;
+}
+.fileinput-button{
+	height: 37px;
+	font-size: 15px;
+	line-height: 1.5;
+}

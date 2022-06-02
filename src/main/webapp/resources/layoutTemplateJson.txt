@@ -1,0 +1,1395 @@
+{
+  "pageId": "",
+  "templateType": "T002",
+  "pageData": {
+    "title": {
+      "use": false,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],
+      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "background": {
+      "use": true,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["subject","content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],
+      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [{
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "image",
+          "gravity": 0
+        }
+      ]
+    },
+    "logo": {
+      "use": true,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["subject","content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }
+      ],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],
+      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "menu": {
+      "use": true,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp","ko-focus","us-focus","cn-focus","jp-focus"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["subject","content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }
+      ],
+      "addable" : true,
+      "addableMaxCount": 6,
+      "setActionType": true,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],
+      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [{
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "gallery": {
+      "use": false,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],
+      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "video": {
+      "use": false,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp","ko-focus","us-focus","cn-focus","jp-focus"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "banner": {
+      "use": false,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp","ko-focus","us-focus","cn-focus","jp-focus"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["subject","content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 5,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        },
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "album": {
+      "use": false,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp","ko-focus","us-focus","cn-focus","jp-focus"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    },
+    "center": {
+      "use": true,
+      "col": 0,
+      "row": 0,
+      "multiLangText": false,
+      "multiLangFile": true,
+      "multiLangFileTypes" : ["ko","us","cn","jp","ko-focus","us-focus","cn-focus","jp-focus"],
+      "multiLangTextTypes" : ["ko","us","cn","jp"],
+      "multiLangTextUseContentTypes" : ["subject","content"],
+      "setGravity": false,
+      "gravityTypes": [{
+          "value" : 1,
+          "text" : "top"
+        },
+        {
+          "value" : 2,
+          "text" : "right"
+        },
+        {
+          "value" : 3,
+          "text" : "bottom"
+        },
+        {
+          "value" : 4,
+          "text" : "left"
+        }],
+      "addable" : false,
+      "addableMaxCount": 1,
+      "setActionType": false,
+      "actionTypes": [{
+          "value" : "A001",
+          "text" : "페이지 이동"
+        },
+        {
+          "value" : "A002",
+          "text" : "언어변경"
+        },
+        {
+          "value" : "A003",
+          "text" : "HTTP 웹 링크"
+        },
+        {
+          "value" : "A004",
+          "text" : "프론트 요청"
+        },
+        {
+          "value" : "A005",
+          "text" : "네이티브 기능"
+        }],      "allowContentTypes": [
+        "image"
+      ],
+      "setIsVisible": true,
+      "setSequence": false,
+      "frontCallTypes" : [
+      {
+           "value" : "clientNotiInterruption",
+           "text" : "방해 금지 요청"
+      },
+      {
+           "value" : "clientNotiCleaning",
+           "text" : "청소 요청"
+      },
+      {
+           "value" : "clientNotiWater",
+           "text" : "생수 요청"
+      },
+      {
+           "value" : "clientNotiTowel",
+           "text" : "수건 요청"
+      },
+      {
+           "value" : "clientNotiEtc",
+           "text" : "기타 요청"
+      }],
+      "nativeFunctionTypes" : [
+      {
+           "value" : "tv",
+           "text" : "TV 화면 보기"
+      },
+      {
+           "value" : "weather",
+           "text" : "날씨 화면 보기"
+      },
+      {
+           "value" : "payment",
+           "text" : "청구 화면 보기"
+      },
+      {
+           "value" : "iot-light",
+           "text" : "조명"
+      },
+      {
+           "value" : "iot-temperature",
+           "text" : "온도"
+      },
+      {
+           "value" : "iot-ventilation",
+           "text" : "환기"
+      },
+      {
+           "value" : "iot-etc",
+           "text" : "기타"
+      },
+      {
+           "value" : "iot-doorlock",
+           "text" : "도어락"
+      },
+      {
+           "value" : "iot-cardkey",
+           "text" : "카드키"
+      },
+      {
+           "value" : "iot-curtain",
+           "text" : "커튼"
+      }],
+      "data": [
+        {
+          "texts": {
+            "ko": {"subject": "","content": ""},
+            "us": {"subject": "","content": ""},
+            "cn": {"subject": "","content": ""},
+            "jp": {"subject": "","content": ""}
+          },
+          "actionType": "",
+          "actionData": "",
+          "sequence": 0,
+          "files": {
+            "ko": "",
+            "us": "",
+            "cn": "",
+            "jp": "",
+            "ko-focus": "",
+            "us-focus": "",
+            "cn-focus": "",
+            "jp-focus": "",
+            "ko-thumb": "",
+            "us-thumb": "",
+            "cn-thumb": "",
+            "jp-thumb": "",
+            "ko-focus-thumb": "",
+            "us-focus-thumb": "",
+            "cn-focus-thumb": "",
+            "jp-focus-thumb": ""
+          },
+          "isVisible": true,
+          "contentType": "",
+          "gravity": 0
+        }
+      ]
+    }
+  }
+}

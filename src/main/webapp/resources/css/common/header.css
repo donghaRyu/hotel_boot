@@ -1,0 +1,12 @@
+@charset "UTF-8";
+#multilang-div{
+	margin-bottom: 0;
+}
+.btn-primary:hover{
+	background-color: #2d3442;
+	border-color: #2d3442;
+}
+.btn-warning:hover{
+	background-color: #d3d4dc;
+	border-color: #b3b4ba;
+}

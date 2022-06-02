@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.menu.dao.MenuDao">
+
+	<!-- 1건의 메뉴 정보를 가져온다 lang 파라미터가 있으면 다국어 처리된 메뉴명을 name 속성에 담아 리턴한다. -->
+	<select id="selectMenu" parameterType="menuVo" resultType="menuVo" statementType="PREPARED">
+		SELECT
+			MENU_ID
+			,MENU_SORT
+			,MENU_LINK
+			<if test="lang != null and lang != ''">
+				<choose>
+					<when test="lang == 'ko'">
+					,NAME_KO AS NAME
+					</when>
+					<when test="lang == 'us'">
+					,NAME_US AS NAME
+					</when>
+					<when test="lang == 'cn'">
+					,NAME_CN AS NAME
+					</when>
+					<when test="lang == 'jp'">
+					,NAME_JP AS NAME
+					</when>
+					<otherwise>
+					,NAME_DEFAULT AS NAME
+					</otherwise>
+				</choose>
+			</if>
+			,NAME_DEFAULT
+			,NAME_KO
+			,NAME_JP
+			,NAME_US
+			,NAME_CN
+			,GROUP_ID
+			,PARENT_ID
+			,MENU_ORDER_ID
+			,MENU_DEPT
+			,ACCOUNT_TYPE_ID_LIST
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM MENU
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		AND MENU_ID = #{menuId}
+	</select>
+
+	<!-- 관리자 계정 타입을 받아 해당 관리자 가 허용된 메뉴 리스트를 리턴한다. -->
+	<select id="selectMenuListByAccountType" parameterType="menuVo" resultType="menuVo" statementType="PREPARED">
+		SELECT
+			MENU_ID
+			,MENU_SORT
+			,MENU_LINK
+			,NAME_DEFAULT
+			,NAME_KO
+			,NAME_JP
+			,NAME_US
+			,NAME_CN
+			,ACCOUNT_TYPE_ID_LIST
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+			,GROUP_ID
+			,PARENT_ID
+			,MENU_ORDER_ID
+			,MENU_DEPT
+		FROM MENU
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = 'Y'
+		</if>
+		AND ACCOUNT_TYPE_ID_LIST LIKE CONCAT('%', CAST(#{accountTypeId} AS CHAR(1)), '%')
+		ORDER BY MENU_SORT ASC, GROUP_ID ASC, MENU_ORDER_ID ASC
+	</select>
+
+	<!-- 관리자 레벨별 관리 설정용 메뉴 전체 리스트 카운트 -->
+	<select id="selectMenuListCount" parameterType="menuVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM MENU
+		WHERE 1=1
+		<if test="useYn != null and useYn !=''">
+		AND USE_YN = #{useYn}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+		AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+		AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+		AND (NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%') OR NAME_KO LIKE CONCAT('%', #{searchText}, '%') OR NAME_JP LIKE CONCAT('%', #{searchText}, '%') OR NAME_US LIKE CONCAT('%', #{searchText}, '%') OR NAME_CN LIKE CONCAT('%', #{searchText}, '%'))
+		</if>
+	</select>
+
+	<!-- 관리자 레벨별 관리 설정용 메뉴 전체 리스트 -->
+	<select id="selectMenuList" parameterType="menuVo" resultType="menuVo" statementType="PREPARED">
+		SELECT
+			MENU_ID
+			,MENU_SORT
+			,MENU_LINK
+			,NAME_DEFAULT
+			,NAME_KO
+			,NAME_JP
+			,NAME_US
+			,NAME_CN
+			,DATE_FORMAT(REGISTER_DATE ,'%Y-%m-%d %H:%i:%S') as REGISTER_DATE
+			,DATE_FORMAT(UPDATE_DATE ,'%Y-%m-%d %H:%i:%S') as UPDATE_DATE
+			,USE_YN
+			,GROUP_ID
+			,PARENT_ID
+			,MENU_ORDER_ID
+			,MENU_DEPT
+			,(@ROWNUM:=@ROWNUM +1) AS ROWNUM
+			,ACCOUNT_TYPE_ID_LIST
+		FROM MENU
+		,(SELECT @ROWNUM:=0) R
+		WHERE 1=1
+		<if test="useYn != null and useYn !=''">
+		AND USE_YN = #{useYn}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+		AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+		AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+		AND (NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%') OR NAME_KO LIKE CONCAT('%', #{searchText}, '%') OR NAME_JP LIKE CONCAT('%', #{searchText}, '%') OR NAME_US LIKE CONCAT('%', #{searchText}, '%') OR NAME_CN LIKE CONCAT('%', #{searchText}, '%'))
+		</if>
+		ORDER BY MENU_SORT ASC, GROUP_ID ASC, MENU_ORDER_ID ASC
+		LIMIT #{start}, #{end}
+	</select>
+
+	<!-- 1건의 메뉴를 삭제한다. -->
+	<delete id="deleteMenu" parameterType="menuVo" statementType="PREPARED">
+		DELETE FROM MENU
+		WHERE 1=1
+		AND MENU_ID = #{menuId}
+	</delete>
+
+	<!-- 여러건의 메뉴를 삭제 한다. 반드시 1개이상의 menuVo 객체리스트가 파라미터로 전달된다. -->
+	<delete id="deleteMenuList" parameterType="list" statementType="PREPARED">
+		DELETE FROM MENU
+	    WHERE 1=1
+	    <foreach collection="list" item="menuVo" open="AND (" close=")" separator="OR">
+			MENU_ID = #{menuVo.menuId}
+		</foreach>
+	</delete>
+
+
+	<!-- 하위 그룹 메뉴 리스트 데이터를 불러온다. -->
+	<select id="selectSubMenuList" parameterType="menuVo" resultType="menuVo" statementType="PREPARED" >
+		WITH RECURSIVE CTE AS (
+			SELECT
+				MENU_ID
+				,MENU_SORT
+				,MENU_LINK
+				,NAME_DEFAULT
+				,NAME_KO
+				,NAME_JP
+				,NAME_US
+				,NAME_CN
+				,GROUP_ID
+				,PARENT_ID
+				,MENU_ORDER_ID
+				,MENU_DEPT
+				,ACCOUNT_TYPE_ID_LIST
+				,REGISTER_DATE
+				,USE_YN
+			FROM MENU
+			WHERE 1=1
+			AND MENU_ID = #{menuId}
+			<if test="useYn != null and useYn !=''">
+			AND USE_YN = #{useYn}
+			</if>
+			UNION ALL
+			SELECT
+				T1.MENU_ID
+				,T1.MENU_SORT
+				,T1.MENU_LINK
+				,T1.NAME_DEFAULT
+				,T1.NAME_KO
+				,T1.NAME_JP
+				,T1.NAME_US
+				,T1.NAME_CN
+				,T1.GROUP_ID
+				,T1.PARENT_ID
+				,T1.MENU_ORDER_ID
+				,T1.MENU_DEPT
+				,T1.ACCOUNT_TYPE_ID_LIST
+				,T1.REGISTER_DATE
+				,T1.USE_YN
+			FROM MENU T1
+			INNER JOIN CTE T2 ON T1.PARENT_ID = T2.MENU_ID
+		)
+		SELECT
+			MENU_ID
+			,MENU_SORT
+			,MENU_LINK
+			<if test="lang != null and lang != ''">
+				<choose>
+					<when test="lang == 'ko'">
+					,NAME_KO AS NAME
+					</when>
+					<when test="lang == 'us'">
+					,NAME_US AS NAME
+					</when>
+					<when test="lang == 'cn'">
+					,NAME_CN AS NAME
+					</when>
+					<when test="lang == 'jp'">
+					,NAME_JP AS NAME
+					</when>
+					<otherwise>
+					,NAME_DEFAULT AS NAME
+					</otherwise>
+				</choose>
+			</if>
+			,NAME_DEFAULT
+			,NAME_KO
+			,NAME_JP
+			,NAME_US
+			,NAME_CN
+			,GROUP_ID
+			,PARENT_ID
+			,MENU_ORDER_ID
+			,MENU_DEPT
+			,ACCOUNT_TYPE_ID_LIST
+			,REGISTER_DATE
+			,USE_YN
+		FROM CTE
+		WHERE 1=1
+		AND MENU_ID <![CDATA[<>]]> #{menuId}
+		ORDER BY MENU_ORDER_ID ASC
+	</select>
+
+	<!-- 루트 메뉴 리스트 가져오기 -->
+	<select id="selectRootMenuList" parameterType="menuVo" resultType="menuVo" statementType="PREPARED">
+		SELECT
+			MENU_ID
+			,MENU_SORT
+			,MENU_LINK
+			<if test="lang != null and lang != ''">
+				<choose>
+					<when test="lang == 'ko'">
+					,NAME_KO AS NAME
+					</when>
+					<when test="lang == 'us'">
+					,NAME_US AS NAME
+					</when>
+					<when test="lang == 'cn'">
+					,NAME_CN AS NAME
+					</when>
+					<when test="lang == 'jp'">
+					,NAME_JP AS NAME
+					</when>
+					<otherwise>
+					,NAME_DEFAULT AS NAME
+					</otherwise>
+				</choose>
+			</if>
+			,NAME_DEFAULT
+			,NAME_KO
+			,NAME_JP
+			,NAME_US
+			,NAME_CN
+			,GROUP_ID
+			,PARENT_ID
+			,MENU_ORDER_ID
+			,MENU_DEPT
+			,ACCOUNT_TYPE_ID_LIST
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM MENU
+		WHERE 1=1
+		AND PARENT_ID = 0
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY MENU_SORT ASC
+	</select>
+
+	<!-- 메뉴등록 -->
+	<insert id="insertMenu" parameterType="menuVo" statementType="PREPARED">
+		INSERT INTO MENU
+		(
+			MENU_SORT
+			,MENU_LINK
+			,NAME_DEFAULT
+			,NAME_KO
+			,NAME_JP
+			,NAME_US
+			,NAME_CN
+			<if test="groupId != null and groupId != 0">
+			,GROUP_ID
+			</if>
+			<if test="parentId != null and parentId != 0">
+			,PARENT_ID
+			</if>
+			<if test="menuOrderId != null and menuOrderId != 0">
+			,MENU_ORDER_ID
+			</if>
+			<if test="menuDept != null and menuDept != 0">
+			,MENU_DEPT
+			</if>
+			,ACCOUNT_TYPE_ID_LIST
+			,REGISTER_DATE
+			,USE_YN
+		)
+		VALUES
+		(
+			<choose>
+				<when test="parentId != 0">
+					(SELECT MENU_SORT FROM MENU M WHERE GROUP_ID = #{parentId} AND MENU_ORDER_ID = 0 )
+				</when>
+				<otherwise>
+					(SELECT
+						IFNULL(MAX(MENU_SORT) + 1, 0)
+					  FROM MENU M)
+				</otherwise>
+			</choose>
+			,REPLACE(#{menuLink},' ','')
+			,#{nameDefault}
+			,#{nameKo}
+			,#{nameJp}
+			,#{nameUs}
+			,#{nameCn}
+			<if test="groupId != null and groupId != 0">
+			,#{groupId}
+			</if>
+			<if test="parentId != null and parentId != 0">
+			,#{parentId}
+			</if>
+			<if test="menuOrderId != null and menuOrderId != 0">
+			,#{menuOrderId}
+			</if>
+			<if test="menuDept != null and menuDept != 0">
+			,#{menuDept}
+			</if>
+			,#{accountTypeIdList}
+			,NOW()
+			,#{useYn}
+		)
+		<selectKey keyProperty="menuId" resultType="Integer">
+       		SELECT LAST_INSERT_ID()
+    	</selectKey>
+	</insert>
+
+	<!-- 같은 그룹에 메뉴 순서를 전달받은  menuOrderId 보다 큰것들을 -1 시킨다. ( 데이터 가 빠져나가는 경우 빠져나간 데이터보다 큰 정렬값을 가지는 데이터들의 정렬값을 -1) -->
+	<update id="updateOrderIdDecreaseByOrderId">
+		UPDATE
+		MENU
+		SET MENU_ORDER_ID = MENU_ORDER_ID - 1
+		WHERE 1=1
+		AND PARENT_ID = #{parentId}
+		AND MENU_ORDER_ID <![CDATA[>]]> #{menuOrderId}
+	</update>
+
+	<!-- 같은 그룹에 메뉴 순서를 전달받은  menuOrderId 보다 같거나 큰것들을  + 1 시킨다  ( 데이터가 들어오는 경우 들어오는 데이터의 정렬값보다 크거나 같은 데이터들의 정렬값을  + 1) -->
+	<update id="updateOrderIdIncreaseByOrderId">
+		UPDATE
+		MENU
+		SET MENU_ORDER_ID = MENU_ORDER_ID + 1
+		WHERE 1=1
+		AND PARENT_ID = #{parentId}
+		AND MENU_ORDER_ID <![CDATA[>=]]> #{menuOrderId}
+	</update>
+
+	<!-- 1건의 메뉴 내용을 업데이트 한다. -->
+	<update id="updateMenu" parameterType="menuVo" statementType="PREPARED">
+		UPDATE MENU
+		SET
+		UPDATE_DATE = NOW()
+		<if test="menuSort != null and menuSort != 0">
+		,MENU_SORT = #{menuSort}
+		</if>
+		<if test='menuLink != null and menuLink !=""'>
+		,MENU_LINK = REPLACE(#{menuLink},' ','')
+		</if>
+		<if test='nameDefault != null and nameDefault !=""'>
+		,NAME_DEFAULT = #{nameDefault}
+		</if>
+		<if test='nameKo != null and nameKo !=""'>
+		,NAME_KO = #{nameKo}
+		</if>
+		<if test='nameUs != null and nameUs !=""'>
+		,NAME_US = #{nameUs}
+		</if>
+		<if test='nameCn != null and nameCn !=""'>
+		,NAME_CN = #{nameCn}
+		</if>
+		<if test='nameJp != null and nameJp !=""'>
+		,NAME_JP = #{nameJp}
+		</if>
+		<if test='groupId != null and groupId != 0'>
+		,GROUP_ID = #{groupId}
+		</if>
+		<if test="parentId != null and parentId != 0">
+		,PARENT_ID = #{parentId}
+		</if>
+		<if test="menuOrderId != null and menuOrderId != 0">
+		,MENU_ORDER_ID = #{menuOrderId}
+		</if>
+		<if test="menuDept != null and menuDept != 0">
+		,MENU_DEPT = #{menuDept}
+		</if>
+		<if test="accountTypeIdList != null">
+		,ACCOUNT_TYPE_ID_LIST = REPLACE(#{accountTypeIdList},' ','')
+		</if>
+		<if test='useYn != null and useYn !=""'>
+		,USE_YN = #{useYn}
+		</if>
+		WHERE 1=1
+		AND MENU_ID = #{menuId}
+	</update>
+
+	<!-- 여러건의 메뉴 내용을 업데이트 한다 -->
+	<update id="updateMenuList" parameterType="list" statementType="PREPARED">
+	    <foreach collection="list" item="menuVo" separator=";">
+	        UPDATE MENU
+			SET
+			UPDATE_DATE = NOW()
+			<if test="menuVo.menuSort != null and menuVo.menuSort != 0">
+			,MENU_SORT = #{menuVo.menuSort}
+			</if>
+			<if test='menuVo.menuLink != null and menuVo.menuLink !=""'>
+			,MENU_LINK = REPLACE(#{menuVo.menuLink},' ','')
+			</if>
+			<if test='menuVo.nameDefault != null and menuVo.nameDefault !=""'>
+			,NAME_DEFAULT = #{menuVo.nameDefault}
+			</if>
+			<if test='menuVo.nameKo != null and menuVo.nameKo !=""'>
+			,NAME_KO = #{menuVo.nameKo}
+			</if>
+			<if test='menuVo.nameUs != null and menuVo.nameUs !=""'>
+			,NAME_US = #{menuVo.nameUs}
+			</if>
+			<if test='menuVo.nameCn != null and menuVo.nameCn !=""'>
+			,NAME_CN = #{menuVo.nameCn}
+			</if>
+			<if test='menuVo.nameJp != null and menuVo.nameJp !=""'>
+			,NAME_JP = #{menuVo.nameJp}
+			</if>
+			<if test='menuVo.groupId != null and menuVo.groupId != 0'>
+			,GROUP_ID = #{menuVo.groupId}
+			</if>
+			<if test="menuVo.parentId != null and menuVo.parentId != 0">
+			,PARENT_ID = #{menuVo.parentId}
+			</if>
+			<if test="menuVo.menuOrderId != null and menuVo.menuOrderId != 0">
+			,MENU_ORDER_ID = #{menuVo.menuOrderId}
+			</if>
+			<if test="menuVo.menuDept != null and menuVo.menuDept != 0">
+			,MENU_DEPT = #{menuVo.menuDept}
+			</if>
+			<if test="menuVo.accountTypeIdList != null">
+			,ACCOUNT_TYPE_ID_LIST = REPLACE(#{menuVo.accountTypeIdList},' ','')
+			</if>
+			<if test='menuVo.useYn != null and menuVo.useYn !=""'>
+			,USE_YN = #{menuVo.useYn}
+			</if>
+			WHERE 1=1
+			AND MENU_ID = #{menuVo.menuId}
+	    </foreach>
+	</update>
+</mapper>

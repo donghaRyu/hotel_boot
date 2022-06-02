@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.position.dao.PositionDao">
+
+	<!--회사별 건물 타입을 가져온다. -->
+	<select id="selectRoomBuildingTypeList" parameterType="roomBuildingTypeVo" resultType="roomBuildingTypeVo" statementType="PREPARED">
+		SELECT
+			ROOM_BUILDING_TYPE_ID
+			,ROOM_BUILDING_TYPE_CODE
+			,ROOM_BUILDING_TYPE_NAME
+			,COMPANY_ID
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM
+		ROOM_BUILDING_TYPE
+		WHERE 1=1
+		<if test='useYn != null and useYn != ""'>
+		AND USE_YN = #{useYn}
+		</if>
+		<if test='companyId != null and companyId != 0'>
+		AND COMPANY_ID = #{companyId}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+	<!--회사별 층 타입을 가져온다. -->
+	<select id="selectRoomFloorTypeList" parameterType="roomFloorTypeVo" resultType="roomFloorTypeVo" statementType="PREPARED">
+		SELECT
+			ROOM_FLOOR_TYPE_ID
+			,ROOM_FLOOR_TYPE_CODE
+			,ROOM_FLOOR_TYPE_NAME
+			,COMPANY_ID
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM
+		ROOM_FLOOR_TYPE
+		WHERE 1=1
+		<if test='useYn != null and useYn != ""'>
+		AND USE_YN = #{useYn}
+		</if>
+		<if test='companyId != null and companyId != 0'>
+		AND COMPANY_ID = #{companyId}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+	<!-- 회사별 룸타입 리스트를 가져온다. -->
+	<select id="selectRoomTypeList" parameterType="roomTypeVo" resultType="roomTypeVo" statementType="PREPARED">
+		SELECT
+			ROOM_TYPE_ID
+			,ROOM_TYPE_CODE
+			,ROOM_TYPE_NAME
+			,COMPANY_ID
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM
+		ROOM_TYPE
+		WHERE 1=1
+		<if test='useYn != null and useYn != ""'>
+		AND USE_YN = #{useYn}
+		</if>
+		<if test='companyId != null and companyId != 0'>
+		AND COMPANY_ID = #{companyId}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<!-- 건물명과 사용여부를 변경한다 -->
+	<update id="updateRoomBuildingType" parameterType="roomBuildingTypeVo" statementType="PREPARED">
+		UPDATE ROOM_BUILDING_TYPE
+		SET
+		ROOM_BUILDING_TYPE_NAME = #{roomBuildingTypeName}
+		,USE_YN = #{useYn}
+		,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+	</update>
+
+	<!-- 층명과 사용여부를 변경한다  -->
+	<update id="updateRoomFloorType" parameterType="roomFloorTypeVo" statementType="PREPARED">
+		UPDATE ROOM_FLOOR_TYPE
+		SET
+		ROOM_FLOOR_TYPE_NAME = #{roomFloorTypeName}
+		,USE_YN = #{useYn}
+		,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+	</update>
+
+	<!-- 룸명과 사용여부를 변경한다 -->
+	<update id="updateRoomType" parameterType="roomTypeVo" statementType="PREPARED">
+		UPDATE ROOM_TYPE
+		SET
+		ROOM_TYPE_NAME = #{roomTypeName}
+		,USE_YN = #{useYn}
+		,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND ROOM_TYPE_ID = #{roomTypeId}
+	</update>
+
+	<!-- 건물타입을 인서트한다. -->
+	<insert id="insertRoomBuildingType" parameterType="roomBuildingTypeVo" statementType="PREPARED">
+		INSERT INTO ROOM_BUILDING_TYPE(
+			ROOM_BUILDING_TYPE_CODE
+			,ROOM_BUILDING_TYPE_NAME
+			,REGISTER_DATE
+			,COMPANY_ID
+		)VALUES(
+			#{roomBuildingTypeCode}
+			,#{roomBuildingTypeName}
+			,NOW()
+			,#{companyId}
+		)
+	</insert>
+
+	<!-- 층타입을 인서트한다 -->
+	<insert id="insertRoomFloorType" parameterType="roomFloorTypeVo" statementType="PREPARED">
+		INSERT INTO ROOM_FLOOR_TYPE(
+			ROOM_FLOOR_TYPE_CODE
+			,ROOM_FLOOR_TYPE_NAME
+			,REGISTER_DATE
+			,COMPANY_ID
+		)VALUES(
+			#{roomFloorTypeCode}
+			,#{roomFloorTypeName}
+			,NOW()
+			,#{companyId}
+		)
+	</insert>
+
+	<!-- 룸타입을 인서트한다 -->
+	<insert id="insertRoomType" parameterType="roomTypeVo" statementType="PREPARED">
+		INSERT INTO ROOM_TYPE(
+			ROOM_TYPE_CODE
+			,ROOM_TYPE_NAME
+			,REGISTER_DATE
+			,COMPANY_ID
+		)VALUES(
+			#{roomTypeCode}
+			,#{roomTypeName}
+			,NOW()
+			,#{companyId}
+		)
+	</insert>
+
+	<!-- 건물타입을 삭제한다. -->
+	<delete id="deleteRoomBuildingType" parameterType="roomBuildingTypeVo" statementType="PREPARED">
+		DELETE FROM ROOM_BUILDING_TYPE
+		WHERE 1=1
+		AND ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+	</delete>
+
+	<!-- 층타입을 삭제한다. -->
+	<delete id="deleteRoomFloorType" parameterType="roomFloorTypeVo" statementType="PREPARED">
+		DELETE FROM ROOM_FLOOR_TYPE
+		WHERE 1=1
+		AND ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+	</delete>
+
+	<!-- 룸타입을 삭제한다. -->
+	<delete id="deleteRoomType" parameterType="roomTypeVo" statementType="PREPARED">
+		DELETE FROM ROOM_TYPE
+		WHERE 1=1
+		AND ROOM_TYPE_ID = #{roomTypeId}
+	</delete>
+
+
+	<!-- 건물타입을 사용하고 있는 클라이언트(셋탑) 수를 가져온다 -->
+	<select id="selectRoomCountByBuildingType" parameterType="roomBuildingTypeVo" statementType="PREPARED" resultType="int">
+		SELECT
+			COUNT(ROOM_ID)
+		FROM ROOM
+		WHERE 1=1
+		AND ROOM_BUILDING_TYPE_ID = #{roomBuildingTypeId}
+	</select>
+
+	<!-- 층타입을 사용하고 있는 클라이언트(셋탑) 수를 가져온다 -->
+	<select id="selectRoomCountByFloorType" parameterType="roomFloorTypeVo" statementType="PREPARED" resultType="int">
+		SELECT
+			COUNT(ROOM_ID)
+		FROM ROOM
+		WHERE 1=1
+		AND ROOM_FLOOR_TYPE_ID = #{roomFloorTypeId}
+	</select>
+
+	<!-- 룸타입을 사용하고 있는 클라이언트(셋탑) 수를 가져온다 -->
+	<select id="selectRoomCountByRoomType" parameterType="roomTypeVo" statementType="PREPARED" resultType="int">
+		SELECT
+			COUNT(ROOM_ID)
+		FROM ROOM
+		WHERE 1=1
+		AND ROOM_TYPE_ID = #{roomTypeId}
+	</select>
+
+	<!-- 회사정보와 코드를 받아서 등록된 건물정보 인지 체크한다 -->
+	<select id="selectExistsBuildingTypeCount" parameterType="roomBuildingTypeVo" statementType="PREPARED" resultType="int">
+		SELECT
+			COUNT(ROOM_BUILDING_TYPE_ID)
+		FROM ROOM_BUILDING_TYPE
+		WHERE 1=1
+		AND ROOM_BUILDING_TYPE_CODE = #{roomBuildingTypeCode}
+		AND COMPANY_ID = #{companyId}
+	</select>
+	<!-- 회사정보와 코드를 받아서 등록된 층정보 인지 체크한다 -->
+	<select id="selectExistsFloorTypeCount" parameterType="roomFloorTypeVo" statementType="PREPARED" resultType="int">
+		SELECT
+			COUNT(ROOM_FLOOR_TYPE_ID)
+		FROM ROOM_FLOOR_TYPE
+		WHERE 1=1
+		AND ROOM_FLOOR_TYPE_CODE = #{roomFloorTypeCode}
+		AND COMPANY_ID = #{companyId}
+	</select>
+	<!-- 회사정보와 코드를 받아서 등록된 룸정보 인지 체크한다 -->
+	<select id="selectExistsRoomTypeCount" parameterType="roomTypeVo" statementType="PREPARED" resultType="int">
+		SELECT
+			COUNT(ROOM_TYPE_ID)
+		FROM ROOM_TYPE
+		WHERE 1=1
+		AND ROOM_TYPE_CODE = #{roomTypeCode}
+		AND COMPANY_ID = #{companyId}
+	</select>
+
+
+</mapper>

@@ -1,0 +1,19 @@
+td.iot-button-td{
+	width:180px;
+}
+
+.custom-table input{
+	border-radius: 0px;
+}
+
+.custom-table select{
+	border-radius: 0px;
+}
+
+.form-row input{
+	border-radius: 0px;
+}
+
+td.iot-code{
+	width:130px;
+}

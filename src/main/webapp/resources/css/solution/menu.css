@@ -1,0 +1,95 @@
+@charset "UTF-8";
+td.menu-account-type-td{
+	width: 17%;
+}
+td.menu-account-useyn-td{
+	width: 6%;
+}
+td.menu-dept-td{
+	width: 5%;
+}
+td.menu-name-td{
+	width: 10%;
+}
+td.menu-update-button-td{
+	width: 12%;
+}
+td.menu-link-td{
+	width: 8%;
+}
+.menu-account-radio-wrap{
+	display: inline-block;
+}
+.screenshot{
+	height: 10%;
+}
+.checkForm{
+	width:50%;
+}
+
+#companyTypeIdModal{
+	z-index : 2000;
+}
+#addmenuModal{
+	z-index : 1500;
+}
+#seqPopup{
+	z-index : 2500;
+	padding-left: 0px;
+	padding-right: 17px;
+}
+#selectMainMenu{
+	width: 48%;
+	margin: 0;
+	float:left;
+	text-align: center;
+}
+
+.selectBtn{
+	width: 48%;
+	float: right;
+}
+.seqDiv1{
+	width: 40%;
+	float: left;
+	height: 400px;
+	border:1px solid black;
+	padding : 5px;
+	text-align: center;
+}
+.seqName{
+	height: 40px;
+}
+.menu-add-modal{
+	height: 750px;
+}
+.seqModal{
+	text-align: center;
+}
+.list-group-item{
+	width:80%;
+	background-color:#ffffff;
+	margin:0 auto;
+	margin-bottom: 10px;
+	border-radius: 5px;
+	cursor: pointer;
+}
+.list-group-item:hover{
+	background-color: #d9ffff;
+	color:black;
+}
+.newMenu{
+	background-color: #007bff;
+	color:white;
+}
+.inputLi>li{
+	height: 50px;
+}
+ul{
+	list-style:none;
+	padding-left: 0px;
+}
+.langInput{
+	width:85%;
+	float: right;
+}

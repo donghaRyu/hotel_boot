@@ -1,0 +1,55 @@
+@charset "UTF-8";
+.paginate a,.paginate strong {
+ position: relative;
+ display: inline-block;
+ margin-right: 1px;
+ padding: 3px 3px 5px 3px;
+ color: #000;
+ text-decoration: none;
+ border: 1px solid #ffffff;
+ font: bold 12px/normal Verdana;
+ _width /**/: 17px;
+}
+
+.paginate strong {
+ color: #f23219 !important;
+ border: 1px solid #e9e9e9;
+}
+
+.paginate .pre {
+ margin-right: 9px;
+ padding: 5px 6px 5px 6px;
+ _padding-bottom: 3px;
+}
+
+.paginate .next {
+ margin-left: 9px;
+ padding: 5px 6px 5px 6px;
+ _padding-bottom: 3px;
+}
+
+.paginate .pre,.paginate .next
+ {
+ top: -1px;
+ padding-bottom: 3px;
+}
+
+.paginate .pre, .paginate .next {
+ display: inline-block;
+ color: #ccc;
+ border: 1px solid #e9e9e9;
+ position: relative;
+ top: 1px;
+ _top: -1px;
+ font: 12px/normal arial;
+ _width /**/: 84px;
+}
+
+.paginate a.pre, .paginate a.next {
+ color: #565656;
+}
+
+.paginate a:hover {
+ background-color: #f7f7f7 !important;
+ border: 1px solid #e9e9e9;
+}

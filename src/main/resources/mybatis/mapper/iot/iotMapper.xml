@@ -1,0 +1,1542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.iot.dao.IotDao">
+
+	<!-- #####IOT CONTROLLER-START #####-->
+	<select id="selectIotControllerList" parameterType="iotControllerVo" resultType="iotControllerVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_CONTROLLER_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.CONTROLLER_MAC_ADDRESS
+			,T1.CONTROLLER_POSITION
+			,T1.CONTROLLER_ALIAS
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+			,T1.ROWNUM
+		FROM
+			(SELECT
+				IOT_CONTROLLER_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,CONTROLLER_MAC_ADDRESS
+				,CONTROLLER_POSITION
+				,CONTROLLER_ALIAS
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_CONTROLLER_ID ASC) AS ROWNUM
+			FROM IOT_CONTROLLER
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText !=""'>
+				AND CONTROLLER_MAC_ADDRESS LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			ORDER BY ROWNUM DESC, CONTROLLER_POSITION DESC
+			LIMIT #{start},#{end}
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+	</select>
+
+	<select id="selectIotControllerListCount" parameterType="iotControllerVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+			(SELECT
+				IOT_CONTROLLER_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,CONTROLLER_MAC_ADDRESS
+				,CONTROLLER_POSITION
+				,CONTROLLER_ALIAS
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+			FROM IOT_CONTROLLER
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText !=""'>
+				AND CONTROLLER_MAC_ADDRESS LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			ORDER BY IOT_CONTROLLER_ID DESC,CONTROLLER_POSITION DESC
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+	</select>
+
+	<select id="selectIotControllerByCompanyIdAndRoomId" parameterType="iotControllerVo" resultType="iotControllerVo" statementType="PREPARED">
+		SELECT
+			IOT_CONTROLLER_ID
+			,COMPANY_ID
+			,ROOM_ID
+			,CONTROLLER_MAC_ADDRESS
+			,CONTROLLER_POSITION
+			,CONTROLLER_ALIAS
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM IOT_CONTROLLER
+		WHERE 1=1
+		<if test="companyId != null and companyId != 0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+		<if test="roomId != null and roomId != 0">
+			AND ROOM_ID = #{roomId}
+		</if>
+		AND USE_YN = #{useYn}
+	</select>
+
+	<select id="selectIotControllerById" parameterType="iotControllerVo" resultType="iotControllerVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_CONTROLLER_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.CONTROLLER_MAC_ADDRESS
+			,T1.CONTROLLER_POSITION
+			,T1.CONTROLLER_ALIAS
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+		FROM IOT_CONTROLLER T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+		WHERE 1=1
+		AND T1.IOT_CONTROLLER_ID = #{iotControllerId}
+
+	</select>
+
+	<select id="selectIotControllerIdListById" parameterType="list" resultType="iotControllerVo" statementType="PREPARED">
+		SELECT
+			IOT_CONTROLLER_ID
+		FROM IOT_CONTROLLER
+		WHERE 1=1
+		AND
+		<foreach collection="list" item="iotControllerVo"  open="(" close=")" separator="or">
+           IOT_CONTROLLER_ID = #{iotControllerVo.iotControllerId}
+        </foreach>
+	</select>
+
+	<select id="selectIotControllerByMacAndPosition" parameterType="iotControllerVo" resultType="iotControllerVo" statementType="PREPARED">
+		SELECT
+			IOT_CONTROLLER_ID
+			,COMPANY_ID
+			,ROOM_ID
+			,CONTROLLER_MAC_ADDRESS
+			,CONTROLLER_POSITION
+		FROM IOT_CONTROLLER
+		WHERE 1=1
+		AND CONTROLLER_MAC_ADDRESS = #{controllerMacAddress}
+		AND CONTROLLER_POSITION = #{controllerPosition}
+	</select>
+
+	<select id="selectIotControllerByMacAddress" parameterType="iotControllerVo" resultType="iotControllerVo" statementType="PREPARED">
+		SELECT
+			IOT_CONTROLLER_ID
+			,COMPANY_ID
+			,ROOM_ID
+			,CONTROLLER_MAC_ADDRESS
+			,CONTROLLER_POSITION
+		FROM IOT_CONTROLLER
+		WHERE 1=1
+		AND CONTROLLER_MAC_ADDRESS = #{controllerMacAddress}
+	</select>
+
+	<insert id="insertIotController" parameterType="iotControllerVo" statementType="PREPARED">
+		INSERT INTO IOT_CONTROLLER
+			(
+				COMPANY_ID
+				,ROOM_ID
+				,CONTROLLER_MAC_ADDRESS
+				,CONTROLLER_POSITION
+				,CONTROLLER_ALIAS
+				,REGISTER_DATE
+				,USE_YN
+			)
+			VALUES
+			(
+				#{companyId}
+				,#{roomId}
+				,#{controllerMacAddress}
+				,#{controllerPosition}
+				,#{controllerAlias}
+				,NOW()
+				,#{useYn}
+			)
+	</insert>
+
+	<update id="updateIotController" parameterType="iotControllerVo" statementType="PREPARED">
+		UPDATE IOT_CONTROLLER
+		SET
+			UPDATE_DATE = NOW()
+			<if test="companyId !=null and companyId !=0">
+				,COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId !=null and roomId !=0">
+				,ROOM_ID = #{roomId}
+			</if>
+			<if test='controllerMacAddress !=null and controllerMacAddress !=""'>
+				,CONTROLLER_MAC_ADDRESS = #{controllerMacAddress}
+			</if>
+			<if test='controllerPosition !=null and controllerPosition !=""'>
+				,CONTROLLER_POSITION = #{controllerPosition}
+			</if>
+			<if test='controllerAlias !=null and controllerAlias !=""'>
+				,CONTROLLER_ALIAS = #{controllerAlias}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				,USE_YN = #{useYn}
+			</if>
+		WHERE 1=1
+		AND IOT_CONTROLLER_ID = #{iotControllerId}
+	</update>
+
+	<update id="updateIotControllerList" parameterType="list" statementType="PREPARED">
+		<foreach collection="list" item="iotControllerVo" separator=";">
+			UPDATE IOT_CONTROLLER
+			SET
+				UPDATE_DATE = NOW()
+				<if test="iotControllerVo.companyId !=null and iotControllerVo.companyId !=0">
+					,COMPANY_ID = #{iotControllerVo.companyId}
+				</if>
+				<if test="iotControllerVo.roomId !=null and iotControllerVo.roomId !=0">
+					,ROOM_ID = #{iotControllerVo.roomId}
+				</if>
+				<if test='iotControllerVo.controllerMacAddress !=null and iotControllerVo.controllerMacAddress !=""'>
+					,CONTROLLER_MAC_ADDRESS = #{iotControllerVo.controllerMacAddress}
+				</if>
+				<if test='iotControllerVo.controllerPosition !=null and iotControllerVo.controllerPosition !=""'>
+					,CONTROLLER_POSITION = #{iotControllerVo.controllerPosition}
+				</if>
+				<if test='iotControllerVo.controllerAlias !=null and iotControllerVo.controllerAlias !=""'>
+					,CONTROLLER_ALIAS = #{iotControllerVo.controllerAlias}
+				</if>
+				<if test='iotControllerVo.useYn != null and iotControllerVo.useYn !=""'>
+					,USE_YN = #{iotControllerVo.useYn}
+				</if>
+			WHERE 1=1
+			AND IOT_CONTROLLER_ID = #{iotControllerVo.iotControllerId}
+		</foreach>
+	</update>
+
+	<delete id="deleteIotController" parameterType="iotControllerVo" statementType="PREPARED">
+		DELETE
+		FROM IOT_CONTROLLER
+		WHERE 1=1
+		AND IOT_CONTROLLER_ID = #{iotControllerId}
+		AND COMPANY_ID = #{companyId}
+		AND ROOM_ID = #{roomId}
+	</delete>
+
+	<delete id="deleteIotControllerList" parameterType="list" statementType="PREPARED">
+		DELETE FROM IOT_CONTROLLER
+	    WHERE
+	    <foreach open="("  close=")"  collection="list" item="iotControllerVo" separator="OR" index="index">
+			(COMPANY_ID = #{iotControllerVo.companyId} AND ROOM_ID = #{iotControllerVo.roomId} AND IOT_CONTROLLER_ID = #{iotControllerVo.iotControllerId})
+	    </foreach>
+	</delete>
+
+	<!-- #####IOT CONTROLLER-END #####-->
+	<!-- #####IOT RECEIVER-START #####-->
+	<select id="selectIotReceiverList" parameterType="iotReceiverVo" resultType="iotReceiverVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_RECEIVER_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.RECEIVER_MAC_ADDRESS
+			,T1.RECEIVER_POSITION
+			,T1.RECEIVER_ALIAS
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+			,T1.ROWNUM
+		FROM
+			(SELECT
+				IOT_RECEIVER_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,RECEIVER_MAC_ADDRESS
+				,RECEIVER_POSITION
+				,RECEIVER_ALIAS
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_RECEIVER_ID ASC) AS ROWNUM
+			FROM IOT_RECEIVER
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText !=""'>
+				AND RECEIVER_MAC_ADDRESS LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			ORDER BY ROWNUM DESC, RECEIVER_POSITION DESC
+			LIMIT #{start},#{end}
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+	</select>
+
+	<select id="selectIotReceiverListCount" parameterType="iotReceiverVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+			(SELECT
+				IOT_RECEIVER_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,RECEIVER_MAC_ADDRESS
+				,RECEIVER_POSITION
+				,RECEIVER_ALIAS
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_RECEIVER_ID ASC) AS ROWNUM
+			FROM IOT_RECEIVER
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText !=""'>
+				AND RECEIVER_MAC_ADDRESS LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			ORDER BY IOT_RECEIVER_ID DESC, RECEIVER_POSITION DESC
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+	</select>
+
+	<select id="selectIotReceiverByCompanyIdAndRoomId" parameterType="iotReceiverVo" resultType="iotReceiverVo" statementType="PREPARED">
+		SELECT
+			IOT_RECEIVER_ID
+			,ROOM_ID
+			,RECEIVER_ALIAS
+		FROM IOT_RECEIVER
+		WHERE 1=1
+		<if test="companyId != null and companyId != 0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+		<if test="roomId != null and roomId != 0">
+			AND ROOM_ID = #{roomId}
+		</if>
+		AND USE_YN = #{useYn}
+	</select>
+
+	<select id="selectIotReceiverById" parameterType="iotReceiverVo" resultType="iotReceiverVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_RECEIVER_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.RECEIVER_MAC_ADDRESS
+			,T1.RECEIVER_POSITION
+			,T1.RECEIVER_ALIAS
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+		FROM IOT_RECEIVER T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+		WHERE 1=1
+		AND T1.IOT_RECEIVER_ID = #{iotReceiverId}
+	</select>
+
+	<select id="selectIotReceiverIdListById" parameterType="list" resultType="iotReceiverVo" statementType="PREPARED">
+		SELECT
+			IOT_RECEIVER_ID
+		FROM IOT_RECEIVER
+		WHERE 1=1
+		AND
+		<foreach collection="list" item="iotReceiverVo"  open="(" close=")" separator="or">
+           IOT_RECEIVER_ID = #{iotReceiverVo.iotReceiverId}
+        </foreach>
+	</select>
+
+	<select id="selectIotReceiverByMacAndPosition" parameterType="iotReceiverVo" resultType="iotReceiverVo" statementType="PREPARED">
+		SELECT
+			IOT_RECEIVER_ID
+			,COMPANY_ID
+			,ROOM_ID
+			,RECEIVER_MAC_ADDRESS
+			,RECEIVER_POSITION
+		FROM IOT_RECEIVER
+		WHERE 1=1
+		AND RECEIVER_MAC_ADDRESS = #{receiverMacAddress}
+		AND RECEIVER_POSITION = #{receiverPosition}
+	</select>
+
+	<select id="selectIotReceiverByMacAddress" parameterType="iotReceiverVo" resultType="iotReceiverVo" statementType="PREPARED">
+		SELECT
+			IOT_RECEIVER_ID
+			,COMPANY_ID
+			,ROOM_ID
+			,RECEIVER_MAC_ADDRESS
+			,RECEIVER_POSITION
+		FROM IOT_RECEIVER
+		WHERE 1=1
+		AND RECEIVER_MAC_ADDRESS = #{receiverMacAddress}
+	</select>
+
+	<insert id="insertIotReceiver" parameterType="iotReceiverVo" statementType="PREPARED">
+		INSERT INTO IOT_RECEIVER
+			(
+				COMPANY_ID
+				,ROOM_ID
+				,RECEIVER_MAC_ADDRESS
+				,RECEIVER_POSITION
+				,RECEIVER_ALIAS
+				,REGISTER_DATE
+				,USE_YN
+			)
+			VALUES
+			(
+				#{companyId}
+				,#{roomId}
+				,#{receiverMacAddress}
+				,#{receiverPosition}
+				,#{receiverAlias}
+				,NOW()
+				,#{useYn}
+			)
+	</insert>
+
+	<update id="updateIotReceiver" parameterType="iotReceiverVo" statementType="PREPARED">
+		UPDATE IOT_RECEIVER
+		SET
+			UPDATE_DATE = NOW()
+			<if test="companyId !=null and companyId !=0">
+				,COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId !=null and roomId !=0">
+				,ROOM_ID = #{roomId}
+			</if>
+			<if test='receiverMacAddress !=null and receiverMacAddress !=""'>
+				,RECEIVER_MAC_ADDRESS = #{receiverMacAddress}
+			</if>
+			<if test='receiverPosition !=null and receiverPosition !=""'>
+				,RECEIVER_POSITION = #{receiverPosition}
+			</if>
+			<if test='receiverAlias !=null and receiverAlias !=""'>
+				,RECEIVER_ALIAS = #{receiverAlias}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				,USE_YN = #{useYn}
+			</if>
+		WHERE 1=1
+		AND IOT_RECEIVER_ID = #{iotReceiverId}
+	</update>
+
+	<update id="updateIotReceiverList" parameterType="list" statementType="PREPARED">
+		<foreach collection="list" item="iotReceiverVo" separator=";">
+			UPDATE IOT_RECEIVER
+			SET
+				UPDATE_DATE = NOW()
+				<if test="iotReceiverVo.companyId !=null and iotReceiverVo.companyId !=0">
+					,COMPANY_ID = #{iotReceiverVo.companyId}
+				</if>
+				<if test="iotReceiverVo.roomId !=null and iotReceiverVo.roomId !=0">
+					,ROOM_ID = #{iotReceiverVo.roomId}
+				</if>
+				<if test='iotReceiverVo.receiverMacAddress !=null and iotReceiverVo.receiverMacAddress !=""'>
+					,RECEIVER_MAC_ADDRESS = #{iotReceiverVo.receiverMacAddress}
+				</if>
+				<if test='iotReceiverVo.receiverPosition !=null and iotReceiverVo.receiverPosition !=""'>
+					,RECEIVER_POSITION = #{iotReceiverVo.receiverPosition}
+				</if>
+				<if test='iotReceiverVo.receiverAlias !=null and iotReceiverVo.receiverAlias !=""'>
+					,RECEIVER_ALIAS = #{iotReceiverVo.receiverAlias}
+				</if>
+				<if test='iotReceiverVo.useYn != null and iotReceiverVo.useYn !=""'>
+					,USE_YN = #{iotReceiverVo.useYn}
+				</if>
+			WHERE 1=1
+			AND IOT_RECEIVER_ID = #{iotReceiverVo.iotReceiverId}
+		</foreach>
+	</update>
+
+	<delete id="deleteIotReceiver" parameterType="iotReceiverVo" statementType="PREPARED">
+		DELETE
+		FROM IOT_RECEIVER
+		WHERE 1=1
+		AND IOT_RECEIVER_ID = #{iotReceiverId}
+		AND COMPANY_ID = #{companyId}
+		AND ROOM_ID = #{roomId}
+	</delete>
+
+	<delete id="deleteIotReceiverList" parameterType="list" statementType="PREPARED">
+		DELETE FROM IOT_RECEIVER
+	    WHERE
+	    <foreach open="("  close=")"  collection="list" item="iotReceiverVo" separator="OR" index="index">
+			(COMPANY_ID = #{iotReceiverVo.companyId} AND ROOM_ID = #{iotReceiverVo.roomId} AND IOT_RECEIVER_ID = #{iotReceiverVo.iotReceiverId})
+	    </foreach>
+	</delete>
+	<!-- #####IOT RECEIVER-END #####-->
+
+	<!-- #####IOT GROUP-START ##### -->
+	<select id="selectIotGroupList" parameterType="iotGroupVo" resultType="iotGroupVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_GROUP_ID
+			,T1.COMPANY_ID
+			,T1.IOT_GROUP_CODE
+			,T1.IOT_GROUP_COUNT
+			,T1.IOT_GROUP_NAME_DEFAULT
+			,T1.IOT_GROUP_NAME_KO
+			,T1.IOT_GROUP_NAME_US
+			,T1.IOT_GROUP_NAME_CN
+			,T1.IOT_GROUP_NAME_JP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,T2.COMPANY_NAME
+		FROM
+			(SELECT
+				IOT_GROUP_ID
+				,COMPANY_ID
+				,IOT_GROUP_CODE
+				,IOT_GROUP_COUNT
+				,IOT_GROUP_NAME_DEFAULT
+				,IOT_GROUP_NAME_KO
+				,IOT_GROUP_NAME_US
+				,IOT_GROUP_NAME_CN
+				,IOT_GROUP_NAME_JP
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_GROUP_ID ASC) AS ROWNUM
+			FROM IOT_GROUP
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='searchText !=null and searchText !=""'>
+				AND IOT_GROUP_CODE = #{searchText}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start},#{end}
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+	</select>
+
+	<select id="selectIotGroupListCount" parameterType="iotGroupVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+			(SELECT
+				IOT_GROUP_ID
+				,COMPANY_ID
+				,IOT_GROUP_CODE
+				,IOT_GROUP_COUNT
+				,IOT_GROUP_NAME_DEFAULT
+				,IOT_GROUP_NAME_KO
+				,IOT_GROUP_NAME_US
+				,IOT_GROUP_NAME_CN
+				,IOT_GROUP_NAME_JP
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_GROUP_ID ASC) AS ROWNUM
+			FROM IOT_GROUP
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='searchText !=null and searchText !=""'>
+				AND IOT_GROUP_CODE = #{searchText}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			ORDER BY IOT_GROUP_ID DESC
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+	</select>
+
+	<select id="selectIotGroupListByCompanyId" parameterType="iotGroupVo" resultType="iotGroupVo" statementType="PREPARED">
+		SELECT
+			IOT_GROUP_ID
+			,IOT_GROUP_CODE
+			,IOT_GROUP_COUNT
+			<if test="lang != null and lang != ''">
+				<choose>
+					<when test="lang != null and lang == 'ko'">
+					,IOT_GROUP_NAME_KO AS IOT_GROUP_NAME
+					</when>
+					<when test="lang != null and lang == 'us'">
+					,IOT_GROUP_NAME_US AS IOT_GROUP_NAME
+					</when>
+					<when test="lang != null and lang == 'nc'">
+					,IOT_GROUP_NAME_CN AS IOT_GROUP_NAME
+					</when>
+					<when test="lang != null and lang == 'jp'">
+					,IOT_GROUP_NAME_JP AS IOT_GROUP_NAME
+					</when>
+					<otherwise>
+					,IOT_GROUP_NAME_DEFAULT AS IOT_GROUP_NAME
+					</otherwise>
+				</choose>
+			</if>
+			,IOT_GROUP_NAME_DEFAULT
+			,IOT_GROUP_NAME_KO
+			,IOT_GROUP_NAME_US
+			,IOT_GROUP_NAME_CN
+			,IOT_GROUP_NAME_JP
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM IOT_GROUP
+		WHERE 1=1
+		<if test="companyId != null and companyId !=0">
+		AND COMPANY_ID = #{companyId}
+		</if>
+		AND USE_YN = #{useYn}
+	</select>
+
+	<select id="selectIotGroupById" parameterType="iotGroupVo" resultType="iotGroupVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_GROUP_ID
+			,T1.COMPANY_ID
+			,T1.IOT_GROUP_CODE
+			,T1.IOT_GROUP_COUNT
+			,T1.IOT_GROUP_NAME_DEFAULT
+			,T1.IOT_GROUP_NAME_KO
+			,T1.IOT_GROUP_NAME_US
+			,T1.IOT_GROUP_NAME_CN
+			,T1.IOT_GROUP_NAME_JP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.COMPANY_NAME
+		FROM IOT_GROUP T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		WHERE 1=1
+		AND T1.IOT_GROUP_ID = #{iotGroupId}
+	</select>
+
+	<select id="selectIotGroupIdListById" parameterType="list" resultType="iotGroupVo" statementType="PREPARED">
+		SELECT
+			IOT_GROUP_ID
+		FROM IOT_GROUP
+		WHERE 1=1
+		AND
+		<foreach collection="list" item="iotGroupVo"  open="(" close=")" separator="or">
+           IOT_GROUP_ID = #{iotGroupVo.iotGroupId}
+        </foreach>
+	</select>
+
+	<select id="selectIotGroupByCode" parameterType="iotGroupVo" resultType="iotGroupVo" statementType="PREPARED">
+		SELECT
+			IOT_GROUP_ID
+			,COMPANY_ID
+			,IOT_GROUP_CODE
+		FROM IOT_GROUP
+		WHERE 1=1
+		AND IOT_GROUP_CODE = #{iotGroupCode}
+	</select>
+
+	<select id="selectIotGroupByCodeList" parameterType="list" resultType="iotGroupVo" statementType="PREPARED">
+		SELECT
+			IOT_GROUP_ID
+			,COMPANY_ID
+			,IOT_GROUP_CODE
+		FROM IOT_GROUP
+		WHERE 1=1
+		AND IOT_GROUP_CODE IN
+		<foreach collection="list" item="iotGroupVo" open="(" close=")" separator=",">
+			#{iotGroupVo.iotGroupCode}
+		</foreach>
+	</select>
+
+
+	<insert id="insertIotGroup" parameterType="iotGroupVo" statementType="PREPARED">
+		INSERT INTO IOT_GROUP
+			(
+				COMPANY_ID
+				,IOT_GROUP_CODE
+				,IOT_GROUP_COUNT
+				,IOT_GROUP_NAME_DEFAULT
+				,IOT_GROUP_NAME_KO
+				,IOT_GROUP_NAME_US
+				,IOT_GROUP_NAME_CN
+				,IOT_GROUP_NAME_JP
+				,REGISTER_DATE
+				,USE_YN
+			)
+			VALUES
+			(
+				#{companyId}
+				,#{iotGroupCode}
+				,#{iotGroupCount}
+				,#{iotGroupNameDefault}
+				,#{iotGroupNameKo}
+				,#{iotGroupNameUs}
+				,#{iotGroupNameCn}
+				,#{iotGroupNameJp}
+				,NOW()
+				,#{useYn}
+			)
+	</insert>
+
+	<update id="updateIotGroup" parameterType="iotGroupVo" statementType="PREPARED">
+		UPDATE IOT_GROUP
+		SET
+			UPDATE_DATE = NOW()
+			<if test="companyId !=null and companyId !=0">
+				,COMPANY_ID = #{companyId}
+			</if>
+			<if test='iotGroupCode !=null and iotGroupCode !=""'>
+				,IOT_GROUP_CODE = #{iotGroupCode}
+			</if>
+			<if test="iotGroupCount !=null and iotGroupCount !=0">
+				,IOT_GROUP_COUNT = #{iotGroupCount}
+			</if>
+			<if test='iotGroupNameDefault !=null and iotGroupNameDefault !=""'>
+				,IOT_GROUP_NAME_DEFAULT = #{iotGroupNameDefault}
+			</if>
+			<if test='iotGroupNameKo !=null and iotGroupNameKo !=""'>
+				,IOT_GROUP_NAME_KO = #{iotGroupNameKo}
+			</if>
+			<if test='iotGroupNameUs !=null and iotGroupNameUs !=""'>
+				,IOT_GROUP_NAME_US = #{iotGroupNameUs}
+			</if>
+			<if test='iotGroupNameCn !=null and iotGroupNameCn !=""'>
+				,IOT_GROUP_NAME_CN = #{iotGroupNameCn}
+			</if>
+			<if test='iotGroupNameJp !=null and iotGroupNameJp !=""'>
+				,IOT_GROUP_NAME_JP = #{iotGroupNameJp}
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				,USE_YN = #{useYn}
+			</if>
+		WHERE 1=1
+		AND IOT_GROUP_ID = #{iotGroupId}
+	</update>
+
+	<delete id="deleteIotGroup" parameterType="iotGroupVo" statementType="PREPARED">
+		DELETE
+		FROM IOT_GROUP
+		WHERE 1=1
+		AND IOT_GROUP_ID = #{iotGroupId}
+		AND COMPANY_ID = #{companyId}
+	</delete>
+
+	<delete id="deleteIotGroupList" parameterType="list" statementType="PREPARED">
+		DELETE FROM IOT_GROUP
+	    WHERE
+	    <foreach open="("  close=")"  collection="list" item="iotGroupVo" separator="OR" index="index">
+			(COMPANY_ID = #{iotGroupVo.companyId} AND IOT_GROUP_ID = #{iotGroupVo.iotGroupId})
+	    </foreach>
+	</delete>
+	<!-- #####IOT GROUP-END ##### -->
+
+	<!-- #####IOT TYPE_ATTR-START ##### -->
+	<select id="selectIotTypeAttrList" parameterType="iotTypeAttrVo" resultType="iotTypeAttrVo" statementType="PREPARED">
+		SELECT
+			IOT_TYPE_ATTR_ID
+			,IOT_TYPE_ATTR_CODE
+			,DEFAULT_VALUE
+			,MAX_VALUE
+			,MIN_VALUE
+			,ATTR_TYPE
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM IOT_TYPE_ATTR
+		WHERE 1=1
+		<if test='useYn !=null and useYn !=""'>
+			AND USE_YN = #{useYn}
+		</if>
+		ORDER BY IOT_TYPE_ATTR_ID DESC
+	</select>
+
+	<!-- 일단 미사용 -->
+	<select id="selectIotTypeAttrListCount" parameterType="iotTypeAttrVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+			(SELECT
+				IOT_TYPE_ATTR_ID
+				,IOT_TYPE_ATTR_CODE
+				,DEFAULT_VALUE
+				,MAX_VALUE
+				,MIN_VALUE
+				,ATTR_TYPE
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_TYPE_ATTR_ID ASC) AS ROWNUM
+			FROM IOT_TYPE_ATTR
+			WHERE 1=1
+			<if test='useYn !=null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			)T1
+	</select>
+
+	<select id="selectIotTypeAttrByIdAndCode" parameterType="iotTypeAttrVo" resultType="iotTypeAttrVo" statementType="PREPARED">
+		SELECT
+			IOT_TYPE_ATTR_ID
+			,IOT_TYPE_ATTR_CODE
+			,DEFAULT_VALUE
+			,MAX_VALUE
+			,MIN_VALUE
+			,ATTR_TYPE
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM IOT_TYPE_ATTR
+		WHERE 1=1
+		<if test="iotTypeAttrId !=null and iotTypeAttrId !=0">
+			AND	IOT_TYPE_ATTR_ID = #{iotTypeAttrId}
+		</if>
+		<if test='iotTypeAttrCode !=null and iotTypeAttrCode !=""'>
+			AND IOT_TYPE_ATTR_CODE = #{iotTypeAttrCode}
+		</if>
+	</select>
+
+	<insert id="insertIotTypeAttr" parameterType="iotTypeAttrVo" statementType="PREPARED">
+		INSERT INTO IOT_TYPE_ATTR
+			(
+				IOT_TYPE_ATTR_CODE
+				,DEFAULT_VALUE
+				<if test='maxValue !=0 and maxValue !=""'>
+					,MAX_VALUE
+				</if>
+				<if test='minValue !=0 and minValue !=""'>
+					,MIN_VALUE
+				</if>
+				,ATTR_TYPE
+				,REGISTER_DATE
+				,USE_YN
+			)
+		VALUES
+			(
+				#{iotTypeAttrCode}
+				,#{defaultValue}
+				<if test='maxValue !=0 and maxValue !=""'>
+					,#{maxValue}
+				</if>
+				<if test='minValue !=0 and minValue !=""'>
+					,#{minValue}
+				</if>
+				,#{attrType}
+				,NOW()
+				,#{useYn}
+			)
+	</insert>
+
+	<update id="updateIotTypeAttr" parameterType="iotTypeAttrVo" statementType="PREPARED">
+		UPDATE IOT_TYPE_ATTR
+		SET
+			UPDATE_DATE = NOW()
+			<if test='iotTypeAttrCode !=null and iotTypeAttrCode !=""'>
+				,IOT_TYPE_ATTR_CODE = #{iotTypeAttrCode}
+			</if>
+				,DEFAULT_VALUE = #{defaultValue}
+				,MAX_VALUE = #{maxValue}
+				,MIN_VALUE = #{minValue}
+			<if test='attrType !=null and attrType !=""'>
+				,ATTR_TYPE = #{attrType}
+			</if>
+			<if test='useYn !=null and useYn !=""'>
+				,USE_YN = #{useYn}
+			</if>
+		WHERE 1=1
+		AND IOT_TYPE_ATTR_ID = #{iotTypeAttrId}
+	</update>
+
+	<delete id="deleteIotTypeAttr" parameterType="iotTypeAttrVo" statementType="PREPARED">
+		DELETE
+		FROM IOT_TYPE_ATTR
+		WHERE 1=1
+		AND IOT_TYPE_ATTR_ID = #{iotTypeAttrId}
+	</delete>
+
+	<!-- #####IOT TYPE_ATTR-END ##### -->
+	<!-- #####IOT TYPE-START ##### -->
+	<select id="selectIotTypeList" parameterType="iotTypeVo" resultType="iotTypeVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_TYPE_ID
+			,T1.IOT_TYPE_CODE
+			,T1.IOT_TYPE_NAME_DEFAULT
+			,T1.IOT_TYPE_NAME_KO
+			,T1.IOT_TYPE_NAME_US
+			,T1.IOT_TYPE_NAME_CN
+			,T1.IOT_TYPE_NAME_JP
+			,T1.IOT_TYPE_ATTR_ID
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.IOT_TYPE_ATTR_CODE
+			,T2.DEFAULT_VALUE
+		FROM IOT_TYPE T1
+		LEFT OUTER JOIN IOT_TYPE_ATTR T2 ON T1.IOT_TYPE_ATTR_ID = T2.IOT_TYPE_ATTR_ID
+		WHERE 1=1
+		<if test='useYn !=null and useYn !=""'>
+			AND T1.USE_YN = #{useYn}
+		</if>
+		ORDER BY T1.IOT_TYPE_ID DESC
+	</select>
+
+	<select id="selectIotTypeListCount" parameterType="iotTypeVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+			(SELECT
+				IOT_TYPE_ID
+				,IOT_TYPE_CODE
+				,IOT_TYPE_NAME_DEFAULT
+				,IOT_TYPE_NAME_KO
+				,IOT_TYPE_NAME_US
+				,IOT_TYPE_NAME_CN
+				,IOT_TYPE_NAME_JP
+				,IOT_TYPE_ATTR_ID
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+			FROM IOT_TYPE
+			WHERE 1=1
+			<if test='useYn !=null useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			)T1
+	</select>
+
+	<select id="selectIotTypeByAttrId" parameterType="iotTypeVo" resultType="iotTypeVo" statementType="PREPARED">
+		SELECT
+			IOT_TYPE_ID
+		FROM IOT_TYPE
+		WHERE 1=1
+		AND IOT_TYPE_ATTR_ID = #{iotTypeAttrId}
+	</select>
+
+	<select id="selectIotTypeByIdAndCode" parameterType="iotTypeVo" resultType="iotTypeVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_TYPE_ID
+			,T1.IOT_TYPE_CODE
+			,T1.IOT_TYPE_NAME_DEFAULT
+			,T1.IOT_TYPE_NAME_KO
+			,T1.IOT_TYPE_NAME_US
+			,T1.IOT_TYPE_NAME_CN
+			,T1.IOT_TYPE_NAME_JP
+			,T1.IOT_TYPE_ATTR_ID
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T2.DEFAULT_VALUE
+		FROM
+			(SELECT
+				IOT_TYPE_ID
+				,IOT_TYPE_CODE
+				,IOT_TYPE_NAME_DEFAULT
+				,IOT_TYPE_NAME_KO
+				,IOT_TYPE_NAME_US
+				,IOT_TYPE_NAME_CN
+				,IOT_TYPE_NAME_JP
+				,IOT_TYPE_ATTR_ID
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+			FROM IOT_TYPE
+			WHERE 1=1
+			<if test="iotTypeId !=null and iotTypeId !=0">
+				AND	IOT_TYPE_ID = #{iotTypeId}
+			</if>
+			<if test='iotTypeCode !=null and iotTypeCode !=""'>
+				AND IOT_TYPE_CODE = #{iotTypeCode}
+			</if>
+			)T1
+		LEFT OUTER JOIN IOT_TYPE_ATTR T2 ON T1.IOT_TYPE_ATTR_ID = T2.IOT_TYPE_ATTR_ID
+	</select>
+
+	<insert id="insertIotType" parameterType="iotTypeVo" statementType="PREPARED">
+		INSERT INTO IOT_TYPE
+			(
+				IOT_TYPE_CODE
+				,IOT_TYPE_NAME_DEFAULT
+				,IOT_TYPE_NAME_KO
+				,IOT_TYPE_NAME_US
+				,IOT_TYPE_NAME_CN
+				,IOT_TYPE_NAME_JP
+				,IOT_TYPE_ATTR_ID
+				,REGISTER_DATE
+				,USE_YN
+			)
+		VALUES
+			(
+				#{iotTypeCode}
+				,#{iotTypeNameDefault}
+				,#{iotTypeNameKo}
+				,#{iotTypeNameUs}
+				,#{iotTypeNameCn}
+				,#{iotTypeNameJp}
+				,#{iotTypeAttrId}
+				,NOW()
+				,#{useYn}
+			)
+	</insert>
+
+	<update id="updateIotType" parameterType="iotTypeVo" statementType="PREPARED">
+		UPDATE IOT_TYPE
+		SET
+			UPDATE_DATE = NOW()
+			<if test='iotTypeCode !=null and iotTypeCode !=""'>
+				,IOT_TYPE_CODE = #{iotTypeCode}
+			</if>
+			<if test='iotTypeNameDefault !=null and iotTypeNameDefault !=""'>
+				,IOT_TYPE_NAME_DEFAULT = #{iotTypeNameDefault}
+			</if>
+			<if test='iotTypeNameKo !=null and iotTypeNameKo !=""'>
+				,IOT_TYPE_NAME_KO = #{iotTypeNameKo}
+			</if>
+			<if test='iotTypeNameUs !=null and iotTypeNameUs !=""'>
+				,IOT_TYPE_NAME_US = #{iotTypeNameUs}
+			</if>
+			<if test='iotTypeNameCn !=null and iotTypeNameCn !=""'>
+				,IOT_TYPE_NAME_CN = #{iotTypeNameCn}
+			</if>
+			<if test='iotTypeNameJp !=null and iotTypeNameJp !=""'>
+				,IOT_TYPE_NAME_JP = #{iotTypeNameJp}
+			</if>
+			<if test='iotTypeAttrId !=null and iotTypeAttrId !=0'>
+				,IOT_TYPE_ATTR_ID = #{iotTypeAttrId}
+			</if>
+			<if test='useYn !=null and useYn !=""'>
+				,USE_YN = #{useYn}
+			</if>
+		WHERE 1=1
+		AND IOT_TYPE_ID = #{iotTypeId}
+	</update>
+
+	<delete id="deleteIotType" parameterType="iotTypeVo" statementType="PREPARED">
+		DELETE
+		FROM IOT_TYPE
+		WHERE 1=1
+		AND IOT_TYPE_ID = #{iotTypeId}
+	</delete>
+
+	<delete id="deleteIotTypeList" parameterType="list" statementType="PREPARED">
+		DELETE FROM IOT_TYPE
+	    WHERE
+	    <foreach open="("  close=")"  collection="list" item="iotTypeVo" separator="OR" index="index">
+			IOT_TYPE_ID = #{iotTypeVo.iotTypeId}
+	    </foreach>
+	</delete>
+	<!-- #####IOT TYPE-END ##### -->
+
+	<!-- #####IOT-START ##### -->
+	<select id="selectIotList" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.IOT_GROUP_ID
+			,T1.IOT_CONTROLLER_ID
+			,T1.IOT_RECEIVER_ID
+			,T1.IOT_STATUS
+			,T1.IOT_NAME_DEFAULT
+			,T1.IOT_NAME_KO
+			,T1.IOT_NAME_US
+			,T1.IOT_NAME_CN
+			,T1.IOT_NAME_JP
+			,T1.IOT_TYPE_ID
+			,T1.REGISTER_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+			,T4.IOT_GROUP_NAME_DEFAULT
+			,T4.IOT_GROUP_NAME_KO
+			,T4.IOT_GROUP_NAME_US
+			,T4.IOT_GROUP_NAME_CN
+			,T4.IOT_GROUP_NAME_JP
+			,T5.IOT_TYPE_NAME_DEFAULT
+			,T5.IOT_TYPE_NAME_KO
+			,T5.IOT_TYPE_NAME_US
+			,T5.IOT_TYPE_NAME_CN
+			,T5.IOT_TYPE_NAME_JP
+		FROM
+			(SELECT
+				IOT_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,IOT_GROUP_ID
+				,IOT_CONTROLLER_ID
+				,IOT_RECEIVER_ID
+				,IOT_STATUS
+				,IOT_NAME_DEFAULT
+				,IOT_NAME_KO
+				,IOT_NAME_US
+				,IOT_NAME_CN
+				,IOT_NAME_JP
+				,IOT_TYPE_ID
+				,REGISTER_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_ID ASC) AS ROWNUM
+			FROM IOT
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId != null and roomId != 0">
+				AND ROOM_ID = #{roomId}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND IOT_NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start},#{end}
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+		LEFT OUTER JOIN IOT_GROUP T4 ON T1.IOT_GROUP_ID = T4.IOT_GROUP_ID
+		LEFT OUTER JOIN IOT_TYPE T5 ON T1.IOT_TYPE_ID = T5.IOT_TYPE_ID
+		WHERE 1=1
+	</select>
+
+	<select id="selectIotListCount" parameterType="iotVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM
+			(SELECT
+				IOT_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,IOT_GROUP_ID
+				,IOT_CONTROLLER_ID
+				,IOT_RECEIVER_ID
+				,IOT_STATUS
+				,IOT_NAME_DEFAULT
+				,IOT_NAME_KO
+				,IOT_NAME_US
+				,IOT_NAME_CN
+				,IOT_NAME_JP
+				,IOT_TYPE_ID
+				,REGISTER_DATE
+				,USE_YN
+			FROM IOT
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId != null and roomId != 0">
+				AND ROOM_ID = #{roomId}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND IOT_NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test='useYn != null and useYn !=""'>
+				AND USE_YN = #{useYn}
+			</if>
+			)T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+		LEFT OUTER JOIN IOT_GROUP T4 ON T1.IOT_GROUP_ID = T4.IOT_GROUP_ID
+		LEFT OUTER JOIN IOT_TYPE T5 ON T1.IOT_TYPE_ID = T5.IOT_TYPE_ID
+		WHERE 1=1
+	</select>
+
+	<select id="selectIotById" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.IOT_GROUP_ID
+			,T1.IOT_CONTROLLER_ID
+			,T1.IOT_RECEIVER_ID
+			,T1.IOT_STATUS
+			,T1.IOT_NAME_DEFAULT
+			,T1.IOT_NAME_KO
+			,T1.IOT_NAME_US
+			,T1.IOT_NAME_CN
+			,T1.IOT_NAME_JP
+			,T1.IOT_TYPE_ID
+			,T1.REGISTER_DATE
+			,T1.USE_YN
+			,T2.IOT_GROUP_COUNT
+		FROM IOT T1
+		LEFT OUTER JOIN IOT_GROUP T2 ON T1.IOT_GROUP_ID = T2.IOT_GROUP_ID
+		WHERE 1=1
+		AND IOT_ID = #{iotId}
+	</select>
+
+	<select id="selectIotByTypeId" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+		FROM IOT
+		WHERE 1=1
+		AND IOT_TYPE_ID = #{iotTypeId}
+	</select>
+
+	<select id="selectIotByGroupId" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+		FROM IOT
+		WHERE 1=1
+		AND IOT_GROUP_ID = #{iotGroupId}
+		<if test="roomId !=null and roomId !=0">
+			AND ROOM_ID = #{roomId}
+		</if>
+	</select>
+
+	<select id="selectIotByControllerId" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+			,IOT_CONTROLLER_ID
+			,IOT_RECEIVER_ID
+			,ROOM_ID
+		FROM IOT
+		WHERE 1=1
+		AND IOT_CONTROLLER_ID = #{iotControllerId}
+	</select>
+
+	<select id="selectIotByReceiverId" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+			,IOT_CONTROLLER_ID
+			,IOT_RECEIVER_ID
+			,ROOM_ID
+		FROM IOT
+		WHERE 1=1
+		AND IOT_RECEIVER_ID = #{iotReceiverId}
+	</select>
+
+	<select id="selectIotByControllerIdList" parameterType="list" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+			,IOT_CONTROLLER_ID
+		FROM IOT
+		WHERE 1=1
+		AND
+		<foreach collection="list" item="iotVo"  open="(" close=")" separator="or">
+			IOT_CONTROLLER_ID = #{iotVo.iotControllerId}
+        </foreach>
+	</select>
+
+	<select id="selectIotByReceiverIdList" parameterType="list" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+			,IOT_RECEIVER_ID
+		FROM IOT
+		WHERE 1=1
+		AND
+		<foreach collection="list" item="iotVo"  open="(" close=")" separator="or">
+			IOT_RECEIVER_ID = #{iotVo.iotReceiverId}
+        </foreach>
+	</select>
+
+	<select id="selectIotByGroupIdList" parameterType="list" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+			,IOT_GROUP_ID
+		FROM IOT
+		WHERE 1=1
+		AND
+		<foreach collection="list" item="iotVo"  open="(" close=")" separator="or">
+			IOT_GROUP_ID = #{iotVo.iotGroupId}
+        </foreach>
+	</select>
+
+	<select id="selectIotByControllerAndReceiver" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			IOT_ID
+			,IOT_GROUP_ID
+		FROM IOT
+		WHERE 1=1
+		AND IOT_CONTROLLER_ID = #{iotControllerId}
+		AND IOT_RECEIVER_ID = #{iotReceiverId}
+	</select>
+
+	<insert id="insertIot" parameterType="iotVo" statementType="PREPARED">
+		INSERT INTO IOT
+		(
+			COMPANY_ID
+			,ROOM_ID
+			,IOT_GROUP_ID
+			,IOT_CONTROLLER_ID
+			,IOT_RECEIVER_ID
+			,IOT_STATUS
+			,IOT_NAME_DEFAULT
+			,IOT_NAME_KO
+			,IOT_NAME_US
+			,IOT_NAME_CN
+			,IOT_NAME_JP
+			,IOT_TYPE_ID
+			,REGISTER_DATE
+			,USE_YN
+		)
+		VALUES
+		(
+			#{companyId}
+			,#{roomId}
+			,#{iotGroupId}
+			,#{iotControllerId}
+			,#{iotReceiverId}
+			,#{iotStatus}
+			,#{iotNameDefault}
+			,#{iotNameKo}
+			,#{iotNameUs}
+			,#{iotNameCn}
+			,#{iotNameJp}
+			,#{iotTypeId}
+			,NOW()
+			,#{useYn}
+		)
+		<selectKey resultType="int" keyProperty="iotId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<update id="updateIot" parameterType="iotVo" statementType="PREPARED">
+		UPDATE IOT
+		SET
+			UPDATE_DATE = NOW()
+			<if test="companyId !=null and companyId !=0">
+				,COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId !=null and roomId !=0">
+				,ROOM_ID = #{roomId}
+			</if>
+			<if test="iotGroupId !=null and iotGroupId !=0">
+				,IOT_GROUP_ID = #{iotGroupId}
+			</if>
+			<if test="iotControllerId !=null and iotControllerId !=0">
+				,IOT_CONTROLLER_ID = #{iotControllerId}
+			</if>
+			<if test="iotReceiverId !=null and iotReceiverId !=0">
+				,IOT_RECEIVER_ID = #{iotReceiverId}
+			</if>
+			<if test="iotStatus !=null and iotStatus !=0">
+				,IOT_STATUS = #{iotStatus}
+			</if>
+			<if test='iotNameDefault !=null and iotNameDefault !=""'>
+				,IOT_NAME_DEFAULT = #{iotNameDefault}
+			</if>
+			<if test='iotNameKo !=null and iotNameKo !=""'>
+				,IOT_NAME_KO = #{iotNameKo}
+			</if>
+			<if test='iotNameUs !=null and iotNameUs !=""'>
+				,IOT_NAME_US = #{iotNameUs}
+			</if>
+			<if test='iotNameCn !=null and iotNameCn !=""'>
+				,IOT_NAME_CN = #{iotNameCn}
+			</if>
+			<if test='iotNameJp !=null and iotNameJp !=""'>
+				,IOT_NAME_JP = #{iotNameJp}
+			</if>
+			<if test="iotTypeId !=null and iotTypeId !=0">
+				,IOT_TYPE_ID = #{iotTypeId}
+			</if>
+			<if test='useYn !=null and useYn !=""'>
+				,USE_YN = #{useYn}
+			</if>
+		WHERE 1=1
+		AND IOT_ID = #{iotId}
+	</update>
+
+	<delete id="deleteIot" parameterType="iotVo" statementType="PREPARED">
+		DELETE
+		FROM IOT
+		WHERE 1=1
+		AND IOT_ID = #{iotId}
+		AND COMPANY_ID = #{companyId}
+		AND ROOM_ID = #{roomId}
+	</delete>
+
+	<delete id="deleteIotList" parameterType="list" statementType="PREPARED">
+		DELETE FROM IOT
+		WHERE
+	    <foreach open="("  close=")"  collection="list" item="iotVo" separator="OR" index="index">
+			(COMPANY_ID = #{iotVo.companyId} AND ROOM_ID = #{iotVo.roomId} AND IOT_ID = #{iotVo.iotId})
+	    </foreach>
+	</delete>
+	<!-- #####IOT-END ##### -->
+
+	<!-- 객실팝업용 기기 리스트 조회 -->
+	<select id="selectIotListByRoomId" parameterType="iotVo" resultType="iotVo" statementType="PREPARED">
+		SELECT
+			T1.IOT_ID
+			,T1.COMPANY_ID
+			,T1.ROOM_ID
+			,T1.IOT_GROUP_ID
+			,T1.IOT_CONTROLLER_ID
+			,T1.IOT_RECEIVER_ID
+			,T1.IOT_STATUS
+			,T1.IOT_NAME
+			,T1.IOT_TYPE_ID
+			,T1.REGISTER_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,T2.COMPANY_NAME
+			,T3.ROOM_NAME
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+				,T4.IOT_GROUP_NAME_KO AS IOT_GROUP_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+				,T4.IOT_GROUP_NAME_US AS IOT_GROUP_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+				,T4.IOT_GROUP_NAME_CN AS IOT_GROUP_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+				,T4.IOT_GROUP_NAME_JP AS IOT_GROUP_NAME
+				</when>
+				<otherwise>
+				,T4.IOT_GROUP_NAME_DEFAULT AS IOT_GROUP_NAME
+				</otherwise>
+			</choose>
+			,T4.IOT_GROUP_COUNT
+			,T4.IOT_GROUP_CODE
+			,T5.IOT_TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+				,T5.IOT_TYPE_NAME_KO AS IOT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+				,T5.IOT_TYPE_NAME_US AS IOT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+				,T5.iot_type_name_CN AS IOT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+				,T5.iot_type_name_JP AS IOT_TYPE_NAME
+				</when>
+				<otherwise>
+				,T5.IOT_TYPE_NAME_DEFAULT AS IOT_TYPE_NAME
+				</otherwise>
+			</choose>
+			,T6.IOT_TYPE_ATTR_CODE
+			,T6.DEFAULT_VALUE
+			,T6.MAX_VALUE
+			,T6.MIN_VALUE
+			,T6.ATTR_TYPE
+			,T7.CONTROLLER_MAC_ADDRESS
+			,T7.CONTROLLER_POSITION
+			,T8.RECEIVER_MAC_ADDRESS
+			,T8.RECEIVER_POSITION
+		FROM
+			(SELECT
+				IOT_ID
+				,COMPANY_ID
+				,ROOM_ID
+				,IOT_GROUP_ID
+				,IOT_CONTROLLER_ID
+				,IOT_RECEIVER_ID
+				,IOT_STATUS
+				<choose>
+					<when test='lang != null and lang == "ko"'>
+					,IOT_NAME_KO AS IOT_NAME
+					</when>
+					<when test='lang != null and lang == "us"'>
+					,IOT_NAME_US AS IOT_NAME
+					</when>
+					<when test='lang != null and lang == "cn"'>
+					,IOT_NAME_CN AS IOT_NAME
+					</when>
+					<when test='lang != null and lang == "jp"'>
+					,IOT_NAME_JP AS IOT_NAME
+					</when>
+					<otherwise>
+					,IOT_NAME_DEFAULT AS IOT_NAME
+					</otherwise>
+				</choose>
+				,IOT_TYPE_ID
+				,REGISTER_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY IOT_ID ASC) AS ROWNUM
+			FROM IOT
+			WHERE 1=1
+			AND COMPANY_ID = #{companyId}
+			AND ROOM_ID = #{roomId}
+			AND USE_YN = #{useYn}
+			ORDER BY ROWNUM DESC, IOT_GROUP_ID
+			)T1
+		INNER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		INNER JOIN ROOM T3 ON T1.ROOM_ID = T3.ROOM_ID
+		INNER JOIN IOT_GROUP T4 ON T1.IOT_GROUP_ID = T4.IOT_GROUP_ID
+		INNER JOIN IOT_TYPE T5 ON T1.IOT_TYPE_ID = T5.IOT_TYPE_ID
+		INNER JOIN IOT_TYPE_ATTR T6 ON T5.IOT_TYPE_ATTR_ID = T6.IOT_TYPE_ATTR_ID
+		INNER JOIN IOT_CONTROLLER T7 ON T1.IOT_CONTROLLER_ID = T7.IOT_CONTROLLER_ID
+		INNER JOIN IOT_RECEIVER T8 ON T1.IOT_RECEIVER_ID = T8.IOT_RECEIVER_ID
+		WHERE 1=1
+	</select>
+</mapper>

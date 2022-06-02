@@ -1,0 +1,41 @@
+@charset "UTF-8";
+.filebox .uploadName {
+	display: inline-block;
+	padding: 0.375rem 0.75rem; /* label의 패딩값과 일치 */
+	font-family: inherit;
+	background-color: #ffffff;
+	border: 1px solid #ced4da;
+	border-bottom-color: #ced4da;
+	-webkit-appearance: none; /* 네이티브 외형 감추기 */
+	-moz-appearance: none;
+	appearance: none;
+	height: calc(2.25rem + 2px);
+}
+.filebox label{
+	display: inline-block;
+    padding: 0.375rem .75em;
+    color: #fff;
+    font-size: inherit;
+    line-height: normal;
+    vertical-align: top;
+    background-color: #525f78;
+    cursor: pointer;
+    border: 1px solid #3e4758;
+    border-bottom-color: #3e4758;
+    margin-bottom: 0rem;
+}
+
+.filebox input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+.filebox label:hover{
+	background-color: #d3d4dc;
+	border-color: #b3b4ba;
+}

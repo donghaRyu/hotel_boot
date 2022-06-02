@@ -1,0 +1,7 @@
+@charset "UTF-8";
+span.marker{
+	height: 10px;
+    width: 30px;
+    display: inline-block;
+}
+

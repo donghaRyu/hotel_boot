@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.company.dao.CompanyDao">
+	<!-- 회사 정보를 추가 한다. -->
+	<insert id="insertCompany" parameterType="companyVo" statementType="PREPARED">
+		INSERT INTO COMPANY(
+			COMPANY_NAME
+			,COMPANY_CEO_NAME
+			,COMPANY_TEL
+			,COMPANY_ZIP_CODE
+			,COMPANY_ADDRESS
+			,COMPANY_ADDRESS_DETAIL
+			,COMPANY_BIZ_NO
+			,COMPANY_FAX
+			,COMPANY_USER_EMAIL
+			,COMPANY_USER_NAME
+			,COMPANY_USER_PHONE
+			,PARENT_ID
+			,CONTRACT_DATE
+			,CONTRACT_END_DATE
+			,COMPANY_STATUS
+			,REGISTER_DATE
+			,GROUP_ORDER
+			,COMPANY_ORDER
+			,COMPANY_DEPT
+			,IOT_USE_YN
+		)VALUES(
+			#{companyName}
+			,#{companyCeoName}
+			,#{companyTel}
+			,#{companyZipCode}
+			,#{companyAddress}
+			,#{companyAddressDetail}
+			,#{companyBizNo}
+			,#{companyFax}
+			,#{companyUserEmail}
+			,#{companyUserName}
+			,#{companyUserPhone}
+			,#{parentId}
+			,#{contractDate}
+			,#{contractEndDate}
+			,#{companyStatus}
+			,NOW()
+			,#{groupOrder}
+			,#{companyOrder}
+			,#{companyDept}
+			,#{iotUseYn}
+		)
+		<selectKey resultType="int" keyProperty="companyId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<!-- 회사 정보를 변경한다. -->
+	<update id="updateCompany" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET
+			COMPANY_NAME = #{companyName}
+			,COMPANY_CEO_NAME = #{companyCeoName}
+			,COMPANY_TEL = #{companyTel}
+			,COMPANY_ZIP_CODE =#{companyZipCode}
+			,COMPANY_ADDRESS = #{companyAddress}
+			,COMPANY_ADDRESS_DETAIL =#{companyAddressDetail}
+			,COMPANY_BIZ_NO = #{companyBizNo}
+			,COMPANY_FAX = #{companyFax}
+			,COMPANY_USER_NAME = #{companyUserName}
+			,COMPANY_USER_PHONE = #{companyUserPhone}
+			,COMPANY_USER_EMAIL = #{companyUserEmail}
+			,CONTRACT_DATE = #{contractDate}
+			,CONTRACT_END_DATE = #{contractEndDate}
+			,COMPANY_STATUS = #{companyStatus}
+			,UPDATE_DATE=NOW()
+			,GROUP_ORDER = #{groupOrder}
+			,PARENT_ID = #{parentId}
+			,COMPANY_ORDER = #{companyOrder}
+			,COMPANY_DEPT = #{companyDept}
+			,IOT_USE_YN = #{iotUseYn}
+			,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND COMPANY_ID = #{companyId}
+	</update>
+
+	<!-- 회사 정보를 가져온다. -->
+	<select id="selectCompany" resultType="companyVo" parameterType="companyVo" statementType="PREPARED">
+		SELECT
+			T1.COMPANY_ID
+			,T1.COMPANY_NAME
+			,T1.COMPANY_ADDRESS
+			,T1.COMPANY_ADDRESS_DETAIL
+			,T1.COMPANY_CEO_NAME
+			,T1.COMPANY_ZIP_CODE
+			,T1.COMPANY_USER_NAME
+			,T1.COMPANY_USER_EMAIL
+			,T1.COMPANY_USER_PHONE
+			,T1.COMPANY_BIZ_NO
+			,T1.COMPANY_FAX
+			,T1.COMPANY_TEL
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.CONTRACT_DATE
+			,T1.CONTRACT_END_DATE
+			,T1.USE_YN
+			,T1.COMPANY_STATUS
+			,T1.GROUP_ORDER
+			,T1.PARENT_ID
+			,T1.COMPANY_ORDER
+			,T1.COMPANY_DEPT
+			,T1.IOT_USE_YN
+		FROM COMPANY T1
+		WHERE 1=1 AND
+		COMPANY_ID = #{companyId}
+	</select>
+		<!-- 회사 정보를 가져온다. -->
+	<select id="selectCompanyGroupOrder" resultType="companyVo" parameterType="companyVo" statementType="PREPARED">
+		SELECT
+			T1.GROUP_ORDER
+		FROM COMPANY T1
+		WHERE 1=1 AND
+		COMPANY_ID = #{companyId}
+	</select>
+
+	<select id="selectCompanyDept" resultType="int" parameterType="companyVo" statementType="PREPARED">
+		SELECT
+			T1.COMPANY_DEPT
+		FROM COMPANY T1
+		WHERE 1=1 AND
+		COMPANY_ID = #{companyId}
+	</select>
+
+
+	<select id="selectMaxCompanyOrder" resultType="int" parameterType="companyVo" statementType="PREPARED">
+		SELECT IFNULL(MAX(COMPANY_ORDER), 0) AS  COMPANY_ORDER
+		FROM COMPANY
+		WHERE 1=1
+		AND PARENT_ID = #{companyId}
+	</select>
+
+	<select id="selectMaxGroupOrder" resultType="int" parameterType="companyVo" statementType="PREPARED">
+		SELECT IFNULL(MAX(GROUP_ORDER), 0) AS  GROUP_ORDER
+		FROM COMPANY
+		WHERE 1=1
+	</select>
+
+	<update id="updateCompanyGroup" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET GROUP_ORDER = #{companyId}
+		WHERE 1=1
+		AND COMPANY_ID = #{companyId}
+	</update>
+
+	<!-- 사용중인 회사 리스트 를 가져온다. -->
+	<select id="selectCompanyList" parameterType="companyVo" resultType="companyVo" statementType="PREPARED">
+		SELECT
+			T1.COMPANY_ID
+			,T1.COMPANY_NAME
+			,T1.COMPANY_ADDRESS
+			,T1.COMPANY_ADDRESS_DETAIL
+			,T1.COMPANY_CEO_NAME
+			,T1.COMPANY_ZIP_CODE
+			,T1.COMPANY_USER_NAME
+			,T1.COMPANY_USER_EMAIL
+			,T1.COMPANY_USER_PHONE
+			,T1.COMPANY_BIZ_NO
+			,T1.COMPANY_FAX
+			,T1.COMPANY_TEL
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.CONTRACT_DATE
+			,T1.CONTRACT_END_DATE
+			,T1.IOT_USE_YN
+			,T1.USE_YN
+			,T1.COMPANY_STATUS
+			,T1.GROUP_ORDER
+			,T1.PARENT_ID
+			,T1.COMPANY_ORDER
+			,T1.COMPANY_DEPT
+		FROM COMPANY T1
+		WHERE 1=1
+		<if test='useYn != null and  useYn != ""'>
+		AND T1.USE_YN = #{useYn}
+		</if>
+		ORDER BY T1.GROUP_ORDER ASC, T1.COMPANY_ORDER ASC
+	</select>
+
+
+	<select id="selectCompanyIdList" parameterType="companyVo" resultType="companyVo" statementType="PREPARED">
+		SELECT
+			T1.COMPANY_ID
+			,T1.COMPANY_NAME
+		FROM COMPANY T1
+		WHERE 1=1
+		<if test='useYn != null and  useYn != ""'>
+		AND T1.USE_YN = #{useYn}
+		</if>
+	</select>
+
+	<!-- 특정 부모를 갖는 노드들의 순서의 값을 일괄 차감한다.  -->
+	<update id="decreaseCompanyOrder" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET
+			COMPANY_ORDER = COMPANY_ORDER - 1
+		WHERE 1=1
+		AND COMPANY_ORDER <![CDATA[>]]> #{companyOrder}
+		AND  PARENT_ID = #{parentId}
+	</update>
+
+	<!-- 모든 노드들의 그룹 순서의 값을 일괄 증가시킨다.  -->
+	<update id="decreaseGroupOrder" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET
+			GROUP_ORDER = GROUP_ORDER - 1
+		WHERE 1=1
+		AND GROUP_ORDER <![CDATA[>]]> #{groupOrder}
+	</update>
+	<!-- 특정 부모를 갖는 노드들의 순서의 일괄 증감한다. -->
+	<update id="increaseCompanyOrder" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET
+			COMPANY_ORDER = COMPANY_ORDER + 1
+		WHERE 1=1
+		AND COMPANY_ORDER <![CDATA[>=]]> #{companyOrder}
+		AND  PARENT_ID = #{parentId}
+	</update>
+	<!-- 모든 노드의 그룹 순서의 값을 일괄 증가시킨다. -->
+	<update id="increaseGroupOrder" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET
+			GROUP_ORDER = GROUP_ORDER + 1
+		WHERE 1=1
+		AND GROUP_ORDER <![CDATA[>=]]> #{groupOrder}
+	</update>
+
+	<update id="updateCompanyParent" parameterType="companyVo" statementType="PREPARED">
+		UPDATE COMPANY
+		SET
+			PARENT_ID = #{parentId}
+			,GROUP_ORDER = #{groupOrder}
+			,COMPANY_ORDER = #{companyOrder}
+		WHERE 1=1
+		AND  COMPANY_ID = #{companyId}
+	</update>
+
+
+
+	<update id="updateChildCompanyList" parameterType="list">
+	    <foreach collection="list" item="companyVo" separator=";">
+	        UPDATE
+	        COMPANY
+	        SET
+	        GROUP_ORDER = #{companyVo.groupOrder}
+	        ,COMPANY_DEPT = #{companyVo.companyDept}
+	        <if test='companyVo.useYn != null and companyVo.useYn != ""'>
+	        ,USE_YN = #{companyVo.useYn}
+	        </if>
+	        WHERE
+	        1=1
+	        AND COMPANY_ID = #{companyVo.companyId}
+	    </foreach>
+	</update>
+
+	<update id="updateUseYnCompanyList" parameterType="list">
+	    <foreach collection="list" item="companyVo" separator=";">
+	        UPDATE
+	        COMPANY
+	        SET
+	        	USE_YN = #{companyVo.useYn}
+	        	,UPDATE_DATE = NOW()
+	        WHERE
+	        1=1
+	        AND COMPANY_ID = #{companyVo.companyId}
+	    </foreach>
+	</update>
+
+	<!-- 자신을 포함한 하위 그룹의 모든 회사 정보를 가져옴. -->
+	<select id="selectChildCompanyList" parameterType="companyVo" statementType="PREPARED" resultType="companyVo">
+		WITH RECURSIVE CTE AS (
+			SELECT
+			   	COMPANY_NAME
+				,COMPANY_ID
+				,PARENT_ID
+				,GROUP_ORDER
+				,COMPANY_DEPT
+				,USE_YN
+			FROM COMPANY
+			WHERE COMPANY_ID = #{companyId}
+			UNION ALL
+			SELECT
+				T1.COMPANY_NAME
+				,T1.COMPANY_ID
+				,T1.PARENT_ID
+				,T1.GROUP_ORDER
+				,T1.COMPANY_DEPT
+				,T1.USE_YN
+			FROM COMPANY T1
+			INNER JOIN CTE T2 ON T1.PARENT_ID = T2.COMPANY_ID
+		)
+		SELECT
+			COMPANY_NAME
+			,COMPANY_ID
+			,PARENT_ID
+			,GROUP_ORDER
+			,COMPANY_DEPT
+			,USE_YN
+		FROM CTE
+		WHERE 1=1
+		<if test="useYn != null and useYn !=''">
+			AND CTE.USE_YN = #{useYn}
+		</if>
+	</select>
+
+	<select id="selectParentCompanyIdList" statementType="PREPARED" parameterType="companyVo" resultType="companyVo">
+		<![CDATA[
+		SELECT
+			T1.C_ID AS COMPANY_ID
+		FROM (
+			SELECT  @r AS C_ID,
+			         (
+			         SELECT  @r := PARENT_ID
+			         FROM    COMPANY
+			         WHERE   COMPANY_ID = C_ID
+			         ) AS parent
+			 FROM    (
+			         SELECT  @r := #{companyId}
+			         ) vars,
+			         COMPANY H
+			WHERE    @r <> 0
+		) T1
+		WHERE 1=1
+		]]>
+	</select>
+
+	<select id="selectGroupCompanyIdList" statementType="PREPARED" parameterType="companyVo" resultType="int">
+		SELECT
+			COMPANY_ID
+		FROM COMPANY
+		WHERE 1=1
+		AND GROUP_ORDER = #{groupOrder}
+		<if test="useYn">
+		AND USE_YN = #{useYn}
+		</if>
+	</select>
+</mapper>

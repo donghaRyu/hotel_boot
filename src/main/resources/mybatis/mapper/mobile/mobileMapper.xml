@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.mobile.dao.MobileDao">
+	<select id="selectMobileMenuListCount" parameterType="mobileVo" resultType="int" statementType="PREPARED">
+		SELECT
+		COUNT(*)
+		FROM (
+		SELECT
+		T1.MOBILE_MENU_ID
+		,T1.COMPANY_ID
+		,T1.MOBILE_MENU_NAME_DEFAULT
+		,T1.MOBILE_MENU_NAME_KO
+		,T1.MOBILE_MENU_NAME_US
+		,T1.MOBILE_MENU_NAME_CN
+		,T1.MOBILE_MENU_NAME_JP
+		,T1.MOBILE_MENU_ORDER
+		,T1.REGISTER_DATE
+		,T1.UPDATE_DATE
+		,T1.USE_YN
+		FROM MOBILE_MENU T1
+		WHERE 1=1
+		<if test='startDate != null and startDate != ""'>
+			AND T1.REGISTER_DATE <![CDATA[>=]]>
+			#{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND T1.REGISTER_DATE <![CDATA[<]]>
+			#{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			AND T1.USE_YN = #{useYn}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+			AND (
+			T1.MOBILE_MENU_NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%') OR
+			T1.MOBILE_MENU_NAME_KO LIKE CONCAT('%', #{searchText}, '%') OR
+			T1.MOBILE_MENU_NAME_US LIKE CONCAT('%', #{searchText}, '%') OR
+			T1.MOBILE_MENU_NAME_CN LIKE CONCAT('%', #{searchText}, '%') OR
+			T1.MOBILE_MENU_NAME_JP LIKE CONCAT('%', #{searchText}, '%')
+			)
+		</if>
+		<if test="companyId != null and companyId != 0">
+			AND T1.COMPANY_ID = #{companyId}
+		</if>
+		) as T
+	</select>
+
+	<select id="selectMobileMenuList" parameterType="mobileVo" resultType="mobileVo" statementType="PREPARED">
+		SELECT
+		T1.MOBILE_MENU_ID
+		,T1.COMPANY_ID
+		,T1.MOBILE_MENU_NAME_DEFAULT
+		,T1.MOBILE_MENU_NAME_KO
+		,T1.MOBILE_MENU_NAME_US
+		,T1.MOBILE_MENU_NAME_CN
+		,T1.MOBILE_MENU_NAME_JP
+		,T1.MOBILE_MENU_ORDER
+		,T1.REGISTER_DATE
+		,T1.UPDATE_DATE
+		,T1.USE_YN
+		,T1.ROWNUM
+		,COUNT(T2.MOBILE_RESOURCE_ID) AS RESOURCE_COUNT
+		,T3.COMPANY_NAME
+		FROM (
+		SELECT
+		MOBILE_MENU_ID
+		,COMPANY_ID
+		,MOBILE_MENU_NAME_DEFAULT
+		,MOBILE_MENU_NAME_KO
+		,MOBILE_MENU_NAME_US
+		,MOBILE_MENU_NAME_CN
+		,MOBILE_MENU_NAME_JP
+		,MOBILE_MENU_ORDER
+		,REGISTER_DATE
+		,UPDATE_DATE
+		,USE_YN
+		,ROW_NUMBER() OVER(ORDER BY MOBILE_MENU_ID ASC) AS ROWNUM
+		FROM MOBILE_MENU
+		WHERE 1=1
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]>
+			#{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]>
+			#{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+			AND (
+			MOBILE_MENU_NAME_DEFAULT LIKE CONCAT('%', #{searchText}, '%') OR
+			MOBILE_MENU_NAME_KO LIKE CONCAT('%', #{searchText}, '%') OR
+			MOBILE_MENU_NAME_US LIKE CONCAT('%', #{searchText}, '%') OR
+			MOBILE_MENU_NAME_CN LIKE CONCAT('%', #{searchText}, '%') OR
+			MOBILE_MENU_NAME_JP LIKE CONCAT('%', #{searchText}, '%')
+			)
+		</if>
+		<if test="companyId != null and companyId != 0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+		ORDER BY ROWNUM DESC
+		LIMIT #{start}, #{end}
+		) T1
+		LEFT OUTER JOIN MOBILE_RESOURCE T2 ON T1.MOBILE_MENU_ID =
+		T2.MOBILE_MENU_ID
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+		GROUP BY T1.MOBILE_MENU_ID
+		ORDER BY T1.ROWNUM DESC
+	</select>
+
+	<select id="selectMobileMenuListByMultiLang" parameterType="mobileVo" resultType="mobileVo" statementType="PREPARED">
+		SELECT
+			MOBILE_MENU_ID
+			,COMPANY_ID
+			<choose>
+				<when test="lang != null and lang == 'ko'">
+				,MOBILE_MENU_NAME_KO AS MOBILE_MENU_NAME
+				</when>
+				<when test="lang != null and lang == 'us'">
+				,MOBILE_MENU_NAME_US AS MOBILE_MENU_NAME
+				</when>
+				<when test="lang != null and lang == 'cn'">
+				,MOBILE_MENU_NAME_CN AS MOBILE_MENU_NAME
+				</when>
+				<when test="lang != null and lang == 'jp'">
+				,MOBILE_MENU_NAME_JP AS MOBILE_MENU_NAME
+				</when>
+				<otherwise>
+				,MOBILE_MENU_NAME_DEFAULT AS MOBILE_MENU_NAME
+				</otherwise>
+			</choose>
+			,MOBILE_MENU_ORDER
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM MOBILE_MENU
+		WHERE 1=1
+		AND USE_YN = #{useYn}
+		AND COMPANY_ID = #{companyId}
+		ORDER BY MOBILE_MENU_ORDER ASC , MOBILE_MENU_ORDER ASC
+	</select>
+
+	<select id="selectMobileMenu" parameterType="mobileVo" resultType="mobileVo" statementType="PREPARED">
+		SELECT
+		T1.MOBILE_MENU_ID
+		,T1.COMPANY_ID
+		,T1.MOBILE_MENU_NAME_DEFAULT
+		,T1.MOBILE_MENU_NAME_KO
+		,T1.MOBILE_MENU_NAME_US
+		,T1.MOBILE_MENU_NAME_CN
+		,T1.MOBILE_MENU_NAME_JP
+		,T1.MOBILE_MENU_ORDER
+		,T1.REGISTER_DATE
+		,T1.UPDATE_DATE
+		,T1.USE_YN
+		FROM MOBILE_MENU T1
+		WHERE 1=1
+		AND T1.MOBILE_MENU_ID = #{mobileMenuId}
+		<if test="companyId != null and companyId !=0">
+		AND T1.COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<delete id="deleteMobileMenu" parameterType="mobileVo" statementType="PREPARED">
+		DELETE
+		FROM MOBILE_MENU
+		WHERE 1=1
+		AND MOBILE_MENU_ID = #{mobileMenuId}
+		AND COMPANY_ID = #{companyId}
+	</delete>
+
+	<update id="updateMobileMenu" parameterType="mobileVo" statementType="PREPARED">
+		UPDATE MOBILE_MENU
+		SET
+		UPDATE_DATE = NOW()
+		<if
+			test='mobileMenuNameDefault != null and mobileMenuNameDefault != ""'>
+			,MOBILE_MENU_NAME_DEFAULT = #{mobileMenuNameDefault}
+		</if>
+		<if test='mobileMenuNameKo != null and mobileMenuNameKo != ""'>
+			,MOBILE_MENU_NAME_KO = #{mobileMenuNameKo}
+		</if>
+		<if test='mobileMenuNameUs != null and mobileMenuNameUs != ""'>
+			,MOBILE_MENU_NAME_US = #{mobileMenuNameUs}
+		</if>
+		<if test='mobileMenuNameCn != null and mobileMenuNameCn != ""'>
+			,MOBILE_MENU_NAME_CN = #{mobileMenuNameCn}
+		</if>
+		<if test='mobileMenuNameJp != null and mobileMenuNameJp != ""'>
+			,MOBILE_MENU_NAME_JP = #{mobileMenuNameJp}
+		</if>
+		<if test='mobileMenuOrder != null and mobileMenuOrder != 0'>
+			,MOBILE_MENU_ORDER = #{mobileMenuOrder}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			,USE_YN = #{useYn}
+		</if>
+		<if test='companyId != null and companyId != 0'>
+			,COMPANY_ID = #{companyId}
+		</if>
+		WHERE 1=1
+		AND MOBILE_MENU_ID = #{mobileMenuId}
+	</update>
+
+	<insert id="insertMobileMenu" parameterType="mobileVo" statementType="PREPARED">
+		INSERT INTO MOBILE_MENU
+		(
+		COMPANY_ID
+		,MOBILE_MENU_NAME_DEFAULT
+		,MOBILE_MENU_NAME_KO
+		,MOBILE_MENU_NAME_US
+		,MOBILE_MENU_NAME_CN
+		,MOBILE_MENU_NAME_JP
+		,MOBILE_MENU_ORDER
+		,REGISTER_DATE
+		)
+		VALUES
+		(
+		#{companyId}
+		,#{mobileMenuNameDefault}
+		,#{mobileMenuNameKo}
+		,#{mobileMenuNameUs}
+		,#{mobileMenuNameCn}
+		,#{mobileMenuNameJp}
+		,#{mobileMenuOrder}
+		,NOW()
+		)
+		<selectKey resultType="int" keyProperty="mobileMenuId" order="AFTER">
+			SELECT LAST_INSERT_ID()
+		</selectKey>
+	</insert>
+
+	<select id="selectMobileMenuResourceList" parameterType="mobileVo" resultType="mobileResourceVo" statementType="PREPARED">
+		SELECT
+		T1.MOBILE_RESOURCE_ID
+		,T1.MOBILE_RESOURCE_NAME
+		,T1.MOBILE_RESOURCE_FILE_SIZE
+		,T1.MOBILE_RESOURCE_FILE_TYPE
+		,T1.MOBILE_RESOURCE_NAME_ORIGIN
+		,T1.MOBILE_RESOURCE_URL
+		,T1.MOBILE_RESOURCE_THUMB_URL
+		,T1.MOBILE_RESOURCE_ORDER
+		,T1.MOBILE_TITLE_KO
+		,T1.MOBILE_TITLE_US
+		,T1.MOBILE_TITLE_CN
+		,T1.MOBILE_TITLE_JP
+		,T1.MOBILE_DESCRIPTION_KO
+		,T1.MOBILE_DESCRIPTION_US
+		,T1.MOBILE_DESCRIPTION_CN
+		,T1.MOBILE_DESCRIPTION_JP
+		,T1.MOBILE_MENU_ID
+		,T1.COMPANY_ID
+		,T1.REGISTER_DATE
+		,T1.UPDATE_DATE
+		,T1.USE_YN
+		FROM MOBILE_RESOURCE T1
+		WHERE 1=1
+		AND T1.MOBILE_MENU_ID = #{mobileMenuId}
+		<if test="companyId != null and companyId != 0">
+			AND T1.COMPANY_ID = #{companyId}
+		</if>
+		ORDER BY T1.MOBILE_RESOURCE_ORDER ASC
+	</select>
+
+	<select id="selectMobileMenuResourceListByMultiLang" parameterType="mobileVo" resultType="mobileResourceVo" statementType="PREPARED">
+		SELECT
+		T1.MOBILE_RESOURCE_ID
+		,T1.MOBILE_RESOURCE_NAME
+		,T1.MOBILE_RESOURCE_FILE_SIZE
+		,T1.MOBILE_RESOURCE_FILE_TYPE
+		,T1.MOBILE_RESOURCE_NAME_ORIGIN
+		,T1.MOBILE_RESOURCE_URL
+		,T1.MOBILE_RESOURCE_THUMB_URL
+		,T1.MOBILE_RESOURCE_ORDER
+		<choose>
+			<when test="lang != null and lang =='ko'">
+			,T1.MOBILE_TITLE_KO AS MOBILE_TITLE
+			</when>
+			<when test="lang != null and lang =='us'">
+			,T1.MOBILE_TITLE_US AS MOBILE_TITLE
+			</when>
+			<when test="lang != null and lang =='cn'">
+			,T1.MOBILE_TITLE_CN AS MOBILE_TITLE
+			</when>
+			<when test="lang != null and lang =='jp'">
+			,T1.MOBILE_TITLE_JP AS MOBILE_TITLE
+			</when>
+		</choose>
+		<choose>
+			<when test="lang != null and lang =='ko'">
+			,T1.MOBILE_DESCRIPTION_KO AS MOBILE_DESCRIPTION
+			</when>
+			<when test="lang != null and lang =='us'">
+			,T1.MOBILE_DESCRIPTION_US AS MOBILE_DESCRIPTION
+			</when>
+			<when test="lang != null and lang =='cn'">
+			,T1.MOBILE_DESCRIPTION_CN AS MOBILE_DESCRIPTION
+			</when>
+			<when test="lang != null and lang =='jp'">
+			,T1.MOBILE_DESCRIPTION_JP AS MOBILE_DESCRIPTION
+			</when>
+		</choose>
+		,T1.MOBILE_MENU_ID
+		,T1.COMPANY_ID
+		,T1.REGISTER_DATE
+		,T1.UPDATE_DATE
+		,T1.USE_YN
+		FROM MOBILE_RESOURCE T1
+		WHERE 1=1
+		AND T1.USE_YN = #{useYn}
+		AND T1.MOBILE_MENU_ID = #{mobileMenuId}
+		AND T1.COMPANY_ID = #{companyId}
+		ORDER BY T1.MOBILE_RESOURCE_ORDER ASC, T1.MOBILE_RESOURCE_ID ASC
+	</select>
+
+
+	<update id="updateMobileMenuResourceList" parameterType="list">
+		<foreach collection="list" item="mobileVo" separator=";">
+			UPDATE
+			MOBILE_RESOURCE
+			SET
+			MOBILE_RESOURCE_NAME = #{mobileVo.mobileResourceName}
+			,MOBILE_RESOURCE_FILE_SIZE = #{mobileVo.mobileResourceFileSize}
+			,MOBILE_RESOURCE_FILE_TYPE = #{mobileVo.mobileResourceFileType}
+			,MOBILE_RESOURCE_NAME_ORIGIN = #{mobileVo.mobileResourceNameOrigin}
+			,MOBILE_RESOURCE_URL = #{mobileVo.mobileResourceUrl}
+			,MOBILE_RESOURCE_THUMB_URL = #{mobileVo.mobileResourceThumbUrl}
+			,MOBILE_RESOURCE_ORDER = #{mobileVo.mobileResourceOrder}
+			,MOBILE_TITLE_KO = #{mobileVo.mobileTitleKo}
+			,MOBILE_TITLE_US = #{mobileVo.mobileTitleUs}
+			,MOBILE_TITLE_CN = #{mobileVo.mobileTitleCn}
+			,MOBILE_TITLE_JP = #{mobileVo.mobileTitleJp}
+			,MOBILE_DESCRIPTION_KO = #{mobileVo.mobileDescriptionKo}
+			,MOBILE_DESCRIPTION_US = #{mobileVo.mobileDescriptionUs}
+			,MOBILE_DESCRIPTION_CN = #{mobileVo.mobileDescriptionCn}
+			,MOBILE_DESCRIPTION_JP = #{mobileVo.mobileDescriptionJp}
+			,MOBILE_MENU_ID = #{mobileVo.mobileMenuId}
+			,COMPANY_ID = #{mobileVo.companyId}
+			,UPDATE_DATE = NOW()
+			<if test="mobileVo.useYn != null and mobileVo.useYn != ''">
+			,USE_YN = #{mobileVo.useYn}
+			</if>
+			WHERE
+			1=1
+			AND MOBILE_RESOURCE_ID = #{mobileVo.mobileResourceId}
+		</foreach>
+	</update>
+
+
+	<delete id="deleteMobileMenuResourceList" parameterType="list">
+		<foreach collection="list" item="mobileVo" separator=";">
+			DELETE
+			FROM MOBILE_RESOURCE
+			WHERE 1=1
+			AND MOBILE_RESOURCE_ID = #{mobileVo.mobileResourceId}
+		</foreach>
+	</delete>
+
+
+
+
+	<insert id="insertMobileMenuResourceList" parameterType="list" statementType="PREPARED">
+		INSERT INTO MOBILE_RESOURCE
+		(
+		MOBILE_RESOURCE_NAME
+		,MOBILE_RESOURCE_FILE_SIZE
+		,MOBILE_RESOURCE_FILE_TYPE
+		,MOBILE_RESOURCE_NAME_ORIGIN
+		,MOBILE_RESOURCE_URL
+		,MOBILE_RESOURCE_THUMB_URL
+		,MOBILE_RESOURCE_ORDER
+		,MOBILE_TITLE_KO
+		,MOBILE_TITLE_US
+		,MOBILE_TITLE_CN
+		,MOBILE_TITLE_JP
+		,MOBILE_DESCRIPTION_KO
+		,MOBILE_DESCRIPTION_US
+		,MOBILE_DESCRIPTION_CN
+		,MOBILE_DESCRIPTION_JP
+		,MOBILE_MENU_ID
+		,COMPANY_ID
+		,REGISTER_DATE
+		)
+		VALUES
+		<foreach collection="list" item="mobileResourceVo" separator="," index="i">
+			(
+			#{mobileResourceVo.mobileResourceName}
+			,#{mobileResourceVo.mobileResourceFileSize}
+			,#{mobileResourceVo.mobileResourceFileType}
+			,#{mobileResourceVo.mobileResourceNameOrigin}
+			,#{mobileResourceVo.mobileResourceUrl}
+			,#{mobileResourceVo.mobileResourceThumbUrl}
+			,#{mobileResourceVo.mobileResourceOrder}
+			,#{mobileResourceVo.mobileTitleKo}
+			,#{mobileResourceVo.mobileTitleUs}
+			,#{mobileResourceVo.mobileTitleCn}
+			,#{mobileResourceVo.mobileTitleJp}
+			,#{mobileResourceVo.mobileDescriptionKo}
+			,#{mobileResourceVo.mobileDescriptionUs}
+			,#{mobileResourceVo.mobileDescriptionCn}
+			,#{mobileResourceVo.mobileDescriptionJp}
+			,#{mobileResourceVo.mobileMenuId}
+			,#{mobileResourceVo.companyId}
+			,now()
+			)
+		</foreach>
+	</insert>
+
+	<delete id="deleteMobileMenuResourceListByMobileMenuId" parameterType="int" statementType="PREPARED">
+		DELETE
+		FROM MOBILE_RESOURCE
+		WHERE 1=1
+		AND MOBILE_MENU_ID = #{mobileMenuId}
+	</delete>
+</mapper>

@@ -1,0 +1,27 @@
+@charset "UTF-8";
+span.marker{
+	height: 10px;
+    width: 30px;
+    display: inline-block;
+}
+.card-cleaning{
+	background-color: #28a745;
+	color: #fff;
+}
+
+.card-water{
+	background-color: #b3d7ff;
+	color: #fff;
+}
+.card-towel{
+	background-color: #ff7f00;
+	color: #fff;
+}
+.card-etc{
+	background-color: #adb5bd;
+	color: #fff;
+}
+.card-interruption{
+	background-color: #161617;
+	color: #fff;
+}
