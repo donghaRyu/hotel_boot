@@ -15,7 +15,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
-import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 
@@ -28,17 +27,29 @@ public class AppConfig {
 	@Autowired
 	ApplicationContext applicationContext;
 	
+	private static final String profiles = System.getProperty("spring.profiles.active");
+	
 	@Bean
 	@Primary
 	@ConfigurationProperties(prefix = "spring.datasource1")
 	public DataSource dataSource1() {
-		logger.info("clear");
-		return DataSourceBuilder.create()
-								.url("jdbc:log4jdbc:mariadb://192.168.0.18:3306/hotel_solution?characterEncoding=UTF-8&allowMultiQueries=true")
-								.driverClassName("net.sf.log4jdbc.sql.jdbcapi.DriverSpy")
-								.username("root")
-								.password("alan")
-								.build();
+		
+		//profiles에 따라 db 변경
+		if(profiles.equals("dev")) {
+			return DataSourceBuilder.create()
+									.url("jdbc:log4jdbc:mariadb://localhost:3306/hotel_solution?characterEncoding=UTF-8&allowMultiQueries=true")
+									.driverClassName("net.sf.log4jdbc.sql.jdbcapi.DriverSpy")
+									.username("root")
+									.password("alaneoqkr!@#")
+									.build();
+		}else {
+			return DataSourceBuilder.create()
+									.url("jdbc:log4jdbc:mariadb://192.168.0.18:3306/hotel_solution?characterEncoding=UTF-8&allowMultiQueries=true")
+									.driverClassName("net.sf.log4jdbc.sql.jdbcapi.DriverSpy")
+									.username("root")
+									.password("alan")
+									.build();
+		}
 	}
 	
 	@Bean
