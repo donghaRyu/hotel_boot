@@ -6,6 +6,7 @@ import java.util.Locale;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.alan.cms.account.vo.AccountVo;
 import com.alan.cms.display.vo.DisplayVo;
 import com.alan.cms.iot.vo.IotControllerVo;
 import com.alan.cms.iot.vo.IotGroupVo;
@@ -15,6 +16,7 @@ import com.alan.cms.room.vo.RoomVo;
 public interface ExcelService {
 	public abstract void downloadExcelFileDataTms(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
 	public abstract void downloadExcelFileDataCms(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
+	public abstract void downloadExcelFileData(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
 	public abstract HashMap<String,Object> uploadRoomExcelFileDataTms(HttpServletRequest req, Locale locale)throws Exception;
 	public abstract HashMap<String,Object> uploadRoomExcelFileDataCms(HttpServletRequest req, Locale locale)throws Exception;
 	public abstract void downloadRoomSampleExcelFileTms(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
@@ -27,6 +29,7 @@ public interface ExcelService {
 	public abstract void downloadIotReceiverSampleExcelFileCms(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
 	public abstract void downloadIotControllerSampleExcelFileTms(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
 	public abstract void downloadIotControllerSampleExcelFileCms(HttpServletRequest request, HttpServletResponse response,Locale locale) throws Exception;
+	public void downloadProductSampleExcelFile(HttpServletRequest request,HttpServletResponse response, Locale locale) throws Exception;
 	public abstract HashMap<String,Object> checkRoomDefendancy(HttpServletRequest request, RoomVo roomVo,Locale locale) throws Exception;
 	public abstract HashMap<String,Object> checkDisplayDefendancy(HttpServletRequest req, DisplayVo displayVo, Locale locale) throws Exception;
 	public abstract HashMap<String,Object> checkIotGroupDefendency(HttpServletRequest req, IotGroupVo iotGroupVo, Locale locale) throws Exception;
@@ -40,6 +43,7 @@ public interface ExcelService {
 	public abstract HashMap<String,Object> uploadIotControllerExcelFileDataCms(HttpServletRequest req, Locale locale)throws Exception;
 	public abstract HashMap<String,Object> uploadIotReceiverExcelFileDataTms(HttpServletRequest req, Locale locale)throws Exception;
 	public abstract HashMap<String,Object> uploadIotReceiverExcelFileDataCms(HttpServletRequest req, Locale locale)throws Exception;
+	public HashMap<String,Object> uploadProductExcelFileData(HttpServletRequest req, AccountVo accountVo, Locale locale)throws Exception;
 
 
 }

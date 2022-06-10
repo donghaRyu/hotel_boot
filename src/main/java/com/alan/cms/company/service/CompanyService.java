@@ -15,4 +15,5 @@ public interface CompanyService {
 	public abstract HashMap<String,Object> selectCompanyList(HttpServletRequest req, Locale locale) throws Exception;
 	public abstract HashMap<String,Object> removeCompany(HttpServletRequest req, CompanyVo companyVo, Locale locale) throws Exception;
 	public abstract HashMap<String,Object> updateCompanyGroup(HttpServletRequest req, CompanyVo companyVo, Locale locale) throws Exception;
+	public HashMap<String,Object> getCompanyIdList(Locale locale) throws Exception;
 }

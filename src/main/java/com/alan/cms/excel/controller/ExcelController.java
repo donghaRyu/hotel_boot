@@ -6,7 +6,10 @@ import java.util.Locale;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Description;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,6 +30,8 @@ import com.alan.cms.room.vo.RoomVo;
 @Controller
 public class ExcelController {
 
+	private static final Logger logger = LoggerFactory.getLogger(ExcelController.class);
+	
 	@Autowired
 	RoomServiceImpl clientService;
 
@@ -40,6 +45,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 데이터 다운 로드(공통)
 	 */
+	@Description(value = "엑셀 데이터 다운 로드(공통)")
 	@RequestMapping(value = "/excel/excelDownload")
 	public void excelDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -48,6 +54,20 @@ public class ExcelController {
 		}else if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER){
 			excelService.downloadExcelFileDataCms(req,response,locale);
 		}
+	}
+	
+	/**
+	 * @author 김태경
+	 * @param req
+	 * @param response
+	 * @param locale
+	 * @throws Exception
+	 * @desc 엑셀 데이터 다운 로드(쇼핑) Ver2
+	 */
+	@Description(value = "엑셀 데이터 다운 로드(공통) Ver2")
+	@RequestMapping(value = "/excel/excelDownloadVer2")
+	public void excelDownProcVer2(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
+		excelService.downloadExcelFileData(req,response,locale);
 	}
 
 
@@ -59,6 +79,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(셋탑 등록 전용)
 	 */
+	@Description(value = "엑셀 양식 다운로드(셋탑 등록 전용)")
 	@RequestMapping(value = "/excel/roomSampleDownload")
 	public void roomSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -77,6 +98,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(디스플레이 등록 전용)
 	 */
+	@Description(value = "엑셀 양식 다운로드(디스플레이 등록 전용)")
 	@RequestMapping(value = "/excel/displaySampleDownload")
 	public void displaySampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -95,6 +117,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(IoT Group 등록 전용)
 	 */
+	@Description(value = "엑셀 양식 다운로드(IoT Group 등록 전용)")
 	@RequestMapping(value = "/excel/iotGroupSampleDownload")
 	public void iotGroupSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -113,6 +136,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(IoT Receiver 등록 전용)
 	 */
+	@Description(value = "엑셀 양식 다운로드(IoT Receiver 등록 전용)")
 	@RequestMapping(value = "/excel/iotReceiverSampleDownload")
 	public void iotReceiverSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -131,6 +155,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(IoT Controller 등록 전용)
 	 */
+	@Description(value = "엑셀 양식 다운로드(IoT Controller 등록 전용)")
 	@RequestMapping(value = "/excel/iotControllerSampleDownload")
 	public void iotControllerSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -139,6 +164,20 @@ public class ExcelController {
 		}else if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER){
 			excelService.downloadIotControllerSampleExcelFileCms(req, response, locale);
 		}
+	}
+	
+	/**
+	 * @author 김태경
+	 * @param req
+	 * @param response
+	 * @param locale
+	 * @throws Exception
+	 * @desc 상품 등록 엑셀 양식 다운로드
+	 */
+	@Description(value = "상품 등록 엑셀 양식 다운로드")
+	@RequestMapping(value = "/excel/productSampleDownload")
+	public void productSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
+		excelService.downloadProductSampleExcelFile(req, response, locale);
 	}
 
 	/**
@@ -149,6 +188,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 객실 엑셀 업로드(객실 등록 전용)
 	 */
+	@Description(value = "객실 엑셀 업로드(객실 등록 전용)")
 	@ResponseBody
 	@RequestMapping(value = "/excel/roomListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> roomListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -170,6 +210,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 디스플레이 엑셀 업로드 (디스플레이 등록 전용)
 	 */
+	@Description(value = "디스플레이 엑셀 업로드 (디스플레이 등록 전용)")
 	@ResponseBody
 	@RequestMapping(value = "/excel/displayListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> displayListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -191,6 +232,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Group 엑셀 업로드 (IoT Group 등록 전용)
 	 */
+	@Description(value = "IoT Group 엑셀 업로드 (IoT Group 등록 전용)")
 	@ResponseBody
 	@RequestMapping(value = "/excel/iotGroupListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> iotGroupListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -212,6 +254,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Controller 엑셀 업로드 (IoT Controller 등록 전용)
 	 */
+	@Description(value = "IoT Controller 엑셀 업로드 (IoT Controller 등록 전용)")
 	@ResponseBody
 	@RequestMapping(value = "/excel/iotControllerListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> iotControllerListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -233,6 +276,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Receiver 엑셀 업로드 (IoT Receiver 등록 전용)
 	 */
+	@Description(value = "IoT Receiver 엑셀 업로드 (IoT Receiver 등록 전용)")
 	@ResponseBody
 	@RequestMapping(value = "/excel/iotReceiverListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> iotReceiverListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -245,6 +289,16 @@ public class ExcelController {
 		}
 		return resultMap;
 	}
+	
+	@Description(value = "Product 엑셀 업로드 (Product 등록 전용)")
+	@ResponseBody
+	@RequestMapping(value = "/excel/productListExcelUpload", method = RequestMethod.POST)
+	public HashMap<String,Object> productListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();
+		AccountVo accountVo = (AccountVo)request.getAttribute("user");
+		resultMap = excelService.uploadProductExcelFileData(request, accountVo, locale);
+		return resultMap;
+	}
 
 	/**
 	 * @author 김태경
@@ -255,6 +309,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 객실등록양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
+	@Description(value = "객실등록양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkRoomDefendancy", method = RequestMethod.POST)
 	public HashMap<String,Object> checkRoomDefendancy(HttpServletRequest req, Locale locale, @RequestBody RoomVo roomVo) throws Exception{
@@ -270,6 +325,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 디스플레이 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
+	@Description(value = "디스플레이 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkDisplayDefendancy", method = RequestMethod.POST)
 	public HashMap<String,Object> checkDisplayDefendancy(HttpServletRequest req, Locale locale, @RequestBody DisplayVo displayVo) throws Exception{
@@ -285,6 +341,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Group 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
+	@Description(value = "IoT Group 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkIotGroupDefendency", method = RequestMethod.POST)
 	public HashMap<String,Object> checkIotGroupDefendency(HttpServletRequest req, Locale locale, @RequestBody IotGroupVo iotGroupVo) throws Exception{
@@ -300,6 +357,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Receiver 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
+	@Description(value = "IoT Receiver 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkIotReceiverDefendency", method = RequestMethod.POST)
 	public HashMap<String,Object> checkIotReceiverDefendency(HttpServletRequest req, Locale locale, @RequestBody IotReceiverVo iotReceiverVo) throws Exception{
@@ -315,6 +373,7 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Controller 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
+	@Description(value = "IoT Controller 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkIotControllerDefendency", method = RequestMethod.POST)
 	public HashMap<String,Object> checkIotControllerDefendency(HttpServletRequest req, Locale locale, @RequestBody IotControllerVo iotControllerVo) throws Exception{

@@ -27,6 +27,8 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.util.CellRangeAddressList;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Configuration;
@@ -60,6 +62,8 @@ import com.alan.cms.position.vo.RoomFloorTypeVo;
 import com.alan.cms.position.vo.RoomTypeVo;
 import com.alan.cms.room.dao.RoomDao;
 import com.alan.cms.room.vo.RoomVo;
+import com.alan.cms.shopping.dao.ShoppingDao;
+import com.alan.cms.shopping.vo.ProductVo;
 import com.alan.cms.theme.dao.ThemeDao;
 import com.alan.cms.theme.vo.ThemeVo;
 import com.alan.spring.aop.annotations.CheckUser;
@@ -77,6 +81,8 @@ import com.google.gson.reflect.TypeToken;
 @PropertySource({"classpath:config/${spring.profiles.active}.file.properties"})
 public class ExcelServiceImpl implements ExcelService{
 
+	private static final Logger logger = LoggerFactory.getLogger(ExcelServiceImpl.class);
+	
 	@Autowired
 	ExcelDao excelDao;
 
@@ -109,6 +115,8 @@ public class ExcelServiceImpl implements ExcelService{
 
 	@Autowired
 	MessageSource messageSource;
+	
+	
 
 	/**
 	 * @author 김태경
@@ -161,7 +169,7 @@ public class ExcelServiceImpl implements ExcelService{
 				break endPoint;
 			}
 		}
-
+		
 		//쿼리 실행 결과
 		ArrayList<HashMap<String,String>> headerInfoHashMapList = gson.fromJson(headerInfoObjectList, new TypeToken<ArrayList<HashMap<String,String>>>(){}.getType());
 
@@ -379,6 +387,149 @@ public class ExcelServiceImpl implements ExcelService{
 		}
 
 	}
+	
+	/**
+	 * @author 최승환
+	 * @desc 엑셀 데이터를 다운로드 한다. (쇼핑 사용) orderName = 수행 쿼리 jsp 메타 설정을 필요
+	 */
+	@SuppressWarnings("unchecked")
+	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
+	@Override
+	public void downloadExcelFileData(HttpServletRequest req, HttpServletResponse res,
+			Locale locale) throws Exception {
+		// TODO Auto-generated method stub
+		AccountVo account = (AccountVo)req.getAttribute("user");
+
+		String orderName,searchInfoObject,headerInfoObjectList,saveFileName = null;
+		if(StringUtils.isEmpty(req.getParameter("orderName")) || StringUtils.isEmpty(req.getParameter("searchInfoObject")) || StringUtils.isEmpty(req.getParameter("headerInfoObjectList")) || StringUtils.isEmpty(req.getParameter("saveFileName"))) {
+			throw new MyBusinessException("",Constant.ERROR_500);
+		}
+		//dao 쿼리 실행 메소드
+		orderName = req.getParameter("orderName");
+		//검색폼 데이터
+		searchInfoObject = req.getParameter("searchInfoObject");
+		//엑셀 정보 리스트
+		headerInfoObjectList = req.getParameter("headerInfoObjectList");
+		//저장할 파일명
+		saveFileName = req.getParameter("saveFileName");
+
+
+		HashMap<String,Object> paramMap = new HashMap<String,Object>();
+		Gson gson = new Gson();
+
+		HashMap<String,Object> searchInfoObjectMap = gson.fromJson(searchInfoObject, new TypeToken<HashMap<String,Object>>(){}.getType());
+
+		//하단 가맹점 검색에 따른 companyId 값 put과 겹침 추후 통합
+		for ( String key : searchInfoObjectMap.keySet() ) {
+			paramMap.put(key, searchInfoObjectMap.get(key));
+		}
+
+		int start = (Integer.parseInt((String)paramMap.get("currPage")) - 1) * Integer.parseInt((String)paramMap.get("pageRow"));
+		int end = Integer.parseInt((String)paramMap.get("pageRow"));
+
+		paramMap.put("start", start);
+		paramMap.put("end", end);
+		
+		//검색 창에 가맹점 검색 시 해당 가맹점으로 리스트 조회 else (통합 : 전체검색, 가맹점 : 가맹점 검색)
+		if(Integer.parseInt(searchInfoObjectMap.get("companyId").toString()) != 0) {
+			paramMap.put("companyId", Integer.parseInt(searchInfoObjectMap.get("companyId").toString()));
+		}else {
+			paramMap.put("companyId", account.getCompanyId());
+		}
+		
+		if(!StringUtils.isEmpty(paramMap.get("endDate"))) {
+			//비교 컬럼에 함수를 쓰지 않기위해 하루를 더함.
+			paramMap.put("endDate",StringTool.getDateCalculate((String)paramMap.get("endDate"),"d",1));
+		}
+		paramMap.put("lang",locale.getLanguage());
+		ArrayList<HashMap<String,Object>> excelDataList = null;
+		Method[] methodList = excelDao.getClass().getMethods();
+		endPoint : for(Method m : methodList) {
+			if(m.getName().equals(orderName)) {
+				excelDataList = (ArrayList<HashMap<String, Object>>) m.invoke(excelDao, paramMap);
+				break endPoint;
+			}
+		}
+
+		ArrayList<HashMap<String,String>> headerInfoHashMapList = gson.fromJson(headerInfoObjectList, new TypeToken<ArrayList<HashMap<String,String>>>(){}.getType());
+
+    	// 워크북 생성
+		if(!StringUtils.isEmpty(headerInfoHashMapList)) {
+
+			HashMap<String,String> keyCompareMap = new HashMap<String,String>();
+			//셀넓이 자동 조절용 인데 현재 개발 안됨.
+			//HashMap<String,Integer> sizeCompareMap = new HashMap<String,Integer>();
+			@SuppressWarnings("resource")
+			SXSSFWorkbook wb = new SXSSFWorkbook();
+		    SXSSFSheet sheet = wb.createSheet(saveFileName);
+
+			Row row = null;
+			Cell cell = null;
+			int rowNo = 0;
+			// 테이블 헤더용 스타일
+			CellStyle headStyle = wb.createCellStyle();
+			// 가는 경계선을 가집니다.
+			headStyle.setBorderTop(BorderStyle.THIN);
+			headStyle.setBorderBottom(BorderStyle.THIN);
+			headStyle.setBorderLeft(BorderStyle.THIN);
+			headStyle.setBorderRight(BorderStyle.THIN);
+			// 데이터는 가운데 정렬합니다.
+			headStyle.setAlignment(HorizontalAlignment.CENTER);
+
+			// 헤더 생성
+			row = sheet.createRow(rowNo++);
+			for(HashMap<String, String> headerMap :  headerInfoHashMapList) {
+
+				cell = row.createCell(Integer.parseInt(headerMap.get("index")));
+				cell.setCellStyle(headStyle);
+				cell.setCellValue(headerMap.get("valueParam"));
+				keyCompareMap.put(headerMap.get("keyParam"), headerMap.get("index"));
+			}
+
+			// 기본 셀 넓이 지정
+			for (int x = 0; x < sheet.getRow(0).getPhysicalNumberOfCells(); x++) {
+	            sheet.setColumnWidth(x, 20*256);
+	            //셀넓이 자동 조절용 인데 현재 개발 안됨.
+	            //sizeCompareMap.put(String.valueOf(x), 20*256);
+	        }
+
+			// 데이터용 경계 스타일 테두리만 지정
+			CellStyle bodyStyle = wb.createCellStyle();
+			bodyStyle.setBorderTop(BorderStyle.THIN);
+			bodyStyle.setBorderBottom(BorderStyle.THIN);
+			bodyStyle.setBorderLeft(BorderStyle.THIN);
+			bodyStyle.setBorderRight(BorderStyle.THIN);
+			bodyStyle.setAlignment(HorizontalAlignment.CENTER);
+
+			if(!StringUtils.isEmpty(excelDataList)) {
+				//화면에 뿌려질 데이터
+				for(int i = 0; i < excelDataList.size(); i++) {
+					row = sheet.createRow(rowNo++);
+					HashMap<String,Object> dataMap = excelDataList.get(i);
+					Set<String> set = dataMap.keySet();
+					Iterator<String> iterator = set.iterator();
+					while(iterator.hasNext()){
+						String key = iterator.next();
+						if(!StringUtils.isEmpty(keyCompareMap.get(key))) {
+							cell = row.createCell(Integer.parseInt(keyCompareMap.get(key)));
+							cell.setCellStyle(bodyStyle);
+							cell.setCellValue(dataMap.get(key) == null? "" : dataMap.get(key).toString());
+							//셀넓이 자동 조절용 인데 현재 개발 안됨.
+							//int valueLength = dataMap.get(key).toString().length();
+						}
+					}
+				}
+
+			}
+			// 컨텐츠 타입과 파일명 지정
+			res.setHeader("Set-Cookie", "fileDownload=true; path=/");
+			res.setHeader("Content-Disposition", String.format("attachment; filename=\""+new String((saveFileName).getBytes("KSC5601"),"8859_1")+".xlsx\""));
+			wb.write(res.getOutputStream());
+			wb.dispose();
+
+		}
+
+	}	
 
 	/**
 	 * @author 김태경
@@ -461,6 +612,18 @@ public class ExcelServiceImpl implements ExcelService{
             	roomVo.setRoomBuildingTypeId(roomBuildingTypeIdMap.get(content.get("B").split(":")[0]));
             	roomVo.setRoomFloorTypeId(roomFloorTypeIdMap.get(content.get("C").split(":")[0]));
             	roomVo.setRoomTypeId(roomTypeIdMap.get(content.get("D").split(":")[0]));
+            	if(content.get("E").contains(" ")) {
+            	 	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("roomModify.space.room", null, locale));
+        			return resultMap;
+            	}
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("roomModify.noroom", null, locale));
+        			return resultMap;
+            	}
             	roomVo.setRoomName(content.get("E"));
             	roomVo.setUseYn(content.get("F"));
             	roomVoList.add(roomVo);
@@ -598,6 +761,18 @@ public class ExcelServiceImpl implements ExcelService{
             	roomVo.setRoomBuildingTypeId(roomBuildingTypeIdMap.get(content.get("A").split(":")[0]));
             	roomVo.setRoomFloorTypeId(roomFloorTypeIdMap.get(content.get("B").split(":")[0]));
             	roomVo.setRoomTypeId(roomTypeIdMap.get(content.get("C").split(":")[0]));
+            	if(content.get("D").contains(" ")) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("roomModify.space.room", null, locale));
+        			return resultMap;
+            	}
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("roomModify.noroom", null, locale));
+        			return resultMap;
+            	}
             	roomVo.setRoomName(content.get("D"));
             	roomVo.setUseYn(content.get("E"));
             	roomVoList.add(roomVo);
@@ -1522,8 +1697,26 @@ public class ExcelServiceImpl implements ExcelService{
             	displayVo.setRoomId(Integer.parseInt(content.get("B").split(":")[0]));
             	displayVo.setThemeId(Integer.parseInt(content.get("C").split(":")[0]));
             	displayVo.setDisplayTypeId(Integer.parseInt(content.get("D").split(":")[0]));
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("displayModify.no.modelName.msg", null, locale));
+        			return resultMap;
+            	}
             	displayVo.setModel(content.get("E"));
+            	if(StringUtils.isEmpty(content.get("F"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("displayModify.no.os.msg", null, locale));
+        			return resultMap;
+            	}
             	displayVo.setOsVer(content.get("F"));
+            	if(StringUtils.isEmpty(content.get("G"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("displayModify.no.appKey.msg", null, locale));
+        			return resultMap;
+            	}
             	displayVo.setAppKey(content.get("G"));
             	displayVo.setUseYn(content.get("H"));
             	displayVo.setPw(SHA512SecureUtil.incryptSha512(content.get("G"), Constant.SHA_512_SALT));
@@ -1642,8 +1835,26 @@ public class ExcelServiceImpl implements ExcelService{
             		displayVo.setThemeId(Integer.parseInt(content.get("B").split(":")[0]));
             	}
             	displayVo.setDisplayTypeId(Integer.parseInt(content.get("C").split(":")[0]));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("displayModify.no.modelName.msg", null, locale));
+        			return resultMap;
+            	}
             	displayVo.setModel(content.get("D"));
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("displayModify.no.os.msg", null, locale));
+        			return resultMap;
+            	}
             	displayVo.setOsVer(content.get("E"));
+            	if(StringUtils.isEmpty(content.get("F"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("displayModify.no.appKey.msg", null, locale));
+        			return resultMap;
+            	}
             	displayVo.setAppKey(content.get("F"));
             	displayVo.setUseYn(content.get("G"));
             	displayVo.setPw(SHA512SecureUtil.incryptSha512(content.get("F"), Constant.SHA_512_SALT));
@@ -2637,12 +2848,54 @@ public class ExcelServiceImpl implements ExcelService{
 
             	IotGroupVo iotGroupVo = new IotGroupVo();
             	iotGroupVo.setCompanyId(companyId);
+            	if(StringUtils.isEmpty(content.get("B"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.code", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupCode(content.get("B"));
+            	if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.count", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupCount(Integer.parseInt(content.get("C")));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.default", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameDefault(content.get("D"));
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.ko", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameKo(content.get("E"));
+            	if(StringUtils.isEmpty(content.get("F"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.us", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameUs(content.get("F"));
+            	if(StringUtils.isEmpty(content.get("G"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.cn", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameCn(content.get("G"));
+            	if(StringUtils.isEmpty(content.get("H"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.jp", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameJp(content.get("H"));
             	iotGroupVo.setUseYn(content.get("I"));
             	iotGroupVoList.add(iotGroupVo);
@@ -2747,12 +3000,54 @@ public class ExcelServiceImpl implements ExcelService{
 
             	IotGroupVo iotGroupVo = new IotGroupVo();
             	iotGroupVo.setCompanyId(companyId);
+            	if(StringUtils.isEmpty(content.get("A"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.code", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupCode(content.get("A"));
+            	if(StringUtils.isEmpty(content.get("B"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.count", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupCount(Integer.parseInt(content.get("B")));
+            	if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.default", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameDefault(content.get("C"));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.ko", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameKo(content.get("D"));
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.us", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameUs(content.get("E"));
+            	if(StringUtils.isEmpty(content.get("F"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.cn", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameCn(content.get("F"));
+            	if(StringUtils.isEmpty(content.get("G"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iotGroup.insert.name.jp", null, locale));
+        			return resultMap;
+            	}
             	iotGroupVo.setIotGroupNameJp(content.get("G"));
             	iotGroupVo.setUseYn(content.get("H"));
             	iotGroupVoList.add(iotGroupVo);
@@ -2856,8 +3151,26 @@ public class ExcelServiceImpl implements ExcelService{
         		IotControllerVo iotControllerVo = new IotControllerVo();
             	iotControllerVo.setCompanyId(companyId);
             	iotControllerVo.setRoomId(Integer.parseInt(content.get("B").split(":")[0]));
+            	if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
             	iotControllerVo.setControllerMacAddress(content.get("C"));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.position", null, locale));
+        			return resultMap;
+            	}
             	iotControllerVo.setControllerPosition(content.get("D"));
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.alias", null, locale));
+        			return resultMap;
+            	}
             	iotControllerVo.setControllerAlias(content.get("E"));
             	iotControllerVo.setUseYn(content.get("F"));
             	iotControllerVoList.add(iotControllerVo);
@@ -2976,8 +3289,26 @@ public class ExcelServiceImpl implements ExcelService{
         		IotControllerVo iotControllerVo = new IotControllerVo();
             	iotControllerVo.setCompanyId(companyId);
             	iotControllerVo.setRoomId(Integer.parseInt(content.get("A").split(":")[0]));
+            	if(StringUtils.isEmpty(content.get("B"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
             	iotControllerVo.setControllerMacAddress(content.get("B"));
+            	if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.position", null, locale));
+        			return resultMap;
+            	}
             	iotControllerVo.setControllerPosition(content.get("C"));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.alias", null, locale));
+        			return resultMap;
+            	}
             	iotControllerVo.setControllerAlias(content.get("D"));
             	iotControllerVo.setUseYn(content.get("E"));
             	iotControllerVoList.add(iotControllerVo);
@@ -3095,8 +3426,26 @@ public class ExcelServiceImpl implements ExcelService{
         		IotReceiverVo iotReceiverVo = new IotReceiverVo();
             	iotReceiverVo.setCompanyId(companyId);
             	iotReceiverVo.setRoomId(Integer.parseInt(content.get("B").split(":")[0]));
+            	if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
             	iotReceiverVo.setReceiverMacAddress(content.get("C"));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.position", null, locale));
+        			return resultMap;
+            	}
             	iotReceiverVo.setReceiverPosition(content.get("D"));
+            	if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.alias", null, locale));
+        			return resultMap;
+            	}
             	iotReceiverVo.setReceiverAlias(content.get("E"));
             	iotReceiverVo.setUseYn(content.get("F"));
             	iotReceiverVoList.add(iotReceiverVo);
@@ -3214,8 +3563,26 @@ public class ExcelServiceImpl implements ExcelService{
         		IotReceiverVo iotReceiverVo = new IotReceiverVo();
             	iotReceiverVo.setCompanyId(companyId);
             	iotReceiverVo.setRoomId(Integer.parseInt(content.get("A").split(":")[0]));
+            	if(StringUtils.isEmpty(content.get("B"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", "맥 주소가 입력되지 않았습니다.");//messageSource.getMessage("common.wrong.request.dataform", null, locale));
+        			return resultMap;
+            	}
             	iotReceiverVo.setReceiverMacAddress(content.get("B"));
+            	if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", "리시버 위치가 입력되지 않았습니다.");//messageSource.getMessage("common.wrong.request.dataform", null, locale));
+        			return resultMap;
+            	}
             	iotReceiverVo.setReceiverPosition(content.get("C"));
+            	if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", "리시버 별칭이 입력되지 않았습니다.");//messageSource.getMessage("common.wrong.request.dataform", null, locale));
+        			return resultMap;
+            	}
             	iotReceiverVo.setReceiverAlias(content.get("D"));
             	iotReceiverVo.setUseYn(content.get("E"));
             	iotReceiverVoList.add(iotReceiverVo);
@@ -3269,6 +3636,252 @@ public class ExcelServiceImpl implements ExcelService{
 	    resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
 		destFile.delete();
 		return resultMap;
+	}
+	
+	
+	@CheckUser(checkUser= {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
+	@Override
+	@Transactional(
+			propagation=Propagation.REQUIRED,
+			rollbackFor=Throwable.class)
+	public HashMap<String, Object> uploadProductExcelFileData(HttpServletRequest req, AccountVo accountVo, Locale locale)
+			throws Exception {
+		HashMap<String, Object> resultMap = new HashMap<String, Object>();
+
+		MultipartHttpServletRequest multipart = (MultipartHttpServletRequest) req;
+		MultipartFile excelFile = multipart.getFile("excelFile");
+
+		if(excelFile==null || excelFile.isEmpty()){
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("iot.no.excel", null, locale));
+			return resultMap;
+        }
+
+		//로컬 파일 저장 경로
+		String uploadRealPath = env.getProperty("excelFileTms.upload.realPath");
+		//엑셀파일을 읽기 위해서 서버에 저장
+		File destFile = new File(uploadRealPath + File.separator + "excel" + File.separator + excelFile.getOriginalFilename());
+
+        try{
+        	if(!destFile.exists()) {
+        		destFile.mkdirs();
+        	}
+            excelFile.transferTo(destFile);
+        }catch(Exception e){
+        	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("room.excel.upload.fail", null, locale));
+			return resultMap;
+        }
+
+
+        ExcelReadOption excelReadOption = new ExcelReadOption();
+        excelReadOption.setFilePath(destFile.getAbsolutePath());
+        excelReadOption.setOutputColumns("A","B","C","D","E","F","G","H","I","J","K","L","M","N");
+        excelReadOption.setStartRow(2);
+
+        List<Map<String, String>> excelContent = ExcelUtil.excelRead(excelReadOption);
+
+        if(excelContent.size()==0) {
+        	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+    		resultMap.put("msg", messageSource.getMessage("iot.no.info", null, locale));
+    		return resultMap;
+        }
+        
+        int companyId = 0;
+
+        if(accountVo.getCompanyId() == 0) {
+        	companyId = Integer.parseInt(excelContent.get(0).get("N").split(":")[0]);
+        }else {
+        	companyId = accountVo.getCompanyId();
+        }
+        
+
+        ArrayList<ProductVo> productVoList = new ArrayList<ProductVo>();
+
+    	int result = 0;
+    	
+        try {
+
+        	for(Map<String, String> content : excelContent) {
+
+        		ProductVo productVo = new ProductVo();
+        		
+        		productVo.setCompanyId(companyId);
+        		
+        		if(StringUtils.isEmpty(content.get("A"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setCategoryCode(content.get("A"));
+        		
+        		if(StringUtils.isEmpty(content.get("B"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductCode(content.get("B"));
+        		
+        		if(StringUtils.isEmpty(content.get("C"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductNameDefault(content.get("C"));
+        		
+        		if(StringUtils.isEmpty(content.get("D"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.position", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductNameKo(content.get("D"));
+        		
+        		if(StringUtils.isEmpty(content.get("E"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.alias", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductNameUs(content.get("E"));
+        		
+        		if(StringUtils.isEmpty(content.get("F"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductNameCn(content.get("F"));
+        		
+        		if(StringUtils.isEmpty(content.get("G"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductNameJp(content.get("G"));
+        		
+        		productVo.setProductDetailDefault(content.get("H"));
+        		productVo.setProductDetailKo(content.get("I"));
+        		productVo.setProductDetailUs(content.get("J"));
+        		productVo.setProductDetailCn(content.get("K"));
+        		productVo.setProductDetailJp(content.get("L"));
+        		
+        		if(StringUtils.isEmpty(content.get("M"))) {
+                	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+
+        			resultMap.put("msg", messageSource.getMessage("iot.insert.mac", null, locale));
+        			return resultMap;
+            	}
+        		productVo.setProductPrice(Integer.parseInt(content.get("M").split(":")[0]));
+
+            	productVoList.add(productVo);
+            }
+
+        	if(productVoList.size() == 0) {
+        		resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+        		resultMap.put("msg", messageSource.getMessage("iot.no.info", null, locale));
+        		return resultMap;
+        	}
+
+	        try {
+	        	result = excelDao.insertProductList(productVoList);
+	        }catch (Exception e) {
+	        	e.printStackTrace();
+	        	TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+	        	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+				resultMap.put("msg", messageSource.getMessage("common.wrong.request.data", null, locale));
+				return resultMap;
+			}
+
+        }catch (Exception e) {
+        	e.printStackTrace();
+        	TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+        	resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("common.wrong.request.dataform", null, locale));
+			return resultMap;
+		}
+	    resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
+		destFile.delete();
+		return resultMap;
+	}
+	
+	/**
+	 * @author 김태경
+	 * @desc 룸 정보 업로드 엑셀 양식을 다운로드 한다
+	 */
+	@CheckUser(checkUser= {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
+	@Override public void downloadProductSampleExcelFile(HttpServletRequest request,
+			HttpServletResponse response, Locale locale) throws Exception {
+		// TODO Auto-generated method stub
+		AccountVo session = (AccountVo)request.getAttribute("user");
+
+		String headerInfoObjectList,saveFileName = null;
+
+		if(StringUtils.isEmpty(request.getParameter("headerInfoObjectList")) || StringUtils.isEmpty(request.getParameter("saveFileName"))) {
+			throw new MyBusinessException("",Constant.ERROR_500);
+		}
+
+		//엑셀 정보 리스트
+		headerInfoObjectList = request.getParameter("headerInfoObjectList");
+		//저장할 파일명
+		saveFileName = request.getParameter("saveFileName");
+
+
+
+		Gson gson = new Gson();
+		//쿼리 실행 결과
+		ArrayList<HashMap<String,String>> headerInfoHashMapList = gson.fromJson(headerInfoObjectList, new TypeToken<ArrayList<HashMap<String,String>>>(){}.getType());
+
+		// 워크북 생성
+		if(!StringUtils.isEmpty(headerInfoHashMapList)) {
+			@SuppressWarnings("resource")
+			SXSSFWorkbook wb = new SXSSFWorkbook();
+			SXSSFSheet sheet = wb.createSheet(saveFileName);
+
+			Row row = null;
+			Cell cell = null;
+			// 테이블 헤더용 스타일
+			CellStyle headStyle = wb.createCellStyle();
+			// 가는 경계선을 가집니다.
+			headStyle.setBorderTop(BorderStyle.MEDIUM);
+			headStyle.setBorderBottom(BorderStyle.MEDIUM);
+			headStyle.setBorderLeft(BorderStyle.MEDIUM);
+			headStyle.setBorderRight(BorderStyle.MEDIUM);
+			// 데이터는 가운데 정렬합니다.
+			headStyle.setAlignment(HorizontalAlignment.CENTER);
+			headStyle.setLocked(true);
+			//폰트 설정
+			Font headerFont = wb.createFont();
+			//				headerFont.setFontName("나눔고딕");
+			//				headerFont.setFontHeight((short)1000);
+			//				headerFont.setColor(IndexedColors.GREEN.getIndex());
+			headerFont.setBold(true);
+			headStyle.setFont(headerFont);
+			// 헤더 생성
+			row = sheet.createRow(0);
+			//화면에 뿌려질 데이터
+			for(int i = 0; i < headerInfoHashMapList.size(); i++) {
+				HashMap<String,String> dataMap = headerInfoHashMapList.get(i);
+				cell = row.createCell(i);
+				cell.setCellStyle(headStyle);
+				cell.setCellValue(dataMap.get("keyParam"));
+			}
+
+			// 기본 셀 넓이 지정 (글자수 비례
+			for (int x = 0; x < sheet.getRow(0).getPhysicalNumberOfCells(); x++) {
+				sheet.setColumnWidth(x, ((256 * sheet.getRow(0).getCell(x).getStringCellValue().length()) + 1500));
+			}
+
+			// 컨텐츠 타입과 파일명 지정
+			response.setHeader("Set-Cookie", "fileDownload=true; path=/");
+			response.setHeader("Content-Disposition", String.format("attachment; filename=\""+new String((saveFileName).getBytes("KSC5601"),"8859_1")+".xlsx\""));
+			wb.write(response.getOutputStream());
+			wb.dispose();
+		}
 	}
 
 }

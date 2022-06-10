@@ -556,6 +556,14 @@ public class CompanyServiceImpl implements CompanyService {
 		return resultMap;
 	}
 
+	//회사 ID LIST를 가져오는 공통 로직
+	@Override
+	public HashMap<String, Object> getCompanyIdList(Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();
+		resultMap.put("companyIdList", companyDao.selectCompanyIdList((CompanyVo)new CompanyVo().setUseYn("Y")));
+		return resultMap;
+	}
+
 	public CompanyVo encCompanyVo(CompanyVo companyVo) throws Exception{
 		//암호화
 		String normalAddress = "";

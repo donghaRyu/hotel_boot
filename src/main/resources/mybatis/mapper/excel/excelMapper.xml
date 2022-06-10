@@ -481,6 +481,202 @@
 			LIMIT #{start},#{end}
 			)T
 	</select>
+	
+	<select id="selectCategoryList" parameterType="hashmap" resultType="hashmap">
+		select a.category_id
+			,a.company_id
+			,a.category_code
+			<choose>
+				<when test='lang == "ko"'>
+				,a.category_name_ko as category_name
+				</when>
+				<when test='lang == "us"'>
+				,a.category_name_us	as category_name
+				</when>
+				<when test='lang == "cn"'>
+				,a.category_name_cn	as category_name
+				</when>
+				<when test='lang == "jp"'>
+				,a.category_name_jp	as category_name
+				</when>
+				<otherwise>
+				,a.category_name_default as category_name
+				</otherwise>
+			</choose>
+			,a.use_yn
+			,a.register_date
+			,row_number() over(order by a.category_id asc) as rownum
+			,b.company_name
+		from category a
+		left join company b
+			on a.company_id = b.company_id
+		where 1=1
+		<if test='startDate != null and startDate != ""'>
+			and a.register_date <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			and a.register_date <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			and a.use_yn = #{useYn}
+		</if>
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='categoryName != null and categoryName != ""'>
+			<choose>
+				<when test='lang == "ko"'>
+				and a.category_name_ko like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "us"'>
+				and a.category_name_us like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "cn"'>
+				and a.category_name_cn like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "jp"'>
+				and a.category_name_jp like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<otherwise>
+				and a.category_name_default like CONCAT('%', #{categoryName}, '%')
+				</otherwise>
+			</choose>
+		</if>
+		order by rownum desc
+	</select>
+	
+	<select id="selectProductList" parameterType="hashmap" resultType="hashmap">
+		select a.product_id
+			,a.company_id
+			,a.category_id
+			,a.product_code
+			<choose>
+				<when test = 'lang == "ko"'>
+					,a.product_name_ko as product_name
+					,c.category_name_ko as category_name
+				</when>
+				<when test = 'lang == "us"'>
+					,a.product_name_us as product_name
+					,c.category_name_us as category_name
+				</when>
+				<when test = 'lang == "cn"'>
+					,a.product_name_cn as product_name
+					,c.category_name_cn as category_name
+				</when>
+				<when test = 'lang == "jp"'>
+					,a.product_name_jp as product_name
+					,c.category_name_jp as category_name
+				</when>
+				<otherwise>
+					,a.product_name_default as product_name
+					,c.category_name_default as category_name
+				</otherwise>
+			</choose>
+			,a.product_price
+			,a.product_sold_out_yn
+			,a.use_yn
+			,a.register_date
+			,row_number() over(order by a.product_id asc) as rownum
+			,b.company_name
+		from product a
+		left join company b
+			on a.company_id = b.company_id
+		left join category c
+			on a.category_id = c.category_id
+		where 1=1
+		<if test='startDate != null and startDate != ""'>
+			and a.register_date <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			and a.register_date <![CDATA[<]]> #{endDate}
+		</if>
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			and a.use_yn = #{useYn}
+		</if>
+		<if test='categoryId != null and categoryId !=0'>
+			and a.category_id = #{categoryId}
+		</if>
+		<if test='productSoldOutYn != null and productSoldOutYn != ""'>
+			and a.product_sold_out_yn = #{productSoldOutYn}
+		</if>
+		<if test='productName != null and productName != ""'>
+			<choose>
+				<when test='lang == "ko"'>
+				and a.product_name_ko like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "us"'>
+				and a.product_name_us like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "cn"'>
+				and a.product_name_cn like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "jp"'>
+				and a.product_name_jp like CONCAT('%', #{productName}, '%')
+				</when>
+				<otherwise>
+				and a.product_name_default like CONCAT('%', #{productName}, '%')
+				</otherwise>
+			</choose>
+		</if>
+		order by rownum desc
+	</select>	
+	
+	<select id="selectOrderList" parameterType="hashmap" resultType="hashmap">
+		select a.order_id
+			,a.company_id
+			,a.room_id
+			,a.order_total_price
+			,case a.order_status 
+				when '0' then '실패'
+				when '1' then '성공'
+				when '2' then '취소'
+				else '오류' 
+			end as order_status
+			,a.order_person
+			,a.order_phone
+			,a.receipt_yn
+			,a.register_date
+			,row_number() over(order by a.order_id asc) as rownum
+			,b.company_name
+			,c.room_name
+		from `order` a
+		left join company b
+			on a.company_id = b.company_id
+		left join room c
+			on a.room_id = c.room_id
+		where 1=1
+		<if test='startDate != null and startDate != ""'>
+			and a.register_date <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			and a.register_date <![CDATA[<]]> #{endDate}
+		</if>
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='roomName != null and roomName != ""'>
+			and c.room_name like CONCAT('%', #{roomName}, '%')
+		</if>
+		<if test='orderCode != null and orderCode != ""'>
+			and a.order_code = #{orderCode}
+		</if>
+		<if test='orderPerson != null and orderPerson != ""'>
+			and a.order_person like CONCAT('%', #{orderPerson}, '%')
+		</if>
+		<if test='orderPhone != null and orderPhone != ""'>
+			and a.order_phone = #{orderPhone}
+		</if>
+		<if test='orderStatus != null and orderStatus != ""'>
+			and a.order_status = #{orderStatus}
+		</if>
+		<if test='receiptYn != null and receiptYn != ""'>
+			and a.receipt_yn = #{receiptYn}
+		</if>
+		order by rownum desc
+	</select>
 
 	<insert id="insertIotGroupList" parameterType="list" statementType="PREPARED">
 		INSERT INTO IOT_GROUP
@@ -561,5 +757,66 @@
 			,#{iotReceiverVo.useYn}
 		)
 		</foreach>
+	</insert>
+	
+	<insert id="insertProductList" parameterType="list">
+		<foreach collection="list" item="productVo" separator=";">
+			INSERT INTO product
+			(	
+				company_id
+				,category_id
+				,product_code
+				,product_name_default
+				,product_name_ko
+				,product_name_us
+				,product_name_cn
+				,product_name_jp
+				,product_detail_default
+				,product_detail_ko
+				,product_detail_us
+				,product_detail_cn
+				,product_detail_jp
+				,product_price
+				,product_sold_out_yn
+				,register_date
+				,use_yn
+			)
+			VALUES 
+			(
+				#{productVo.companyId}
+				,(SELECT category_id FROM category WHERE company_id =#{productVo.companyId} AND category_code = #{productVo.categoryCode})
+				,#{productVo.productCode}
+				,#{productVo.productNameDefault}
+				,#{productVo.productNameKo}
+				,#{productVo.productNameUs}
+				,#{productVo.productNameCn}
+				,#{productVo.productNameJp}
+				,#{productVo.productDetailDefault}
+				,#{productVo.productDetailKo}
+				,#{productVo.productDetailUs}
+				,#{productVo.productDetailCn}
+				,#{productVo.productDetailJp}
+				,#{productVo.productPrice}
+				,'N'
+				,NOW()
+				,'Y'
+			)
+			ON DUPLICATE KEY UPDATE
+				product_name_default = #{productVo.productNameDefault}
+				,product_name_ko = #{productVo.productNameKo}
+				,product_name_us = #{productVo.productNameUs}
+				,product_name_cn = #{productVo.productNameCn}
+				,product_name_jp = #{productVo.productNameJp}
+				,product_detail_default = #{productVo.productDetailDefault}
+				,product_detail_ko = #{productVo.productDetailKo}
+				,product_detail_us = #{productVo.productDetailUs}
+				,product_detail_cn = #{productVo.productDetailCn}
+				,product_detail_jp = #{productVo.productDetailJp}
+				,product_price = #{productVo.productPrice}
+				,product_sold_out_yn = 'N'
+				,update_date = NOW()
+				,use_yn = 'Y'
+		</foreach>
+			
 	</insert>
 </mapper>
