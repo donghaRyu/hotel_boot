@@ -47,9 +47,11 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 <link href="${resource_path }/lib/startbootstrap-sb-admin/vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">
 <link href="${resource_path }/css/common/pagination.css?${resource_version}" rel="stylesheet" >
 <link href="${resource_path }/css/room/roomTms.css?${resource_version}" rel="stylesheet" >
+<script src="${resource_path }/js/shopping/kakao.js?${resource_version}"></script>
 <script src="${resource_path }/js/shopping/category.js?${resource_version}"></script>
 <link href="${resource_path }/css/common/excelTms.css?${resource_version}" rel="stylesheet" >
-<script src="${resource_path }/js/common/excelTms.js?${resource_version}"></script>
+<script src="${resource_path }/js/common/excelVer2.js?${resource_version}"></script>
+
 </head>
 
 <body id="page-top">
@@ -191,15 +193,15 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 													</div>
 												</th>
 												<!-- 다운로드-->
-												<th class="excel-cell" keyParam="rownum" valueParam="번호"><spring:message code="common.rownum"/></th>
+												<th class="excel-cell" keyParam="rownum" valueParam=<spring:message code="common.rownum"/>><spring:message code="common.rownum"/></th>
 											<%-- 1:통합관리자 2:가맹점관리자 --%>
 											<c:if test="${accountTypeId == 1 }">
-												<th class="excel-cell" keyParam="company_name" valueParam="가맹점"><spring:message code="room.company"/></th>
+												<th class="excel-cell" keyParam="company_name" valueParam=<spring:message code="room.company"/>><spring:message code="room.company"/></th>
 											</c:if>
-												<th class="excel-cell" keyParam="category_code" valueParam="카테고리 코드"><spring:message code="shopping.category.code"/></th>
-												<th class="excel-cell" keyParam="category_name" valueParam="카테고리명"><spring:message code="shopping.category.name"/></th>
-												<th class="excel-cell" keyParam="use_yn" valueParam="사용여부"><spring:message code="common.useYn"/></th>
-												<th class="excel-cell" keyParam="register_date" valueParam="등록일"><spring:message code="common.registerDate"/></th>
+												<th class="excel-cell" keyParam="category_code" valueParam=<spring:message code="shopping.category.code"/>><spring:message code="shopping.category.code"/></th>
+												<th class="excel-cell" keyParam="category_name" valueParam=<spring:message code="shopping.category.name"/>><spring:message code="shopping.category.name"/></th>
+												<th class="excel-cell" keyParam="use_yn" valueParam=<spring:message code="common.useYn"/>><spring:message code="common.useYn"/></th>
+												<th class="excel-cell" keyParam="register_date" valueParam=<spring:message code="common.registerDate"/>><spring:message code="common.registerDate"/></th>
 												<th></th>
 											</tr>
 										</thead>
@@ -247,6 +249,12 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 							</div>
 						</div>
 						<button class="btn btn-primary btn-add" onclick="javascript:moveToPageWithReturnUrl('/shopping/category');"><spring:message code="common.btn.add"/></button>
+						<a id="send-to-btn" href="#" onclick="javascript:sendTo();">
+						  <img src="//k.kakaocdn.net/14/dn/btqc6xrxbuT/7VJk7YSWITkz9K9pbXEffk/o.jpg" alt="나에게 보내기 버튼" />
+						</a>
+						<a id="send-to-btn" href="#" onclick="javascript:accountInfo();">
+						  <img src="//k.kakaocdn.net/14/dn/btqc6xrxbuT/7VJk7YSWITkz9K9pbXEffk/o.jpg" alt="나에게 보내기 버튼" />
+						</a>
 					</div>
 					<div class="card-footer small text-muted">${page_menu_cardMessage }</div>
 				</div>
@@ -261,4 +269,113 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 	<%@include file="/WEB-INF/views/common/logoutModal.jsp"%>
 </body>
 <script src="${resource_path }/lib/startbootstrap-sb-admin/js/sb-admin.min.js"></script>
+<script>
+	var clientId = "31298052f149efb7e1841eccbcf6fef4";
+	var accessToken = "e7Z-smbGRDl1oj36Xs2qHq4qhyLn30MLnKr3sx3MCj1zFwAAAYFazezE";
+	Kakao.init(clientId);
+	console.log(Kakao.isInitialized());
+	function sendTo() {
+	  Kakao.Auth.authorize({
+	    redirectUri: 'https://localhost:8082/shopping/categorys'
+	  });
+	}
+	function getToken() {
+		$.ajax({
+			type:"POST",
+			url:"https://kauth.kakao.com/oauth/token",
+			data:{grant_type:"authorization_code",client_id:clientId,redirect_uri:"https://localhost:8082/shopping/categorys",code:"gJlIUhirP5u4jNA3GT8qj-q3TINUt2EbSc9I4Ph3w-98swqdb3YZhn6TgurNc2iFNkqRIQorDNQAAAGBWsl0qw"},
+			beforeSend: function (xhr){
+				xhr.setRequestHeader("Content-type","application/x-www-form-urlencoded;charset=UTF-8");
+			},
+			success: function (res) {
+	            console.log(res);
+	        },
+			error:function(e){
+				console.log(e);
+			}
+		})
+	}
+	function accountInfo() {
+		Kakao.Auth.setAccessToken(accessToken);
+		Kakao.API.request({
+			url: '/v1/api/talk/friends',
+		    success: function(response) {
+		        console.log(response);
+		    },
+		    fail: function(error) {
+		        console.log(error);
+		    }
+		});
+	}
+	
+	/* Kakao.API.request({
+		  url: '/v1/api/talk/friends/message/send',
+		  data: {
+		    receiver_uuids: ['receiver_uuids'],
+		    template_id: TEMPLATE_ID,
+		  },
+		  success: function(response) {
+		    console.log(response);
+		  },
+		  fail: function(error) {
+		    console.log(error);
+		  },
+		}); */
+	
+	function accountInfo() {
+		Kakao.Auth.setAccessToken(accessToken);
+		Kakao.Auth.login({
+		      success: function() {
+		        Kakao.API.request({
+		          url: '/v2/api/talk/memo/default/send',
+		          data: {
+		            template_object: {
+		              object_type: 'feed',
+		              content: {
+		                title: '딸기 치즈 케익',
+		                description: '#케익 #딸기 #삼평동 #카페 #분위기 #소개팅',
+		                image_url:
+		                  'http://k.kakaocdn.net/dn/Q2iNx/btqgeRgV54P/VLdBs9cvyn8BJXB3o7N8UK/kakaolink40_original.png',
+		                link: {
+		                  mobile_web_url: 'https://developers.kakao.com',
+		                  web_url: 'https://developers.kakao.com',
+		                },
+		              },
+		              social: {
+		                like_count: 286,
+		                comment_count: 45,
+		                shared_count: 845,
+		              },
+		              buttons: [
+		                {
+		                  title: '웹으로 보기',
+		                  link: {
+		                    mobile_web_url: 'https://developers.kakao.com',
+		                    web_url: 'https://developers.kakao.com',
+		                  },
+		                },
+		                {
+		                  title: '앱으로 보기',
+		                  link: {
+		                    mobile_web_url: 'https://developers.kakao.com',
+		                    web_url: 'https://developers.kakao.com',
+		                  },
+		                },
+		              ],
+		            },
+		          },
+		          success: function(res) {
+		            alert('success: ' + JSON.stringify(res))
+		          },
+		          fail: function(err) {
+		            alert('error: ' + JSON.stringify(err))
+		          },
+		        })
+		      },
+		      fail: function(err) {
+		        alert('failed to login: ' + JSON.stringify(err))
+		      },
+		    })
+	}
+</script>
 </html>

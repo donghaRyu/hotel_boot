@@ -7,6 +7,20 @@ $(document).ready(function(){
 	});
 });
 
+function displayToken() {
+  const token = getCookie('accessToken')
+  if(token) {
+    Kakao.Auth.setAccessToken(token)
+    Kakao.Auth.getStatusInfo(({ status }) => {
+      if(status === 'connected') {
+        document.getElementById('token-result').innerText = 'login success. token: ' + Kakao.Auth.getAccessToken()
+      } else {
+        Kakao.Auth.setAccessToken(null)
+      }
+    });
+  }
+}
+
 /**
  * @author 	김태경
  * @returns

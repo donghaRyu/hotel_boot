@@ -125,6 +125,19 @@ public class ShoppingServiceImpl implements ShoppingService{
 		return resultMap;
 	}
 	
+	@Override
+	public HashMap<String, Object> getCategory(CategoryVo categoryVo, Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();
+		CategoryVo result = shoppingDao.selectCategory(categoryVo);
+		if(StringUtils.isEmpty(result)) {
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			return resultMap;
+		}
+		resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
+		resultMap.put("category", result);
+		return resultMap;
+	}
+	
 	/**
 	  * @작성일 : 2022. 6. 10.
 	  * @author : 최승환
@@ -184,6 +197,98 @@ public class ShoppingServiceImpl implements ShoppingService{
 //			resultMap.put("msg", resultMap.get("msg"));
 //		}
 //		return resultMap;
+	}
+
+	/**
+	  * @작성일 : 2022. 6. 10.
+	  * @author : 최승환
+	  * @변경이력 : 구현 완료
+	  * @Method 설명 : 단건 category update
+	  */
+	@Override
+	@Transactional(
+			propagation=Propagation.REQUIRED,
+			rollbackFor=Throwable.class)
+	public HashMap<String, Object> updateCategory(CategoryVo categoryVo, Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();		
+		int result = shoppingDao.updateCategory(categoryVo);
+		
+		if(result > 0) {
+			try {
+				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
+				resultMap.put("msg", messageSource.getMessage("common.update.success", null, locale));
+			} catch (Exception e) {
+				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+				resultMap.put("msg", messageSource.getMessage("common.update.fail", null, locale));
+				return resultMap;
+			}
+		}else {
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("common.update.fail", null, locale));
+		}
+		return resultMap;
+	}
+
+	/**
+	  * @작성일 : 2022. 6. 10.
+	  * @author : 최승환
+	  * @변경이력 : 구현 완료
+	  * @Method 설명 : 단건 category 제거
+	  */
+	@Override
+	@Transactional(
+			propagation=Propagation.REQUIRED,
+			rollbackFor=Throwable.class)
+	public HashMap<String, Object> removeCategory(CategoryVo categoryVo, Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();
+		int result = shoppingDao.deleteCategory(categoryVo);
+		
+		if(result > 0) {
+			try {
+				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
+				resultMap.put("msg", messageSource.getMessage("common.remove.success", null, locale));
+			} catch (Exception e) {
+				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+				resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
+				return resultMap;
+			}
+		}else {
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
+		}
+		return resultMap;
+	}
+
+	/**
+	  * @작성일 : 2022. 6. 10.
+	  * @author : 최승환
+	  * @변경이력 : 구현 완료
+	  * @Method 설명 : 다건 category 제거
+	  */
+	@Override
+	@Transactional(
+			propagation=Propagation.REQUIRED,
+			rollbackFor=Throwable.class)
+	public HashMap<String, Object> removeCategoryList(ArrayList<CategoryVo> categoryVoList, Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();
+		int result = shoppingDao.deleteCategoryList(categoryVoList);
+		if(result > 0) {
+			try {
+				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
+				resultMap.put("msg", messageSource.getMessage("common.remove.success", null, locale));
+			} catch (Exception e) {
+				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+				resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
+				return resultMap;
+			}
+		}else {
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
+		}
+		return resultMap;
 	}
 
 	/**
@@ -275,6 +380,19 @@ public class ShoppingServiceImpl implements ShoppingService{
 		return resultMap;
 	}
 
+	@Override
+	public HashMap<String, Object> getProduct(ProductVo productVo, Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<String,Object>();
+		ProductVo result = shoppingDao.selectProduct(productVo);
+		if(StringUtils.isEmpty(result)) {
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			return resultMap;
+		}
+		resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
+		resultMap.put("product", result);
+		return resultMap;
+	}
+	
 	/**
 	  * @작성일 : 2022. 6. 10.
 	  * @author : 최승환
@@ -299,100 +417,6 @@ public class ShoppingServiceImpl implements ShoppingService{
 		return resultMap;
 	}
 	
-	
-
-	/**
-	  * @작성일 : 2022. 6. 10.
-	  * @author : 최승환
-	  * @변경이력 : 구현 완료
-	  * @Method 설명 : 단건 category update
-	  */
-	@Override
-	@Transactional(
-			propagation=Propagation.REQUIRED,
-			rollbackFor=Throwable.class)
-	public HashMap<String, Object> updateCategory(CategoryVo categoryVo, Locale locale) throws Exception {
-		HashMap<String,Object> resultMap = new HashMap<String,Object>();		
-		int result = shoppingDao.updateCategory(categoryVo);
-		
-		if(result > 0) {
-			try {
-				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-				resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
-			} catch (Exception e) {
-				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
-				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-				resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
-				return resultMap;
-			}
-		}else {
-			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
-		}
-		return resultMap;
-	}
-
-	/**
-	  * @작성일 : 2022. 6. 10.
-	  * @author : 최승환
-	  * @변경이력 : 구현 완료
-	  * @Method 설명 : 단건 category 제거
-	  */
-	@Override
-	@Transactional(
-			propagation=Propagation.REQUIRED,
-			rollbackFor=Throwable.class)
-	public HashMap<String, Object> removeCategory(CategoryVo categoryVo, Locale locale) throws Exception {
-		HashMap<String,Object> resultMap = new HashMap<String,Object>();
-		int result = shoppingDao.deleteCategory(categoryVo);
-		
-		if(result > 0) {
-			try {
-				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-				resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
-			} catch (Exception e) {
-				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
-				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-				resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
-				return resultMap;
-			}
-		}else {
-			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
-		}
-		return resultMap;
-	}
-
-	/**
-	  * @작성일 : 2022. 6. 10.
-	  * @author : 최승환
-	  * @변경이력 : 구현 완료
-	  * @Method 설명 : 다건 category 제거
-	  */
-	@Override
-	@Transactional(
-			propagation=Propagation.REQUIRED,
-			rollbackFor=Throwable.class)
-	public HashMap<String, Object> removeCategoryList(ArrayList<CategoryVo> categoryVoList, Locale locale) throws Exception {
-		HashMap<String,Object> resultMap = new HashMap<String,Object>();
-		int result = shoppingDao.deleteCategoryList(categoryVoList);
-		if(result > 0) {
-			try {
-				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-				resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
-			} catch (Exception e) {
-				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
-				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-				resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
-				return resultMap;
-			}
-		}else {
-			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
-		}
-		return resultMap;
-	}
-
 	/**
 	  * @작성일 : 2022. 6. 10.
 	  * @author : 최승환
@@ -410,16 +434,16 @@ public class ShoppingServiceImpl implements ShoppingService{
 		if(result > 0) {
 			try {
 				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-				resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
+				resultMap.put("msg", messageSource.getMessage("common.update.success", null, locale));
 			} catch (Exception e) {
 				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
 				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-				resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
+				resultMap.put("msg", messageSource.getMessage("common.update.fail", null, locale));
 				return resultMap;
 			}
 		}else {
 			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
+			resultMap.put("msg", messageSource.getMessage("common.update.fail", null, locale));
 		}
 		return resultMap;
 	}
@@ -441,16 +465,16 @@ public class ShoppingServiceImpl implements ShoppingService{
 		if(result > 0) {
 			try {
 				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-				resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
+				resultMap.put("msg", messageSource.getMessage("common.remove.success", null, locale));
 			} catch (Exception e) {
 				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
 				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-				resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
+				resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
 				return resultMap;
 			}
 		}else {
 			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
+			resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
 		}
 		return resultMap;
 	}
@@ -471,16 +495,16 @@ public class ShoppingServiceImpl implements ShoppingService{
 		if(result > 0) {
 			try {
 				resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-				resultMap.put("msg", messageSource.getMessage("common.add.success", null, locale));
+				resultMap.put("msg", messageSource.getMessage("common.remove.success", null, locale));
 			} catch (Exception e) {
 				TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
 				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-				resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
+				resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
 				return resultMap;
 			}
 		}else {
 			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			resultMap.put("msg", messageSource.getMessage("common.add.fail", null, locale));
+			resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
 		}
 		return resultMap;
 	}
@@ -503,31 +527,6 @@ public class ShoppingServiceImpl implements ShoppingService{
 		return resultMap;
 	}
 
-	@Override
-	public HashMap<String, Object> getCategory(CategoryVo categoryVo, Locale locale) throws Exception {
-		HashMap<String,Object> resultMap = new HashMap<String,Object>();
-		CategoryVo result = shoppingDao.selectCategory(categoryVo);
-		if(StringUtils.isEmpty(result)) {
-			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			return resultMap;
-		}
-		resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-		resultMap.put("category", result);
-		return resultMap;
-	}
-
-	@Override
-	public HashMap<String, Object> getProduct(ProductVo productVo, Locale locale) throws Exception {
-		HashMap<String,Object> resultMap = new HashMap<String,Object>();
-		ProductVo result = shoppingDao.selectProduct(productVo);
-		if(StringUtils.isEmpty(result)) {
-			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
-			return resultMap;
-		}
-		resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
-		resultMap.put("product", result);
-		return resultMap;
-	}
 	
 	/**
 	  * @작성일 : 2022. 5. 30.

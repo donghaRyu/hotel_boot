@@ -442,6 +442,8 @@ public class ExcelServiceImpl implements ExcelService{
 			paramMap.put("endDate",StringTool.getDateCalculate((String)paramMap.get("endDate"),"d",1));
 		}
 		paramMap.put("lang",locale.getLanguage());
+		logger.info("언어 : {}",locale.getLanguage());
+		
 		ArrayList<HashMap<String,Object>> excelDataList = null;
 		Method[] methodList = excelDao.getClass().getMethods();
 		endPoint : for(Method m : methodList) {

@@ -188,6 +188,7 @@ public class Constant {
 
 	public static final int ACCOUNT_TYPE_SYSUSER = 1;
 	public static final int ACCOUNT_TYPE_COMPANY_USER = 2;
+	public static final int ACCOUNT_TYPE_HOSPITAL_USER = 3;
 
 	public static String serverUuid = "default";
 

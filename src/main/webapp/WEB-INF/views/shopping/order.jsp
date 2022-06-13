@@ -48,7 +48,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 <link href="${resource_path }/css/room/roomTms.css?${resource_version}" rel="stylesheet" >
 <script src="${resource_path }/js/shopping/order.js?${resource_version}"></script>
 <link href="${resource_path }/css/common/excelTms.css?${resource_version}" rel="stylesheet" >
-<script src="${resource_path }/js/common/excelTms.js?${resource_version}"></script>
+<script src="${resource_path }/js/common/excelVer2.js?${resource_version}"></script>
 </head>
 
 <body id="page-top">
@@ -117,16 +117,16 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											</div>
 										</c:if>
 										<div class="form-inline form-group search-form-row">
-											<label for="useYnForm" class="col-sm-1 control-label search-form-cell">주문 상태:</label>
+											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.status"/>:</label>
 											<div class="col-sm-2 search-form-cell">
 												<select class="form-control full-width" name="orderStatusForm" id="orderStatusForm">
 													<option	value=""><spring:message code="common.all"/></option>
-													<option ${data.orderStatus eq '0' ? 'selected' : '' } value="0">실패</option>
-													<option ${data.orderStatus eq '1' ? 'selected' : '' } value="1">성공</option>
-													<option ${data.orderStatus eq '2' ? 'selected' : '' } value="2">취소</option>
+													<option ${data.orderStatus eq '0' ? 'selected' : '' } value="0"><spring:message code="shopping.order.failure"/></option>
+													<option ${data.orderStatus eq '1' ? 'selected' : '' } value="1"><spring:message code="shopping.order.success"/></option>
+													<option ${data.orderStatus eq '2' ? 'selected' : '' } value="2"><spring:message code="shopping.order.cancle"/></option>
 												</select>
 											</div>
-											<label for="useYnForm" class="col-sm-1 control-label search-form-cell">수령 여부:</label>
+											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.getYn"/>:</label>
 											<div class="col-sm-2 search-form-cell">
 												<select class="form-control full-width" name="receiptYnForm" id="receiptYnForm">
 													<option	value=""><spring:message code="common.all"/></option>
@@ -209,17 +209,17 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<!-- 엑셀 다운로드 관련 프로퍼티 설정 -->
 											<tr id="excelHeaderInfo" orderName="selectOrderList" searchFormId="frm" saveFileName="주문현황">
 												<!-- 다운로드-->
-												<th class="excel-cell" keyParam="rownum" valueParam="번호"><spring:message code="common.rownum"/></th>
+												<th class="excel-cell" keyParam="rownum" valueParam=<spring:message code="common.rownum"/>><spring:message code="common.rownum"/></th>
 												<c:if test="${accountTypeId == 1 }">
-													<th class="excel-cell" keyParam="company_name" valueParam="가맹점"><spring:message code="room.company"/></th>
+													<th class="excel-cell" keyParam="company_name" valueParam=<spring:message code="room.company"/>><spring:message code="room.company"/></th>
 												</c:if>
-												<th class="excel-cell" keyParam="room_name" valueParam="객실명"><spring:message code="noticeLog.roomName"/></th>
-												<th class="excel-cell" keyParam="order_total_price" valueParam="상품총액"><spring:message code="shopping.product.total.price"/></th>
-												<th class="excel-cell" keyParam="order_person" valueParam="주문자">주문자</th>
-												<th class="excel-cell" keyParam="order_phone" valueParam="핸드폰 번호">핸드폰 번호</th>
-												<th class="excel-cell" keyParam="order_status" valueParam="주문상태"><spring:message code="shopping.order.status"/></th>
-												<th class="excel-cell" keyParam="receipt_yn" valueParam="수령여부"><spring:message code="shopping.order.get"/></th>
-												<th class="excel-cell" keyParam="register_date" valueParam="등록일"><spring:message code="common.registerDate"/></th>
+												<th class="excel-cell" keyParam="room_name" valueParam=<spring:message code="noticeLog.roomName"/>><spring:message code="noticeLog.roomName"/></th>
+												<th class="excel-cell" keyParam="order_total_price" valueParam=<spring:message code="shopping.product.total.price"/>><spring:message code="shopping.product.total.price"/></th>
+												<th class="excel-cell" keyParam="order_person" valueParam=<spring:message code="shopping.order.person"/>><spring:message code="shopping.order.person"/></th>
+												<th class="excel-cell" keyParam="order_phone" valueParam=<spring:message code="shopping.order.phone"/>><spring:message code="shopping.order.phone"/></th>
+												<th class="excel-cell" keyParam="order_status" valueParam=<spring:message code="shopping.order.status"/>><spring:message code="shopping.order.status"/></th>
+												<th class="excel-cell" keyParam="receipt_yn" valueParam=<spring:message code="shopping.order.get"/>><spring:message code="shopping.order.get"/></th>
+												<th class="excel-cell" keyParam="register_date" valueParam=<spring:message code="common.registerDate"/>><spring:message code="common.registerDate"/></th>
 												<th></th>
 											</tr>
 										</thead>

@@ -208,16 +208,16 @@ _MULTILANG["categoryName"] = '${categoryName}';
 													</div>
 												</th>
 												<!-- 다운로드-->
-												<th class="excel-cell" keyParam="rownum" valueParam="번호"><spring:message code="common.rownum"/></th>
+												<th class="excel-cell" keyParam="rownum" valueParam=<spring:message code="common.rownum"/>><spring:message code="common.rownum"/></th>
 												<c:if test="${accountTypeId == 1 }">
-													<th class="excel-cell" keyParam="company_name" valueParam="가맹점"><spring:message code="room.company"/></th>
+													<th class="excel-cell" keyParam="company_name" valueParam=<spring:message code="room.company"/>><spring:message code="room.company"/></th>
 												</c:if>
-												<th class="excel-cell" keyParam="category_name" valueParam="카테고리명"><spring:message code="shopping.category.name"/></th>
-												<th class="excel-cell" keyParam="product_name" valueParam="상품명"><spring:message code="shopping.product.name"/></th>
-												<th class="excel-cell" keyParam="product_price" valueParam="상품 가격"><spring:message code="shopping.product.price"/></th>
-												<th class="excel-cell" keyParam="product_sold_out_yn" valueParam="상품 매진"><spring:message code="shopping.product.soldout"/></th>
-												<th class="excel-cell" keyParam="use_yn" valueParam="사용여부"><spring:message code="common.useYn"/></th>
-												<th class="excel-cell" keyParam="register_date" valueParam="등록일"><spring:message code="common.registerDate"/></th>
+												<th class="excel-cell" keyParam="category_name" valueParam=<spring:message code="shopping.category.name"/>><spring:message code="shopping.category.name"/></th>
+												<th class="excel-cell" keyParam="product_name" valueParam=<spring:message code="shopping.product.name"/>><spring:message code="shopping.product.name"/></th>
+												<th class="excel-cell" keyParam="product_price" valueParam=<spring:message code="shopping.product.price"/>><spring:message code="shopping.product.price"/></th>
+												<th class="excel-cell" keyParam="product_sold_out_yn" valueParam=<spring:message code="shopping.product.soldoutYn"/>><spring:message code="shopping.product.soldoutYn"/></th>
+												<th class="excel-cell" keyParam="use_yn" valueParam=<spring:message code="common.useYn"/>><spring:message code="common.useYn"/></th>
+												<th class="excel-cell" keyParam="register_date" valueParam=<spring:message code="common.registerDate"/>><spring:message code="common.registerDate"/></th>
 												<th></th>
 											</tr>
 											<!-- 양식 다운로드 프로퍼티 설정 -->

@@ -7,6 +7,8 @@ import java.util.Locale;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.data.redis.core.HashOperations;
@@ -42,6 +44,8 @@ import com.alan.util.StringTool;
 @Service
 public class AccountServiceImpl implements AccountService {
 
+	private static final Logger logger = LoggerFactory.getLogger(AccountServiceImpl.class);
+	
 	@Autowired
 	AccountDao accountDao;
 
@@ -340,7 +344,7 @@ public class AccountServiceImpl implements AccountService {
 			return resultMap;
 		}else {
 			//가맹점 회원일경우 회사 체크
-			if(accountVo.getAccountTypeId() == 2) {
+			if(accountVo.getAccountTypeId() == 2 || accountVo.getAccountTypeId() == 3) {
 				if(StringUtils.isEmpty(accountVo.getCompanyId())) {
 					resultMap.put("result", Constant.XHR_REQUEST_FAIL);
 					resultMap.put("msg", messageSource.getMessage("common.wrongApproach", null, locale));
@@ -691,7 +695,7 @@ public class AccountServiceImpl implements AccountService {
 			return resultMap;
 		}else {
 			//가맹점 회원일경우 회사 체크
-			if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+			if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_HOSPITAL_USER) {
 				if(accountVo.getCompanyId() == 0) {
 					resultMap.put("result", Constant.XHR_REQUEST_FAIL);
 					resultMap.put("msg", messageSource.getMessage("common.wrongApproach", null, locale));
@@ -823,7 +827,7 @@ public class AccountServiceImpl implements AccountService {
 	 * @author 이형식
 	 * @desc 관리자 정보를 등록 한다.
 	 */
-	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_COMPANY_USER})
+	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_COMPANY_USER,Constant.ACCOUNT_TYPE_HOSPITAL_USER})
 	@Override
 	@Transactional(
 			propagation=Propagation.REQUIRED,
@@ -831,8 +835,13 @@ public class AccountServiceImpl implements AccountService {
 	public HashMap<String, Object> addAccountCms(HttpServletRequest req, AccountVo accountVo, Locale locale) throws Exception {
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		HashMap<String,Object> resultMap = new HashMap<String,Object>();
-		//가맹점 회원 등록으로 설정
-		accountVo.setAccountTypeId(Constant.ACCOUNT_TYPE_COMPANY_USER);
+		//가맹점 회원 등록으로 설정 (호텔인지 병원인지에 따라 나뉨 22.06.13 추가)
+		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+			accountVo.setAccountTypeId(Constant.ACCOUNT_TYPE_COMPANY_USER);
+		}else if (session.getAccountTypeId() == Constant.ACCOUNT_TYPE_HOSPITAL_USER) {
+			accountVo.setAccountTypeId(Constant.ACCOUNT_TYPE_HOSPITAL_USER);
+		}
+		
 		//현재 접속한 계정의 가맹점 정보 셋팅
 		accountVo.setCompanyId(session.getCompanyId());
 		if(StringUtils.isEmpty(session)) {
