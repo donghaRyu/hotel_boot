@@ -39,7 +39,7 @@ public class AppConfig {
 			return DataSourceBuilder.create()
 									.url("jdbc:log4jdbc:mariadb://localhost:3306/hotel_solution?characterEncoding=UTF-8&allowMultiQueries=true")
 									.driverClassName("net.sf.log4jdbc.sql.jdbcapi.DriverSpy")
-									.username("alan")
+									.username("root")
 									.password("alaneoqkr!@#")
 									.build();
 		}else {

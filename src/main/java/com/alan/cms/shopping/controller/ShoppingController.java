@@ -49,6 +49,10 @@ public class ShoppingController {
 	@Autowired
 	CompanyServiceImpl companyService;
 	
+//	public ShoppingServiceImpl getshoppingService() {
+//		return shoppingService;
+//	}
+	
 	/**
 	  * @Method Name : categorys
 	  * @작성일 : 2022. 5. 25.

@@ -104,14 +104,46 @@ function setSubMenuList(subMenuList , menuId){
 	setSubType();
 }
 
+function openCompanyIdSelectModal(){
+	//사용 가능한 회사 리스트 가져오기
+	$("div#companyIdModal").modal(
+		{
+			keyboard: false
+			,backdrop : 'static'
+		});
+	return;
+}
+
+function hideCompanyListModal(){
+	$("div#companyIdModal").modal('hide');
+}
+
+function checkedCompanyUser() {
+	if($("div#accountTypeIdCheckBox input[id=2]:checkbox").is(":checked")){
+		openCompanyIdSelectModal();
+	}else{
+		updateAccountTypeIdList();
+	}
+}
+
 function updateAccountTypeIdList(){
 	var checkList = [];
 	$("div#accountTypeIdCheckBox input[type=checkbox]").each(function(){
 		if($(this).prop("checked")){
-			checkList.push($(this).attr("id"));
-
+			checkList.push("admin"+$(this).attr("id"));
 		}
+		
 	});
+	if($("div#accountTypeIdCheckBox input[id=2]:checkbox").is(":checked")){
+		$("div#companyIdCheckBox input[type=checkbox]").each(function(){
+			if($(this).prop("checked")){
+				checkList.push("company"+$(this).attr("id"));
+			}
+		});
+	}
+	if($("div#accountTypeIdCheckBox input[id=1]:checkbox").is(":checked")){
+		checkList.push("company0");	
+	}
 	$("input[name=accountTypeIdList]").val(checkList.toString());
 }
 

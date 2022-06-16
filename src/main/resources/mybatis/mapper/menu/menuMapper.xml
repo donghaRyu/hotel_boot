@@ -72,7 +72,8 @@
 		<if test="useYn != null and useYn != ''">
 		AND USE_YN = 'Y'
 		</if>
-		AND ACCOUNT_TYPE_ID_LIST LIKE CONCAT('%', CAST(#{accountTypeId} AS CHAR(1)), '%')
+		AND ACCOUNT_TYPE_ID_LIST LIKE CONCAT('%admin', CAST(#{accountTypeId} AS CHAR(1)), '%')
+		AND account_type_id_list LIKE CONCAT('%company',#{companyId},'%')
 		ORDER BY MENU_SORT ASC, GROUP_ID ASC, MENU_ORDER_ID ASC
 	</select>
 

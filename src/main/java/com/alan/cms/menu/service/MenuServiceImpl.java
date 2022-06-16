@@ -21,6 +21,7 @@ import com.alan.cms.account.vo.AccountVo;
 import com.alan.cms.code.dao.CodeDao;
 import com.alan.cms.code.vo.AccountTypeVo;
 import com.alan.cms.company.dao.CompanyDao;
+import com.alan.cms.company.vo.CompanyVo;
 import com.alan.cms.constant.Constant;
 import com.alan.cms.menu.dao.MenuDao;
 import com.alan.cms.menu.vo.MenuVo;
@@ -60,14 +61,15 @@ public class MenuServiceImpl implements MenuService {
 		HashMap<String,Object> resultMap = new HashMap<String,Object>();
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		int accountTypeId = session.getAccountTypeId();
+		int comapnyId = session.getCompanyId();
 		ArrayList<MenuVo> menuList = new ArrayList<MenuVo>();
 
-		menuList = (ArrayList<MenuVo>)hashOpsDataBase2.get(Constant.REDIS_MENU_CACHE, Integer.toString(accountTypeId));
+		menuList = (ArrayList<MenuVo>)hashOpsDataBase2.get(Constant.REDIS_MENU_CACHE, Integer.toString(comapnyId));
 		if(!StringUtils.isEmpty(menuList)) {
 			resultMap.put("data",menuList);
 		}else {
 			menuCacheUpdate();
-			menuList = (ArrayList<MenuVo>)hashOpsDataBase2.get(Constant.REDIS_MENU_CACHE, Integer.toString(accountTypeId));
+			menuList = (ArrayList<MenuVo>)hashOpsDataBase2.get(Constant.REDIS_MENU_CACHE, Integer.toString(comapnyId));
 		}
 
 		//컨버팅
@@ -106,11 +108,22 @@ public class MenuServiceImpl implements MenuService {
 	 */
 	public void menuCacheUpdate() throws Exception {
 		ArrayList<AccountTypeVo> accountTypeVoList = codeDao.selectAccountTypeListAll((AccountTypeVo)new AccountTypeVo().setUseYn("Y"));
+		ArrayList<CompanyVo> companyIdList = companyDao.selectCompanyIdList((CompanyVo)new CompanyVo().setUseYn("Y"));
 		for(AccountTypeVo vo : accountTypeVoList) {
-			ArrayList<MenuVo> menuList = new ArrayList<MenuVo>();
-			menuList = menuDao.selectMenuListByAccountType((MenuVo)new MenuVo().setAccountTypeId(vo.getAccountTypeId()).setUseYn("Y"));
-			if(menuList.size()>0) {
-				hashOpsDataBase2.put(Constant.REDIS_MENU_CACHE,Integer.toString(vo.getAccountTypeId()),menuList);
+			if(vo.getAccountTypeId() == 1) {
+				ArrayList<MenuVo> menuList = new ArrayList<MenuVo>();
+				menuList = menuDao.selectMenuListByAccountType((MenuVo)new MenuVo().setAccountTypeId(vo.getAccountTypeId()).setUseYn("Y"));
+				if(menuList.size()>0) {
+					hashOpsDataBase2.put(Constant.REDIS_MENU_CACHE,Integer.toString(0),menuList); //0: root관리자 companyId
+				}
+			}else if(vo.getAccountTypeId() == 2) {
+				for(CompanyVo companyVo : companyIdList) {
+					ArrayList<MenuVo> menuList = new ArrayList<MenuVo>();
+					menuList = menuDao.selectMenuListByAccountType((MenuVo)new MenuVo().setCompanyId(companyVo.getCompanyId()).setAccountTypeId(vo.getAccountTypeId()).setUseYn("Y"));
+					if(menuList.size()>0) {
+						hashOpsDataBase2.put(Constant.REDIS_MENU_CACHE,Integer.toString(companyVo.getCompanyId()),menuList);
+					}
+				}
 			}
 		}
 	}
@@ -263,6 +276,9 @@ public class MenuServiceImpl implements MenuService {
 			}
 		}
 		resultMap.put("accountTypeList", codeDao.selectAccountTypeList((AccountTypeVo) new AccountTypeVo().setLang(locale.toString()).setUseYn("Y")));
+		//권한관련 comapny select를 위해 추가 // 추후 주석 재정립 22.06.16
+		resultMap.put("companyIdList", companyDao.selectCompanyIdList(new CompanyVo().setUseYn("Y")));
+		
 		return resultMap;
 	}
 

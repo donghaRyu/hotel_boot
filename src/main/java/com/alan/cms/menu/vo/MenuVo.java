@@ -29,7 +29,7 @@ public class MenuVo extends PageVo {
 	private			int			accountLevel;
 	private 		int 		accountTypeId;
 	private			String 		lang;
-	private			int			companyTypeId;
+	private			int			companyId; //companyTypeId -> companyId 메뉴 권한 이유로 변경 22.06.16
 	private 		ArrayList<MenuVo>		orderIdList;
 	private 		ArrayList<String>		orderIdListSeq;
 
@@ -160,11 +160,11 @@ public class MenuVo extends PageVo {
 		this.lang = lang;
 		return this;
 	}
-	public int getCompanyTypeId() {
-		return companyTypeId;
+	public int getCompanyId() {
+		return companyId;
 	}
-	public MenuVo setCompanyTypeId(int companyTypeId) {
-		this.companyTypeId = companyTypeId;
+	public MenuVo setCompanyId(int companyId) {
+		this.companyId = companyId;
 		return this;
 	}
 

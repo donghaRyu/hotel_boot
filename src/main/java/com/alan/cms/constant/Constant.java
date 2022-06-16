@@ -138,6 +138,7 @@ public class Constant {
 	public static final String TOPIC_PING						= "TO008";
 	public static final String TOPIC_MANAGE						= "TO009";
 	public static final String TOPIC_FRONT						= "TO010";
+	public static final String TOPIC_SHOPPING					= "TO011";
 
 	public static final String SOCKET_ROOT_MANAGER						= "ROOT_MANAGER";
 	public static final String SOCKET_COMPANY_MANAGER					= "COMPANY_MANAGER";
@@ -188,7 +189,6 @@ public class Constant {
 
 	public static final int ACCOUNT_TYPE_SYSUSER = 1;
 	public static final int ACCOUNT_TYPE_COMPANY_USER = 2;
-	public static final int ACCOUNT_TYPE_HOSPITAL_USER = 3;
 
 	public static String serverUuid = "default";
 

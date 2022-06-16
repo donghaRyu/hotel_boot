@@ -146,12 +146,25 @@
 							<div class="form-row" id="accountTypeIdCheckBox">
 								<input type="hidden" name="accountTypeIdList" value="${data.menu.accountTypeIdList }">
 								<c:forEach var="accountType" items="${data.accountTypeList }">
-									<div class="col-md-2 mb-2">
-										<div class="custom-control custom-checkbox">
-											<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateAccountTypeIdList(); return false;" id="${accountType.accountTypeId }" ${fn:contains(data.menu.accountTypeIdList, accountType.accountTypeId) ? 'checked' : ''}>
-											<label class="custom-control-label" for="${accountType.accountTypeId }">${accountType.accountTypeName }</label>
-										</div>
-									</div>
+									<c:choose>
+										<c:when test="${accountType.accountTypeId == 2 }">
+											<div class="col-md-2 mb-2">
+												<div class="custom-control custom-checkbox">
+													<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:checkedCompanyUser(); return false;" id="${accountType.accountTypeId }" ${fn:contains(data.menu.accountTypeIdList, accountType.accountTypeId) ? 'checked' : ''}>
+													<label class="custom-control-label" for="${accountType.accountTypeId }">${accountType.accountTypeName }</label>
+												</div>
+											</div>
+										</c:when>
+										<c:otherwise>
+											<div class="col-md-2 mb-2">
+												<div class="custom-control custom-checkbox">
+													<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateAccountTypeIdList(); return false;" id="${accountType.accountTypeId }" ${fn:contains(data.menu.accountTypeIdList, accountType.accountTypeId) ? 'checked' : ''}>
+													<label class="custom-control-label" for="${accountType.accountTypeId }">${accountType.accountTypeName }</label>
+												</div>
+											</div>
+										</c:otherwise>
+									</c:choose>
+									
 								</c:forEach>
 							</div>
 				        	<div class="form-row">
@@ -188,6 +201,26 @@
 	</div>
 	<!-- /#wrapper -->
 	<%@include file="/WEB-INF/views/common/logoutModal.jsp"%>
+	<div class="modal fade" id="companyIdModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-sm" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><spring:message code="modal.select.company"/></h5>
+				</div>
+				<div class="modal-body" id="companyIdCheckBox">
+					<c:forEach var="companyIdList" items="${data.companyIdList }">
+						<div class="custom-control custom-checkbox">
+							<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateAccountTypeIdList(); return false;" id="${companyIdList.companyId }" ${fn:contains(data.menu.accountTypeIdList, companyIdList.companyId) ? 'checked' : ''}>
+							<label class="custom-control-label" for="${companyIdList.companyId }">${companyIdList.companyName }</label>
+						</div>
+					</c:forEach>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" onclick="javascript:hideCompanyListModal();"><spring:message code="common.btn.ok"/></button>
+				</div>
+			</div>
+		</div>
+	</div>
 </body>
 <script src="${resource_path }/lib/startbootstrap-sb-admin/js/sb-admin.min.js"></script>
 </html>
