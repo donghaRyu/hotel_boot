@@ -52,6 +52,7 @@
 				</div>
 				<form id="menuForm">
 					<input type="hidden" value="${data.menu.menuId }" name="menuId">
+					<input type="hidden" name="companyIdList" value="${data.menu.companyIdList }">
 					<div class="card mb-3 common-card">
 
 						<div class="card-body">
@@ -158,7 +159,7 @@
 										<c:otherwise>
 											<div class="col-md-2 mb-2">
 												<div class="custom-control custom-checkbox">
-													<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateAccountTypeIdList(); return false;" id="${accountType.accountTypeId }" ${fn:contains(data.menu.accountTypeIdList, accountType.accountTypeId) ? 'checked' : ''}>
+													<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateCheckList(); return false;" id="${accountType.accountTypeId }" ${fn:contains(data.menu.accountTypeIdList, accountType.accountTypeId) ? 'checked' : ''}>
 													<label class="custom-control-label" for="${accountType.accountTypeId }">${accountType.accountTypeName }</label>
 												</div>
 											</div>
@@ -210,7 +211,7 @@
 				<div class="modal-body" id="companyIdCheckBox">
 					<c:forEach var="companyIdList" items="${data.companyIdList }">
 						<div class="custom-control custom-checkbox">
-							<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateAccountTypeIdList(); return false;" id="${companyIdList.companyId }" ${fn:contains(data.menu.accountTypeIdList, companyIdList.companyId) ? 'checked' : ''}>
+							<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateCheckList(); return false;" id="${companyIdList.companyId }" ${fn:contains(data.menu.accountTypeIdList, companyIdList.companyId) ? 'checked' : ''}>
 							<label class="custom-control-label" for="${companyIdList.companyId }">${companyIdList.companyName }</label>
 						</div>
 					</c:forEach>

@@ -37,6 +37,7 @@
 			,MENU_ORDER_ID
 			,MENU_DEPT
 			,ACCOUNT_TYPE_ID_LIST
+			,COMPANY_ID_LIST
 			,REGISTER_DATE
 			,UPDATE_DATE
 			,USE_YN
@@ -60,6 +61,7 @@
 			,NAME_US
 			,NAME_CN
 			,ACCOUNT_TYPE_ID_LIST
+			,COMPANY_ID_LIST
 			,REGISTER_DATE
 			,UPDATE_DATE
 			,USE_YN
@@ -72,8 +74,8 @@
 		<if test="useYn != null and useYn != ''">
 		AND USE_YN = 'Y'
 		</if>
-		AND ACCOUNT_TYPE_ID_LIST LIKE CONCAT('%admin', CAST(#{accountTypeId} AS CHAR(1)), '%')
-		AND account_type_id_list LIKE CONCAT('%company',#{companyId},'%')
+		AND FIND_IN_SET(#{accountTypeId},ACCOUNT_TYPE_ID_LIST)
+		AND FIND_IN_SET(#{companyId},COMPANY_ID_LIST)
 		ORDER BY MENU_SORT ASC, GROUP_ID ASC, MENU_ORDER_ID ASC
 	</select>
 
@@ -117,6 +119,7 @@
 			,MENU_DEPT
 			,(@ROWNUM:=@ROWNUM +1) AS ROWNUM
 			,ACCOUNT_TYPE_ID_LIST
+			,COMPANY_ID_LIST
 		FROM MENU
 		,(SELECT @ROWNUM:=0) R
 		WHERE 1=1
@@ -170,6 +173,7 @@
 				,MENU_ORDER_ID
 				,MENU_DEPT
 				,ACCOUNT_TYPE_ID_LIST
+				,COMPANY_ID_LIST
 				,REGISTER_DATE
 				,USE_YN
 			FROM MENU
@@ -193,6 +197,7 @@
 				,T1.MENU_ORDER_ID
 				,T1.MENU_DEPT
 				,T1.ACCOUNT_TYPE_ID_LIST
+				,T1.COMPANY_ID_LIST
 				,T1.REGISTER_DATE
 				,T1.USE_YN
 			FROM MENU T1
@@ -231,6 +236,7 @@
 			,MENU_ORDER_ID
 			,MENU_DEPT
 			,ACCOUNT_TYPE_ID_LIST
+			,COMPANY_ID_LIST
 			,REGISTER_DATE
 			,USE_YN
 		FROM CTE
@@ -274,6 +280,7 @@
 			,MENU_ORDER_ID
 			,MENU_DEPT
 			,ACCOUNT_TYPE_ID_LIST
+			,COMPANY_ID_LIST
 			,REGISTER_DATE
 			,UPDATE_DATE
 			,USE_YN
@@ -310,6 +317,7 @@
 			,MENU_DEPT
 			</if>
 			,ACCOUNT_TYPE_ID_LIST
+			,COMPANY_ID_LIST
 			,REGISTER_DATE
 			,USE_YN
 		)
@@ -344,6 +352,7 @@
 			,#{menuDept}
 			</if>
 			,#{accountTypeIdList}
+			,#{companyIdList}
 			,NOW()
 			,#{useYn}
 		)
@@ -413,6 +422,9 @@
 		<if test="accountTypeIdList != null">
 		,ACCOUNT_TYPE_ID_LIST = REPLACE(#{accountTypeIdList},' ','')
 		</if>
+		<if test="companyIdList != null">
+		,COMPANY_ID_LIST = REPLACE(#{companyIdList},' ','')
+		</if>
 		<if test='useYn != null and useYn !=""'>
 		,USE_YN = #{useYn}
 		</if>
@@ -461,6 +473,9 @@
 			</if>
 			<if test="menuVo.accountTypeIdList != null">
 			,ACCOUNT_TYPE_ID_LIST = REPLACE(#{menuVo.accountTypeIdList},' ','')
+			</if>
+			<if test="companyIdList != null">
+			,COMPANY_ID_LIST = REPLACE(#{companyIdList},' ','')
 			</if>
 			<if test='menuVo.useYn != null and menuVo.useYn !=""'>
 			,USE_YN = #{menuVo.useYn}

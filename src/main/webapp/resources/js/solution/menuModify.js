@@ -119,32 +119,37 @@ function hideCompanyListModal(){
 }
 
 function checkedCompanyUser() {
+	//가맹점 회원 check 시
 	if($("div#accountTypeIdCheckBox input[id=2]:checkbox").is(":checked")){
 		openCompanyIdSelectModal();
 	}else{
-		updateAccountTypeIdList();
+		updateCheckList();
 	}
 }
 
-function updateAccountTypeIdList(){
-	var checkList = [];
+function updateCheckList(){
+	var accountTypeIdCheckList = [];
+	var companyIdCheckList = [];
 	$("div#accountTypeIdCheckBox input[type=checkbox]").each(function(){
 		if($(this).prop("checked")){
-			checkList.push("admin"+$(this).attr("id"));
+			accountTypeIdCheckList.push($(this).attr("id"));
 		}
 		
 	});
+	//가맹점 회원 check 시
 	if($("div#accountTypeIdCheckBox input[id=2]:checkbox").is(":checked")){
 		$("div#companyIdCheckBox input[type=checkbox]").each(function(){
 			if($(this).prop("checked")){
-				checkList.push("company"+$(this).attr("id"));
+				companyIdCheckList.push($(this).attr("id"));
 			}
 		});
 	}
+	//통합관리자 check 시 companyId default 값인 0을 넣어줌
 	if($("div#accountTypeIdCheckBox input[id=1]:checkbox").is(":checked")){
-		checkList.push("company0");	
+		companyIdCheckList.push("0");	
 	}
-	$("input[name=accountTypeIdList]").val(checkList.toString());
+	$("input[name=accountTypeIdList]").val(accountTypeIdCheckList.toString());
+	$("input[name=companyIdList]").val(companyIdCheckList.toString());
 }
 
 function modifyMenu(){
