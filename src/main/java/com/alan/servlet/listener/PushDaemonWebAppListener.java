@@ -157,8 +157,8 @@ public class PushDaemonWebAppListener implements ServletContextListener, Runnabl
      */
     public void contextInitialized (ServletContextEvent event) {
     	//의존객체 주입을 위한 앱컨텍스트의 의존성을 설정 해야한다.
-    	AutowireCapableBeanFactory autowireCapableBeanFactory = WebApplicationContextUtils.getRequiredWebApplicationContext(event.getServletContext()).getAutowireCapableBeanFactory();
-    	autowireCapableBeanFactory.autowireBean(this);
+//    	AutowireCapableBeanFactory autowireCapableBeanFactory = WebApplicationContextUtils.getRequiredWebApplicationContext(event.getServletContext()).getAutowireCapableBeanFactory();
+//    	autowireCapableBeanFactory.autowireBean(this);
         System.out.println ("== DaemonListener.contextInitialized has been called. ==");
         startDaemon();
     }
