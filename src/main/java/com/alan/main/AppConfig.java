@@ -15,17 +15,29 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.PropertySource;
+import org.springframework.core.env.Environment;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
+@PropertySource({"classpath:config/${spring.profiles.active}.file.properties"
+				,"classpath:config/${spring.profiles.active}.mariaDB.properties"
+				,"classpath:config/${spring.profiles.active}.redis.properties"
+				,"classpath:config/${spring.profiles.active}.resource.properties"
+				,"classpath:config/${spring.profiles.active}.websocket.properties"})
 @MapperScan(value= {"com.alan.cms.*.dao"})
-public class AppConfig {
+public class AppConfig implements WebMvcConfigurer {
 	
 	private static final Logger logger = LoggerFactory.getLogger(AppConfig.class);
 	
 	@Autowired
 	ApplicationContext applicationContext;
+	
+	@Autowired
+	Environment env;
 	
 	private static final String profiles = System.getProperty("spring.profiles.active");
 	
@@ -33,23 +45,13 @@ public class AppConfig {
 	@Primary
 	@ConfigurationProperties(prefix = "spring.datasource1")
 	public DataSource dataSource1() {
-		
 		//profiles에 따라 db 변경
-		if(profiles.equals("dev")) {
 			return DataSourceBuilder.create()
-									.url("jdbc:log4jdbc:mariadb://localhost:3306/hotel_solution?characterEncoding=UTF-8&allowMultiQueries=true")
-									.driverClassName("net.sf.log4jdbc.sql.jdbcapi.DriverSpy")
-									.username("root")
-									.password("alaneoqkr!@#")
+									.url(env.getProperty("alan.url"))
+									.driverClassName(env.getProperty("alan.driverClass"))
+									.username(env.getProperty("alan.username"))
+									.password(env.getProperty("alan.password"))
 									.build();
-		}else {
-			return DataSourceBuilder.create()
-									.url("jdbc:log4jdbc:mariadb://192.168.0.18:3306/hotel_solution?characterEncoding=UTF-8&allowMultiQueries=true")
-									.driverClassName("net.sf.log4jdbc.sql.jdbcapi.DriverSpy")
-									.username("root")
-									.password("alan")
-									.build();
-		}
 	}
 	
 	@Bean
@@ -75,5 +77,14 @@ public class AppConfig {
     @Bean
     public SqlSessionTemplate sqlSessionTemplate(SqlSessionFactory sqlSessionFactory) throws Exception {
         return new SqlSessionTemplate(sqlSessionFactory);
+    }
+    
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+    	//로컬일때에만 (테스트용)
+    	if(profiles.equals("local")) {
+	    	registry.addResourceHandler("/productImage/**")
+	                .addResourceLocations("file:///C:/product_images/");
+    	}
     }
 }

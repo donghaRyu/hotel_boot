@@ -404,24 +404,24 @@
 	</select>
 	<insert id="insertProduct" parameterType="productVo">
 		insert into product(
-			a.company_id
-			,a.category_id
-			,a.product_code
-			,a.product_name_default
-			,a.product_name_ko
-			,a.product_name_us
-			,a.product_name_cn
-			,a.product_name_jp
-			,a.product_detail_default
-			,a.product_detail_ko
-			,a.product_detail_us
-			,a.product_detail_cn
-			,a.product_detail_jp
-			,a.product_price
-			,a.product_sold_out_yn
-			,a.product_img
-			,a.use_yn
-			,a.register_date
+			company_id
+			,category_id
+			,product_code
+			,product_name_default
+			,product_name_ko
+			,product_name_us
+			,product_name_cn
+			,product_name_jp
+			,product_detail_default
+			,product_detail_ko
+			,product_detail_us
+			,product_detail_cn
+			,product_detail_jp
+			,product_price
+			,product_sold_out_yn
+			,product_img
+			,use_yn
+			,register_date
 		)values(
 			#{companyId}
 			,#{categoryId}

@@ -52,6 +52,11 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 <link href="${resource_path }/css/common/pagination.css?${resource_version}" rel="stylesheet" >
 <script src="${resource_path }/js/shopping/productModify.js?${resource_version}"></script>
 
+<%-- editor --%>
+<script src="${resource_path}/summernote/summernote-bs4.min.js" type="text/javascript" ></script>
+<script src="${resource_path}/summernote/plugin/hello/summernote-ext-hello.js" type="text/javascript" ></script>
+<script src="${resource_path}/summernote/plugin/specialchars/summernote-ext-specialchars.js" type="text/javascript" ></script>
+<link href="${resource_path}/summernote/summernote-bs4.min.css" rel="stylesheet">
 </head>
 <body id="page-top">
 	<!-- 헤더 공통 -->
@@ -95,71 +100,77 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 						<input type="hidden" name="productId" value="${data.product.productId }">
 						<div class="form-group">
 							<div class="form-row" id="roomPositionInfoWrap">
+							<c:if test="${accountTypeId == 1 }">
 								<div class="col-md-2 mb-2">
 									<label for="companyId"><spring:message code="roomModify.company"/></label>
 									<select class="form-control" name="companyId" id="companyId">
 										<option value="0"><spring:message code="roomModify.select.company"/></option>
-										<c:forEach var="companyIdList" items="${company.companyIdList }">
+										<c:forEach var="companyIdList" items="${list.companyIdList }">
 											<option ${data.product.companyId eq companyIdList.companyId ? 'selected':'' } value="${companyIdList.companyId }">${companyIdList.companyName }</option>
 										</c:forEach>
 									</select>
 								</div>
+							</c:if>
 								<div class="col-md-2 mb-2">
 									<label for="companyId"><spring:message code="roomModify.company"/></label>
 									<select class="form-control" name="categoryId" id="categoryId">
 										<option value="0">카테고리를 선택하세요</option>
-										<c:forEach var="categoryList" items="${category.categoryList }">
+										<c:forEach var="categoryList" items="${list.categoryList }">
 											<option ${data.product.categoryId eq categoryList.categoryId ? 'selected':'' } value="${categoryList.categoryId }">${categoryList.categoryName }</option>
 										</c:forEach>
 									</select>
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="productCode">상품 코드</label>
-									<input maxlength="20" name="productCode" id="productCode" type="text" class="form-control" value="${data.product.productCode }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<input maxlength="10" name="productCode" id="productCode" type="text" class="form-control" value="${data.product.productCode }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="productNameDefault">상품명 기본</label>
-									<input maxlength="20" name="productNameDefault" id="productNameDefault" type="text" class="form-control" value="${data.product.productNameDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<input maxlength="50" name="productNameDefault" id="productNameDefault" type="text" class="form-control" value="${data.product.productNameDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="productNameKo">상품명 한국어</label>
-									<input maxlength="20" name="productNameKo" id="productNameKo" type="text" class="form-control" value="${data.product.productNameKo }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<input maxlength="50" name="productNameKo" id="productNameKo" type="text" class="form-control" value="${data.product.productNameKo }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="productNameUs">상품명 영어</label>
-									<input maxlength="20" name="productNameUs" id="productNameUs" type="text" class="form-control" value="${data.product.productNameUs }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<input maxlength="50" name="productNameUs" id="productNameUs" type="text" class="form-control" value="${data.product.productNameUs }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="productNameCn">상품명 중국어</label>
-									<input maxlength="20" name="productNameCn" id="productNameCn" type="text" class="form-control" value="${data.product.productNameCn }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<input maxlength="50" name="productNameCn" id="productNameCn" type="text" class="form-control" value="${data.product.productNameCn }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="productNameJp">상품명 일본어</label>
-									<input maxlength="20" name="productNameJp" id="productNameJp" type="text" class="form-control" value="${data.product.productNameJp }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<input maxlength="50" name="productNameJp" id="productNameJp" type="text" class="form-control" value="${data.product.productNameJp }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
-									<label for="productDetailDefault">상품설명 기본</label>
-									<input maxlength="20" name="productDetailDefault" id="productDetailDefault" type="text" class="form-control" value="${data.product.productDetailDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="productDetailDefault">상품설명 기본</label><br>
+									<input type="button" id="buttonProductDetailDefault" value="클릭시 작성 가능"/>
 								</div>
 								<div class="col-md-2 mb-2">
-									<label for="productDetailKo">상품설명 한국어</label>
-									<input maxlength="20" name="productDetailKo" id="productDetailKo" type="text" class="form-control" value="${data.product.productDetailKo }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="productDetailKo">상품설명 한국어</label><br>
+									<input type="button" id="buttonProductDetailKo" value="클릭시 작성 가능"/>
 								</div>
 								<div class="col-md-2 mb-2">
-									<label for="productDetailUs">상품설명 영어</label>
-									<input maxlength="20" name="productDetailUs" id="productDetailUs" type="text" class="form-control" value="${data.product.productDetailUs }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="productDetailUs">상품설명 영어</label><br>
+									<input type="button" id="buttonProductDetailUs" value="클릭시 작성 가능"/>
 								</div>
 								<div class="col-md-2 mb-2">
-									<label for="productDetailCn">상품설명 중국어</label>
-									<input maxlength="20" name="productDetailCn" id="productDetailCn" type="text" class="form-control" value="${data.product.productDetailCn }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="productDetailCn">상품설명 중국어</label><br>
+									<input type="button" id="buttonProductDetailCn" value="클릭시 작성 가능"/>
 								</div>
 								<div class="col-md-2 mb-2">
-									<label for="productDetailJp">상품설명 일본어</label>
-									<input maxlength="20" name="productDetailJp" id="productDetailJp" type="text" class="form-control" value="${data.product.productDetailJp }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="productDetailJp">상품설명 일본어</label><br>
+									<input type="button" id="buttonProductDetailJp" value="클릭시 작성 가능"/>
+								</div>
+								<div class="col-md-2 mb-2">
+									<label for="productCode">상품 가격</label>
+									<input maxlength="10" name="productPrice" id="productPrice" type="text" class="form-control" value="${data.product.productPrice }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
 									<label for="useYn">상품 매진 여부</label>
-									<select class="form-control" name="soldOutYn" id="soldOutYn">
+									<select class="form-control" name="productSoldOutYn" id="productSoldOutYn">
 										<option ${data.product.productSoldOutYn eq 'N' ? 'selected':'' } value="N">판매 가능</option>
 										<option ${data.product.productSoldOutYn eq 'Y' ? 'selected':'' } value="Y">매진</option>
 									</select>
@@ -171,17 +182,31 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 										<option ${data.product.useYn eq 'N' ? 'selected':'' } value="N"><spring:message code="common.notUse"/></option>
 									</select>
 								</div>
-				
+								<div id="productDetailDefault" style="display:none;">
+									<textarea class="summernote" name="productDetailDefault" placeholder="제품 상세 설명을 입력하세요."></textarea>
+								</div>
+								<div id="productDetailKo" style="display:none;">
+									<textarea class="summernote" name="productDetailKo" placeholder="제품 상세 설명을 입력하세요."></textarea>
+								</div>
+								<div id="productDetailUs" style="display:none;">
+									<textarea class="summernote" name="productDetailUs" placeholder="Please enter a product description."></textarea>
+								</div>
+								<div id="productDetailCn" style="display:none;">
+									<textarea class="summernote" name="productDetailCn" placeholder="请输入产品描述。"></textarea>
+								</div>
+								<div id="productDetailJp" style="display:none;">
+									<textarea class="summernote" name="productDetailJp" placeholder="製品の説明を入力してください。"></textarea>
+								</div>
 							</div>
 						</div>
 				        <div class="form-row">
 							<div class="col-md-12 mb-12 center-block">
 								<c:choose>
 									<c:when test="${empty data.product }">
-										<button class="btn btn-primary" onclick="javascript:updateproduct(); return false;"><spring:message code="common.btn.add"/></button>
+										<button class="btn btn-primary" onclick="javascript:updateProduct(); return false;"><spring:message code="common.btn.add"/></button>
 									</c:when>
 									<c:otherwise>
-										<button class="btn btn-primary" onclick="javascript:updateproduct(); return false;"><spring:message code="common.btn.update"/></button>
+										<button class="btn btn-primary" onclick="javascript:updateProduct(); return false;"><spring:message code="common.btn.update"/></button>
 									</c:otherwise>
 								</c:choose>
 								<button class="btn btn-warning" onclick="javascript:moveToReutrnUrl(); return false;"><spring:message code="common.btn.cancel"/></button>
@@ -201,4 +226,91 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 	<%@include file="/WEB-INF/views/common/logoutModal.jsp"%>
 </body>
 <script src="${resource_path }/lib/startbootstrap-sb-admin/js/sb-admin.min.js"></script>
+<script>
+$(function(){
+	$('.summernote').summernote({
+		  toolbar: [
+			    // [groupName, [list of button]]
+			    ['fontname', ['fontname']],
+			    ['fontsize', ['fontsize']],
+			    ['style', ['bold', 'italic', 'underline','strikethrough', 'clear']],
+			    ['color', ['forecolor','color']],
+			    ['table', ['table']],
+			    ['para', ['ul', 'ol', 'paragraph']],
+			    ['height', ['height']],
+			    ['insert',['picture','link','video']],
+			    ['view', ['fullscreen', 'help']]
+			  ],
+			fontNames: ['Arial', 'Arial Black', 'Comic Sans MS', 'Courier New','맑은 고딕','궁서','굴림체','굴림','돋움체','바탕체'],
+			fontSizes: ['8','9','10','11','12','14','16','18','20','22','24','28','30','36','50','72'],
+			inheritPlaceholder: true,
+			height:300,
+			callbacks: {	//여기 부분이 이미지를 첨부하는 부분
+				onImageUpload : function(files) {
+					console.log("files : ",files);
+					uploadSummernoteImageFile(files[0],this);
+				},
+				onPaste: function (e) {
+					var clipboardData = e.originalEvent.clipboardData;
+					if (clipboardData && clipboardData.items && clipboardData.items.length) {
+						var item = clipboardData.items[0];
+						if (item.kind === 'file' && item.type.indexOf('image/') !== -1) {
+							e.preventDefault();
+						}
+					}
+				}
+			}
+	  });
+	$('#buttonProductDetailDefault').click(function(){
+		$("div[id^='productDetail']").hide();
+		$("textarea[name=productDetailDefault]").summernote('code','${data.product.productDetailDefault}');
+		$('div#productDetailDefault').show();
+	});
+	$('#buttonProductDetailKo').click(function(){
+		$("div[id^='productDetail']").hide();
+		$("textarea[name=productDetailKo]").summernote('code','${data.product.productDetailKo}');
+		$('div#productDetailKo').show();
+	});
+	$('#buttonProductDetailUs').click(function(){
+		$("div[id^='productDetail']").hide();
+		$("textarea[name=productDetailUs]").summernote('code','${data.product.productDetailUs}');
+		$('div#productDetailUs').show();
+	});
+	$('#buttonProductDetailCn').click(function(){
+		$("div[id^='productDetail']").hide();
+		$("textarea[name=productDetailCn]").summernote('code','${data.product.productDetailCn}');
+		$('div#productDetailCn').show();
+	});
+	$('#buttonProductDetailJp').click(function(){
+		$("div[id^='productDetail']").hide();
+		$("textarea[name=productDetailJp]").summernote('code','${data.product.productDetailJp}');
+		$('div#productDetailJp').show();
+	});
+});
+/**
+* 이미지 파일 업로드
+*/
+function uploadSummernoteImageFile(file, editor) {
+	data = new FormData();
+	data.append("file", file);
+	console.log(file);
+	$.ajax({
+		data : data,
+		type : "POST",
+		url : "/uploadSummernoteImageFile",
+		cache : false,
+		contentType : false,
+		processData : false,
+		success : function(data) {
+        	//항상 업로드된 파일의 url이 있어야 한다.
+        	console.log(data);
+			$(editor).summernote('insertImage', data.url);
+		},
+		error : function(error) {
+			console.log("ajax에러 : ");
+			console.log(error)
+		}
+	});
+}
+</script>
 </html>

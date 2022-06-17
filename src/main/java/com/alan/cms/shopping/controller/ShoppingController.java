@@ -275,12 +275,18 @@ public class ShoppingController {
 	  * @throws Exception
 	  */
 	@RequestMapping(value="/shopping/product", method = RequestMethod.GET)
-	public ModelAndView addProduct(HttpServletRequest req, ModelAndView mav, CategoryVo categoryVo, Locale locale) throws Exception{
+	public ModelAndView addProduct(HttpServletRequest req, ModelAndView mav, ProductVo productVo, Locale locale) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
-		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
-			mav.addObject("data",companyService.getCompanyIdList(locale));
+		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
+			mav.addObject("list",shoppingService.getCategoryList(productVo, locale));
 			mav.setViewName("/shopping/productModify");
-		}else {
+		}else if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+			productVo.setCompanyId(accountVo.getCompanyId());
+			mav.addObject("company",accountVo.getCompanyId());
+			mav.addObject("list",shoppingService.getProductCategoryInfoByCompanyId(productVo, locale));
+			mav.setViewName("/shopping/productModify");
+		}
+		else {
 			mav.setViewName("/error/404");
 		}
 		return mav;
@@ -301,8 +307,15 @@ public class ShoppingController {
 	@RequestMapping(value = "/shopping/product", method = RequestMethod.POST)
 	@ResponseBody
 	public HashMap<String,Object> addProductProc(HttpServletRequest req, @RequestBody ProductVo productVo, Locale locale) throws Exception {
-		
-		return shoppingService.insertProduct(productVo, locale);
+		AccountVo accountVo = (AccountVo)req.getAttribute("user");
+		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
+			return shoppingService.insertProduct(productVo, locale);
+		}else if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+			productVo.setCompanyId(accountVo.getCompanyId());
+			return shoppingService.insertProduct(productVo, locale);
+		}else {
+			return null;
+		}
 	}
 	
 	/**
@@ -322,9 +335,7 @@ public class ShoppingController {
 	public ModelAndView modifyProduct(HttpServletRequest req, ModelAndView mav, Locale locale, @PathVariable int productId) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		ProductVo productVo = new ProductVo();
-		CategoryVo categoryVo = new CategoryVo();
 		productVo.setProductId(productId);
-		categoryVo = (CategoryVo)productVo;
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			HashMap<String,Object> resultMap = shoppingService.getProduct(productVo, locale);
 			if(resultMap.get("result").equals(Constant.XHR_REQUEST_FAIL)) {
@@ -332,8 +343,7 @@ public class ShoppingController {
 				return mav;
 			}
 			mav.addObject("data", resultMap);
-			mav.addObject("company", companyService.getCompanyIdList(locale));
-			mav.addObject("category",shoppingService.getCategoryList(categoryVo, locale));
+			mav.addObject("list",shoppingService.getCategoryList(productVo, locale));
 			mav.setViewName("/shopping/productModify");
 		}else {
 			mav.setViewName("/error/404");
