@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.ImportResource;
 import org.springframework.context.annotation.PropertySource;
 
-@SpringBootApplication(exclude = JacksonAutoConfiguration.class)
+@SpringBootApplication
 @Configuration
 @EnableAutoConfiguration
 @ImportResource(value = {"classpath:spring/appServlet/servlet-context.xml",

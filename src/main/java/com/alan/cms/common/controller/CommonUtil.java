@@ -37,7 +37,6 @@ public class CommonUtil {
 	@ResponseBody
 	public String uploadSummernoteImageFile(@RequestParam("file") MultipartFile multipartFile) {
 		
-		logger.info("file에 대한 정보 : {}",multipartFile);
 		ObjectMapper mapper = new ObjectMapper();
 		ObjectNode jsonObject = mapper.createObjectNode();
 		String json = "";
@@ -50,7 +49,6 @@ public class CommonUtil {
 		File targetFile = new File(fileRoot + savedFileName);	
 		
 		try {
-			logger.info("json 생성 시작");
 			InputStream fileStream = multipartFile.getInputStream();
 			FileUtils.copyInputStreamToFile(fileStream, targetFile);	//파일 저장
 			if(profiles.equals("local")) {
@@ -61,11 +59,9 @@ public class CommonUtil {
 			jsonObject.put("responseCode", "success");
 			json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObject);
 		} catch (IOException e) {
-			logger.info("jsonObject 생성 실패");
 			FileUtils.deleteQuietly(targetFile);	//저장된 파일 삭제
-			logger.info("uploadSummernoteImageFile Error {}",e);
+			//e.printStackTrace();
 		}
-		logger.info("jsonObject 생성 완료 : {}",json);
 		return json;
 	}
 }
