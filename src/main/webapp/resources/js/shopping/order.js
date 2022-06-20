@@ -5,6 +5,33 @@ $(document).ready(function(){
 		$("input[name=pageRow]").val(e.target.value);
 		searchFormSubmit("frm");
 	});
+	
+	$("select[id^='receiptStatusSelect']").change(function(e){
+		console.log(e.target.value);
+		console.log(e.target.id.split('Select')[1]);
+		var param = {
+				"orderId" : e.target.id.split('Select')[1]
+				,"receiptStatus" : e.target.value
+			}
+
+			$.ajax({
+				type	: "PATCH",
+			  	url		: "/shopping/order",
+			  	data  : JSON.stringify(param),
+			  	contentType : "application/json; charset=UTF-8", //default "application/x-www-form-urlencoded; charset=UTF-8"
+			  	dataType	: "json",
+			  	success	: function(data, status, xhr){
+			  		defaultAlert(data.msg,null,function(){
+			  			location.reload();
+					},null);
+
+			  	},
+			  	error : function(e) {
+					alert("실패하였습니다.");
+					console.log(e);
+			}
+			});
+	});
 });
 
 /**
@@ -21,7 +48,7 @@ function setOrderSearchForm(){
 	$("input[name=roomName]").val($("#roomNameForm").val());
 	$("input[name=orderCode]").val($("#orderCodeForm").val());
 	$("input[name=orderStatus]").val($("#orderStatusForm").val());
-	$("input[name=receiptYn]").val($("#receiptYn").val());
+	$("input[name=receiptStatus]").val($("#receiptStatusFrom").val());
 	$("input[name=orderPerson]").val($("#orderPersonForm").val());
 	$("input[name=orderPhone]").val($("#orderPhoneForm").val());
 

@@ -99,13 +99,8 @@ public class ShoppingController {
 	public ModelAndView addCategory(HttpServletRequest req, ModelAndView mav, CategoryVo categoryVo, Locale locale) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
-			try {
-				mav.addObject("company",companyService.getCompanyIdList(locale));
-			} catch(InvocationTargetException e) {
-				e.getTargetException().printStackTrace();
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
+			mav.addObject("company",companyService.getCompanyIdList(locale));
+			mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 			mav.setViewName("/shopping/categoryModify");
 		}else {
 			mav.setViewName("/error/404");
@@ -160,6 +155,7 @@ public class ShoppingController {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		CategoryVo categoryVo = new CategoryVo();
 		categoryVo.setCategoryId(categoryId);
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			HashMap<String,Object> resultMap = shoppingService.getCategory(categoryVo, locale);
 			if(resultMap.get("result").equals(Constant.XHR_REQUEST_FAIL)) {
@@ -251,7 +247,8 @@ public class ShoppingController {
 	  */
 	@RequestMapping(value = "/shopping/products", method = RequestMethod.GET)
 	public ModelAndView products(HttpServletRequest req, ModelAndView mav, ProductVo productVo, Locale locale ) throws Exception{
-		AccountVo accountVo = (AccountVo)req.getAttribute("user");		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+		AccountVo accountVo = (AccountVo)req.getAttribute("user");
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			mav.addObject("data",shoppingService.getProductList(productVo, locale));
 			mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 			mav.setViewName("/shopping/product");
@@ -265,7 +262,7 @@ public class ShoppingController {
 	  * @Method Name : addProduct
 	  * @작성일 : 2022. 5. 26.
 	  * @author : 최승환
-	  * @변경이력 : 미구현
+	  * @변경이력 : 구현 완료
 	  * @Method 설명 : 상품 신규 등록 페이지
 	  * @param req
 	  * @param mav
@@ -277,6 +274,7 @@ public class ShoppingController {
 	@RequestMapping(value="/shopping/product", method = RequestMethod.GET)
 	public ModelAndView addProduct(HttpServletRequest req, ModelAndView mav, ProductVo productVo, Locale locale) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			mav.addObject("list",shoppingService.getCategoryList(productVo, locale));
 			mav.setViewName("/shopping/productModify");
@@ -296,7 +294,7 @@ public class ShoppingController {
 	  * @Method Name : addProductProc
 	  * @작성일 : 2022. 5. 26.
 	  * @author : 최승환
-	  * @변경이력 : 미구현
+	  * @변경이력 : 구현 완료
 	  * @Method 설명 : 상품 정보 신규 등록 프로세스
 	  * @param req
 	  * @param productVo
@@ -322,7 +320,7 @@ public class ShoppingController {
 	  * @Method Name : modifyProduct
 	  * @작성일 : 2022. 5. 26.
 	  * @author : 최승환
-	  * @변경이력 : 미구현
+	  * @변경이력 : 구현 완료
 	  * @Method 설명 : 상품 정보 수정 페이지
 	  * @param req
 	  * @param mav
@@ -336,6 +334,7 @@ public class ShoppingController {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		ProductVo productVo = new ProductVo();
 		productVo.setProductId(productId);
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			HashMap<String,Object> resultMap = shoppingService.getProduct(productVo, locale);
 			if(resultMap.get("result").equals(Constant.XHR_REQUEST_FAIL)) {
@@ -377,7 +376,7 @@ public class ShoppingController {
 	  * @Method Name : removeProductProc
 	  * @작성일 : 2022. 5. 26.
 	  * @author : 최승환
-	  * @변경이력 : 미구현
+	  * @변경이력 : 구현 완료
 	  * @Method 설명 : 상품 정보 삭제 프로세스
 	  * @param req
 	  * @param productVo
@@ -396,7 +395,7 @@ public class ShoppingController {
 	  * @Method Name : removeProductsProc
 	  * @작성일 : 2022. 5. 26.
 	  * @author : 최승환
-	  * @변경이력 : 미구현
+	  * @변경이력 : 구현 완료
 	  * @Method 설명 : 상품 정보 리스트 삭제 프로세스 (여러개 삭제)
 	  * @param req
 	  * @param productVo
@@ -415,7 +414,7 @@ public class ShoppingController {
 	 * @작성일 : 2022. 6. 09.
 	 * @author 최승환
 	 * @변경이력 : 구현 완료
-	 * @Method 설명 : 특정회사에 대한 카테고리 선택 정보를 가져온다.
+	 * @Method 설명 : 특정회사에 대한 카테고리 선택 정보를 조회 프로세스
 	 * @param req
 	 * @param locale
 	 * @param productVo
@@ -456,7 +455,8 @@ public class ShoppingController {
 	  */
 	@RequestMapping(value = "/shopping/orders", method = RequestMethod.GET)
 	public ModelAndView orders(HttpServletRequest req, ModelAndView mav, OrderVo orderVo, Locale locale ) throws Exception{
-		AccountVo accountVo = (AccountVo)req.getAttribute("user");		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+		AccountVo accountVo = (AccountVo)req.getAttribute("user");
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			mav.addObject("data",shoppingService.getOrderList(orderVo, locale));
 			mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 			mav.setViewName("/shopping/order");
@@ -484,6 +484,7 @@ public class ShoppingController {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		OrderDetailVo orderDetailVo = new OrderDetailVo();
 		orderDetailVo.setOrderId(orderId);
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER || accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			mav.addObject("data", shoppingService.getOrderDetail(orderDetailVo, locale));
 			mav.addObject("accountTypeId",accountVo.getAccountTypeId());
@@ -495,5 +496,12 @@ public class ShoppingController {
 			mav.addObject("returnUrl", req.getParameter("returnUrl"));
 		}
 		return mav;
+	}
+	
+	@RequestMapping(value="/shopping/order", method = RequestMethod.PATCH)
+	@ResponseBody
+	public HashMap<String,Object> updateOrderProc(HttpServletRequest req, @RequestBody OrderVo orderVo, Locale locale) throws Exception {
+		
+		return shoppingService.updateOrder(orderVo, locale);
 	}
 }

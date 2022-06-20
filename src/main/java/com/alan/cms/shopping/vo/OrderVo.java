@@ -13,7 +13,7 @@ public class OrderVo extends PageVo{
 	private String orderCode = "";
 	private String orderPerson = "";
 	private String orderPhone = "";
-	private String receiptYn = "";
+	private String receiptStatus = "";
 	public int getOrderId() {
 		return orderId;
 	}
@@ -74,19 +74,21 @@ public class OrderVo extends PageVo{
 	public void setOrderPhone(String orderPhone) {
 		this.orderPhone = orderPhone;
 	}
-	public String getReceiptYn() {
-		return receiptYn;
+	
+	public String getReceiptStatus() {
+		return receiptStatus;
 	}
-	public void setReceiptYn(String receiptYn) {
-		this.receiptYn = receiptYn;
+	public void setReceiptStatus(String receiptStatus) {
+		this.receiptStatus = receiptStatus;
 	}
 	@Override
 	public String toString() {
 		return "OrderVo [orderId=" + orderId + ", companyId=" + companyId + ", companyName=" + companyName + ", roomId="
 				+ roomId + ", roomName=" + roomName + ", orderTotalPrice=" + orderTotalPrice + ", orderStatus="
 				+ orderStatus + ", orderCode=" + orderCode + ", orderPerson=" + orderPerson + ", orderPhone="
-				+ orderPhone + ", receiptYn=" + receiptYn + "]";
+				+ orderPhone + ", receiptStatus=" + receiptStatus + "]";
 	}
+	
 	
 	
 	

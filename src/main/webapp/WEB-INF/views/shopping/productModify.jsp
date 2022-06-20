@@ -261,29 +261,33 @@ $(function(){
 				}
 			}
 	  });
+	$("textarea[name=productDetailDefault]").summernote('code','${data.product.productDetailDefault}');
+	$("textarea[name=productDetailKo]").summernote('code','${data.product.productDetailKo}');
+	$("textarea[name=productDetailUs]").summernote('code','${data.product.productDetailUs}');
+	$("textarea[name=productDetailCn]").summernote('code','${data.product.productDetailCn}');
+	$("textarea[name=productDetailJp]").summernote('code','${data.product.productDetailJp}');
+	/**
+	* 상세 내용 작성 버픈 클릭 시 이벤트
+	*/
 	$('#buttonProductDetailDefault').click(function(){
 		$("div[id^='productDetail']").hide();
-		$("textarea[name=productDetailDefault]").summernote('code','${data.product.productDetailDefault}');
 		$('div#productDetailDefault').show();
 	});
 	$('#buttonProductDetailKo').click(function(){
 		$("div[id^='productDetail']").hide();
-		$("textarea[name=productDetailKo]").summernote('code','${data.product.productDetailKo}');
 		$('div#productDetailKo').show();
 	});
 	$('#buttonProductDetailUs').click(function(){
 		$("div[id^='productDetail']").hide();
-		$("textarea[name=productDetailUs]").summernote('code','${data.product.productDetailUs}');
 		$('div#productDetailUs').show();
 	});
 	$('#buttonProductDetailCn').click(function(){
 		$("div[id^='productDetail']").hide();
-		$("textarea[name=productDetailCn]").summernote('code','${data.product.productDetailCn}');
+		
 		$('div#productDetailCn').show();
 	});
 	$('#buttonProductDetailJp').click(function(){
 		$("div[id^='productDetail']").hide();
-		$("textarea[name=productDetailJp]").summernote('code','${data.product.productDetailJp}');
 		$('div#productDetailJp').show();
 	});
 });

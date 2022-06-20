@@ -77,7 +77,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 							<input type="hidden" name="pageRow" value="${data.pageRow }">
 							<input type="hidden" name="startDate" value="${data.startDate }">
 							<input type="hidden" name="endDate" value="${data.endDate }">
-							<input type="hidden" name="receiptYn" value="${data.receiptYn }">
+							<input type="hidden" name="receiptStatus" value="${data.receiptStatus }">
 							<input type="hidden" name="orderStatus" value="${data.orderStatus }">
 							<input type="hidden" name="companyId" value="${data.companyId}">
 							<input type="hidden" name="roomName" value="${data.roomName }">
@@ -128,10 +128,10 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											</div>
 											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.getYn"/>:</label>
 											<div class="col-sm-2 search-form-cell">
-												<select class="form-control full-width" name="receiptYnForm" id="receiptYnForm">
+												<select class="form-control full-width" name="receiptStatusForm" id="receiptStatusForm">
 													<option	value=""><spring:message code="common.all"/></option>
-													<option ${data.receiptYn eq 'N' ? 'selected' : '' } value="N">미수령</option>
-													<option ${data.receiptYn eq 'Y' ? 'selected' : '' } value="Y">수령</option>
+													<option ${data.receiptStatus eq 'N' ? 'selected' : '' } value="N">미수령</option>
+													<option ${data.receiptStatus eq 'Y' ? 'selected' : '' } value="Y">수령</option>
 												</select>
 											</div>
 										</div>
@@ -218,7 +218,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 												<th class="excel-cell" keyParam="order_person" valueParam=<spring:message code="shopping.order.person"/>><spring:message code="shopping.order.person"/></th>
 												<th class="excel-cell" keyParam="order_phone" valueParam=<spring:message code="shopping.order.phone"/>><spring:message code="shopping.order.phone"/></th>
 												<th class="excel-cell" keyParam="order_status" valueParam=<spring:message code="shopping.order.status"/>><spring:message code="shopping.order.status"/></th>
-												<th class="excel-cell" keyParam="receipt_yn" valueParam=<spring:message code="shopping.order.get"/>><spring:message code="shopping.order.get"/></th>
+												<th class="excel-cell" keyParam="receipt_status" valueParam=<spring:message code="shopping.order.get"/>><spring:message code="shopping.order.get"/></th>
 												<th class="excel-cell" keyParam="register_date" valueParam=<spring:message code="common.registerDate"/>><spring:message code="common.registerDate"/></th>
 												<th></th>
 											</tr>
@@ -227,8 +227,8 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<c:choose>
 												<c:when test="${not empty data.orderList }">
 													<c:forEach var="order" items="${data.orderList }" varStatus="status">
-															<tr style="cursor:pointer;" onclick="javascript:moveToPageWithReturnUrl('/shopping/order/${order.orderId}');">
-																<td>${order.rownum }</td>
+															<tr>
+																<td style="cursor:pointer;" onclick="javascript:moveToPageWithReturnUrl('/shopping/order/${order.orderId}');">${order.rownum }</td>
 																<c:if test="${accountTypeId == 1 }">
 																	<td>${order.companyName }</td>
 																</c:if>
@@ -236,9 +236,31 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 																<td>${order.orderTotalPrice }</td>
 																<td>${order.orderPerson }</td>
 																<td>${order.orderPhone }</td>
-																<td>${order.orderStatus }
+																<td>
+																	<c:choose>
+																		<c:when test="${order.orderStatus eq '1' }">
+																		완료
+																		</c:when>
+																		<c:when test="${order.orderStatus eq '2' }">
+																		실패
+																		</c:when>
+																		<c:when test="${order.orderStatus eq '3' }">
+																		취소
+																		</c:when>
+																		<c:otherwise>
+																		진행중
+																		</c:otherwise>
+																	</c:choose>
 																</td>
-																<td>${order.receiptYn}</td>
+																<td>
+																	<select id="receiptStatusSelect${order.orderId}" name="receiptStatusSelect${order.orderId}" >
+																		<option ${order.receiptStatus eq '0' ? 'selected' : '' } value="0" style="color:#006760">프론트 미수령</option>
+																		<option ${order.receiptStatus eq '1' ? 'selected' : '' } value="1">프론트 수령</option>
+																		<option ${order.receiptStatus eq '2' ? 'selected' : '' } value="2" style="color:red">택배 미수령</option>
+																		<option ${order.receiptStatus eq '3' ? 'selected' : '' } value="3">택배 수령</option>
+																	</select>
+																</td>
+																
 																<td><fmt:formatDate value="${order.registerDate}" pattern="yyyy-MM-dd HH:mm:ss" /></td>
 															</tr>
 													</c:forEach>

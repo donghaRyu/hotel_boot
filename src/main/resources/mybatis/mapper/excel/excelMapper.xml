@@ -629,63 +629,10 @@
 			,a.company_id
 			,a.room_id
 			,a.order_total_price
-			,case a.order_status 
-				when '0' then <choose>
-								<when test='lang=="ko"'>
-									'실패'
-								</when>
-								<when test='lang=="us"'>
-									'failure'
-								</when>
-								<when test='lang=="cn"'>
-									'失败'
-								</when>
-								<when test='lang=="jp"'>
-									'失敗'
-								</when>
-								<otherwise>
-									'실패'
-								</otherwise>
-							  </choose>
-				when '1' then <choose>
-								<when test='lang=="ko"'>
-									'성공'
-								</when>
-								<when test='lang=="us"'>
-									'success'
-								</when>
-								<when test='lang=="cn"'>
-									'成功'
-								</when>
-								<when test='lang=="jp"'>
-									'成功'
-								</when>
-								<otherwise>
-									'성공'
-								</otherwise>
-							  </choose>
-				when '2' then <choose>
-								<when test='lang=="ko"'>
-									'취소'
-								</when>
-								<when test='lang=="us"'>
-									'cancle'
-								</when>
-								<when test='lang=="cn"'>
-									'取消'
-								</when>
-								<when test='lang=="jp"'>
-									'カンクル'
-								</when>
-								<otherwise>
-									'취소'
-								</otherwise>
-							  </choose>
-				else '오류' 
-			end as order_status
+			,a.order_status 
 			,a.order_person
 			,a.order_phone
-			,a.receipt_yn
+			,a.receipt_status
 			,a.register_date
 			,row_number() over(order by a.order_id asc) as rownum
 			,b.company_name
@@ -720,8 +667,8 @@
 		<if test='orderStatus != null and orderStatus != ""'>
 			and a.order_status = #{orderStatus}
 		</if>
-		<if test='receiptYn != null and receiptYn != ""'>
-			and a.receipt_yn = #{receiptYn}
+		<if test='receiptStatus != null and receiptStatus != ""'>
+			and a.receipt_status = #{receiptStatus}
 		</if>
 		order by rownum desc
 	</select>

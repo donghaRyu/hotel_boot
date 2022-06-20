@@ -545,7 +545,7 @@ public class ShoppingServiceImpl implements ShoppingService{
 		String endDate = "";
 		String useYn = "";
 		int companyId = 0;
-		String roomName="",orderCode="",orderStatus="",orderPerson="",orderPhone="",receiptYn = "";
+		String roomName="",orderCode="",orderStatus="",orderPerson="",orderPhone="",receiptStatus = "";
 		if(orderVo.getCurrPage() != 0) {
 			currPage = orderVo.getCurrPage();
 		}
@@ -581,8 +581,8 @@ public class ShoppingServiceImpl implements ShoppingService{
 		if(orderVo.getOrderPhone() != "") {
 			orderPhone = orderVo.getOrderPhone();
 		}
-		if(orderVo.getReceiptYn() != "") {
-			receiptYn = orderVo.getReceiptYn();
+		if(orderVo.getReceiptStatus() != "") {
+			receiptStatus = orderVo.getReceiptStatus();
 		}
 
 		int total = shoppingDao.selectOrderListCount(orderVo);
@@ -601,7 +601,7 @@ public class ShoppingServiceImpl implements ShoppingService{
 		resultMap.put("orderStatus", orderStatus);
 		resultMap.put("orderPerson", orderPerson);
 		resultMap.put("orderPhone", orderPhone);
-		resultMap.put("receiptYn", receiptYn);
+		resultMap.put("receiptStatus", receiptStatus);
 
 		resultMap.put("total",total);
 		resultMap.put("pagination",paging.getScript("frm",messageSource.getMessage("common.page.first", null, locale), messageSource.getMessage("common.page.prev", null, locale), messageSource.getMessage("common.page.next", null, locale), messageSource.getMessage("common.page.last", null, locale)));
@@ -640,6 +640,38 @@ public class ShoppingServiceImpl implements ShoppingService{
 		}else {
 			resultMap.put("orderDetailList", shoppingDao.selectOrderDetailList(orderDetailVo));
 		}
+		return resultMap;
+	}
+	
+	/**
+	  * @작성일 : 2022. 6. 20.
+	  * @author : 최승환
+	  * @변경이력 : 구현 완료
+	  * @Method 설명 : 주문정보 list 내에서 select box 변경시마다 해당 로직 호출 -> 향후 shoppingServiceImpl 내 try-catch문을 아래와 같이 변경해야함
+	  */
+	@Transactional(
+			propagation=Propagation.REQUIRED,
+			rollbackFor=Throwable.class)
+	@Override
+	public HashMap<String, Object> updateOrder(OrderVo orderVo, Locale locale) throws Exception {
+		HashMap<String,Object> resultMap = new HashMap<>();
+		int result = 0;
+		try {
+			result = shoppingDao.updateOrder(orderVo);
+			if(result<=0) {
+				resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+				resultMap.put("msg", messageSource.getMessage("common.update.fail", null, locale));
+			}
+			resultMap.put("result", Constant.XHR_REQUEST_SUCCESS);
+			resultMap.put("msg", messageSource.getMessage("common.update.success", null, locale));
+		} catch (Exception e) {
+			//단일 쿼리이므로 트랜잭션 롤백이 필요가 없다.
+			//TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
+			resultMap.put("msg", messageSource.getMessage("common.update.fail", null, locale));
+			return resultMap;
+		}
+		
 		return resultMap;
 	}
 }

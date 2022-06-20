@@ -132,9 +132,9 @@
 		left join company b
 			on a.company_id = b.company_id
 		where 1=1
-			and a.category_id = ${categoryId}
+			and a.category_id = #{categoryId}
 		<if test="companyId != null and companyId != 0">
-			and a.company_id = ${companyId}
+			and a.company_id = #{companyId}
 		</if>
 			
 	</select>
@@ -393,12 +393,12 @@
 		left join company b
 			on a.company_id = b.company_id
 		where 1=1
-			and a.product_id = ${productId}
+			and a.product_id = #{productId}
 		<if test="companyId != null and companyId != 0">
-			and a.company_id = ${companyId}
+			and a.company_id = #{companyId}
 		</if>
 		<if test='categoryId != null and categoryId != ""'>
-			and a.category_id = ${categoryId}
+			and a.category_id = #{categoryId}
 		</if>
 			
 	</select>
@@ -500,63 +500,10 @@
 			,a.company_id
 			,a.room_id
 			,a.order_total_price
-			,case a.order_status 
-				when '0' then <choose>
-								<when test='lang=="ko"'>
-									'실패'
-								</when>
-								<when test='lang=="us"'>
-									'failure'
-								</when>
-								<when test='lang=="cn"'>
-									'失败'
-								</when>
-								<when test='lang=="jp"'>
-									'失敗'
-								</when>
-								<otherwise>
-									'실패'
-								</otherwise>
-							  </choose>
-				when '1' then <choose>
-								<when test='lang=="ko"'>
-									'성공'
-								</when>
-								<when test='lang=="us"'>
-									'success'
-								</when>
-								<when test='lang=="cn"'>
-									'成功'
-								</when>
-								<when test='lang=="jp"'>
-									'成功'
-								</when>
-								<otherwise>
-									'성공'
-								</otherwise>
-							  </choose>
-				when '2' then <choose>
-								<when test='lang=="ko"'>
-									'취소'
-								</when>
-								<when test='lang=="us"'>
-									'cancle'
-								</when>
-								<when test='lang=="cn"'>
-									'取消'
-								</when>
-								<when test='lang=="jp"'>
-									'カンクル'
-								</when>
-								<otherwise>
-									'취소'
-								</otherwise>
-							  </choose>
-				else '오류' 
-			end as order_status
+			,a.order_status 
 			,a.order_person
 			,a.order_phone
-			,a.receipt_yn
+			,a.receipt_status
 			,a.register_date
 			,row_number() over(order by a.order_id asc) as rownum
 			,b.company_name
@@ -591,8 +538,8 @@
 		<if test='orderStatus != null and orderStatus != ""'>
 			and a.order_status = #{orderStatus}
 		</if>
-		<if test='receiptYn != null and receiptYn != ""'>
-			and a.receipt_yn = #{receiptYn}
+		<if test='receiptStatus != null and receiptStatus != ""'>
+			and a.receipt_status = #{receiptStatus}
 		</if>
 		order by rownum desc
 		limit #{start}, #{end}
@@ -609,7 +556,7 @@
 				,a.order_status
 				,a.order_person
 				,a.order_phone
-				,a.receipt_yn
+				,a.receipt_status
 				,a.register_date
 			from `order` a
 			where 1=1
@@ -640,8 +587,8 @@
 			<if test='orderStatus != null and orderStatus != ""'>
 				and a.order_status = #{orderStatus}
 			</if>
-			<if test='receiptYn != null and receiptYn != ""'>
-				and a.receipt_yn = #{receiptYn}
+			<if test='receiptStatus != null and receiptStatus != ""'>
+				and a.receipt_status = #{receiptStatus}
 			</if>
 		) as T
 		
@@ -676,7 +623,7 @@
 			left join product b
 				on a.product_id = b.product_id
 			where 1=1
-				and a.order_id = ${orderId}
+				and a.order_id = #{orderId}
 			order by rownum desc	
 	</select>
 	
@@ -692,7 +639,15 @@
 				,a.register_date
 			from order_detail a
 			where 1=1
-				and order_id = ${orderId}
+				and order_id = #{orderId}
 		) as T
 	</select>
+	<update id="updateOrder" parameterType="orderVo">
+		update 
+			`order`
+		set 
+			receipt_status = #{receiptStatus}
+		where 
+			order_id = #{orderId}
+	</update>
 </mapper>

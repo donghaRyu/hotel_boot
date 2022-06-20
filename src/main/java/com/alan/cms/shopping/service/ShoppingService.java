@@ -30,5 +30,6 @@ public interface ShoppingService {
 	
 	public HashMap<String, Object> getOrderList(OrderVo orderVo, Locale locale) throws Exception;
 	public HashMap<String, Object> getOrderDetail(OrderDetailVo orderDetailVo, Locale locale) throws Exception;
+	public HashMap<String, Object> updateOrder(OrderVo orderVo, Locale locale) throws Exception;
 	
 }

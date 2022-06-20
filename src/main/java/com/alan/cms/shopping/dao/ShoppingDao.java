@@ -32,4 +32,5 @@ public interface ShoppingDao {
 	public int selectOrderDetailListCount(OrderDetailVo orderDetailVo) throws SQLException;
 	public ArrayList<OrderVo> selectOrderList(OrderVo orderVo) throws SQLException;
 	public int selectOrderListCount(OrderVo orderVo) throws SQLException;
+	public int updateOrder(OrderVo orderVo) throws SQLException;
 }
