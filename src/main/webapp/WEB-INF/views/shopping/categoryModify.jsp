@@ -93,8 +93,11 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 				<div class="card mb-3 common-card">
 					<div class="card-body">
 						<input type="hidden" name="categoryId" value="${data.category.categoryId }">
+						<input type="hidden" name="companyId" value="${companyId }">
+						<input type="hidden" name="lang" value="${lang }">
 						<div class="form-group">
 							<div class="form-row" id="roomPositionInfoWrap">
+								<c:if test="${accountTypeId == 1 }">
 								<div class="col-md-2 mb-2">
 									<label for="companyId"><spring:message code="roomModify.company"/></label>
 									<select class="form-control" name="companyId" id="companyId">
@@ -104,11 +107,12 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 										</c:forEach>
 									</select>
 								</div>
+								</c:if>
 								<div class="col-md-2 mb-2">
 									<label for="roomName">카테고리 코드</label>
 									<input maxlength="20" name="categoryCode" id="categoryCode" type="text" class="form-control" value="${data.category.categoryCode }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
-								<div class="col-md-2 mb-2">
+								<div class="col-md-2 mb-2" style="display:none;">
 									<label for="roomName">카테고리 기본명</label>
 									<input maxlength="20" name="categoryNameDefault" id="categoryNameDefault" type="text" class="form-control" value="${data.category.categoryNameDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>

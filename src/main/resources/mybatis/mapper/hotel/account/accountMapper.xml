@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.account.dao.AccountDao">
+	<!-- 계정정보 로 관리자 회원 정보 가져오기 -->
+	<select id="selectAccountByAccount" parameterType="accountVo" resultType="accountVo" statementType="PREPARED">
+		SELECT
+		T1.ACCOUNT_ID
+		,T1.ACCOUNT
+		,T1.COMPANY_ID
+		,T1.ACCOUNT_TYPE_ID
+		,T1.ACCOUNT_PASSWORD
+		,T1.ACCOUNT_NAME
+		,T1.ACCOUNT_TEL
+		,T1.ACCOUNT_EMAIL
+		,T1.LOGIN_IP
+		,T1.LOGIN_DEVICE_TYPE
+		,T1.LOGIN_STATUS
+		,T1.ACCESS_TOKEN
+		,T1.SERVER_IP
+		,T1.REGISTER_DATE
+		,T1.UPDATE_DATE
+		,T1.USE_YN
+		FROM ACCOUNT T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		WHERE ACCOUNT = #{account}
+	</select>
+
+	<select id="selectAccountCountByAccount" parameterType="map" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM ACCOUNT
+		WHERE
+		1=1
+		AND ACCOUNT = #{account}
+		<if test='beforeAccount != null and beforeAccount != ""'>
+			AND ACCOUNT <![CDATA[<>]]> #{beforeAccount}
+		</if>
+	</select>
+
+	<!-- action_type 테이블에 1건의 데이터를 변경한다. action_type_code 데이터는 유니크 인덱스 컬럼이기때문에 변경 불가.-->
+	<!-- 필수 데이터 accountId, actionTypeCode-->
+	<update id="updateAccountLoginState" parameterType="accountVo" statementType="PREPARED">
+		UPDATE ACCOUNT
+		SET
+			LOGIN_IP = #{loginIp}
+			,LOGIN_DEVICE_TYPE = #{loginDeviceType}
+			,LOGIN_STATUS = #{loginStatus}
+			,ACCESS_TOKEN = #{accessToken}
+			,SERVER_IP = #{serverIp}
+		WHERE 1=1
+		AND ACCOUNT_ID = #{accountId}
+		<if test="companyId != null and companyId !=0">
+		AND COMPANY_ID = #{companyId}
+		</if>
+	</update>
+
+	<!-- leehs -->
+	<!-- 관리자 레벨별 관리 설정용 메뉴 전체 리스트 카운트 -->
+	<select id="selectAccountListCount" parameterType="accountVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM ACCOUNT
+		WHERE 1=1
+		<if test='accountTypeId != null and accountTypeId != 0'>
+			AND ACCOUNT_TYPE_ID = #{accountTypeId}
+		</if>
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+			AND ACCOUNT LIKE CONCAT('%', #{searchText}, '%')
+		</if>
+		<if test="companyId != null and companyId != 0">
+			AND COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<!-- 관리자 레벨별 관리 설정용 메뉴 전체 리스트 -->
+	<select id="selectAccountList" parameterType="accountVo" resultType="accountVo" statementType="PREPARED">
+		SELECT
+			T1.ACCOUNT_ID
+			,T1.COMPANY_ID
+			,T1.ACCOUNT
+			,T1.ACCOUNT_TYPE_ID
+			,T1.ACCOUNT_NAME
+			,T1.ACCOUNT_TEL
+			,T1.ACCOUNT_EMAIL
+			,IFNULL( T1.LOGIN_IP , '-') AS LOGIN_IP
+			,T1.LOGIN_DEVICE_TYPE
+			,T1.LOGIN_STATUS
+			,IFNULL( T1.ACCESS_TOKEN , '-') AS ACCESS_TOKEN
+			,IFNULL( T1.SERVER_IP , '-') AS SERVER_IP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.ACCESS_TOKEN
+			,T1.SERVER_IP
+			,T1.USE_YN
+			,IFNULL( T2.COMPANY_NAME , '-') AS COMPANY_NAME
+			,T3.ACCOUNT_TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T3.ACCOUNT_TYPE_NAME_KO as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T3.ACCOUNT_TYPE_NAME_US as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T3.ACCOUNT_TYPE_NAME_CN as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T3.ACCOUNT_TYPE_NAME_JP as ACCOUNT_TYPE_NAME
+				</when>
+				<otherwise>
+					,T3.ACCOUNT_TYPE_NAME_DEFAULT as ACCOUNT_TYPE_NAME
+				</otherwise>
+			</choose>
+			,T1.ROWNUM
+		FROM (
+			SELECT
+				ACCOUNT_ID
+				,COMPANY_ID
+				,ACCOUNT
+				,ACCOUNT_TYPE_ID
+				,ACCOUNT_NAME
+				,ACCOUNT_TEL
+				,ACCOUNT_EMAIL
+				,LOGIN_IP
+				,LOGIN_DEVICE_TYPE
+				,LOGIN_STATUS
+				,ACCESS_TOKEN
+				,SERVER_IP
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY REGISTER_DATE ASC) AS ROWNUM
+			FROM ACCOUNT
+			WHERE 1=1
+			<if test='accountTypeId != null and accountTypeId != 0'>
+				AND ACCOUNT_TYPE_ID = #{accountTypeId}
+			</if>
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND ACCOUNT LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='serverIp != null and serverIp !=""'>
+				AND SERVER_IP = #{serverIp}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T1
+		LEFT OUTER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+		LEFT OUTER JOIN ACCOUNT_TYPE T3 ON T1.ACCOUNT_TYPE_ID = T3.ACCOUNT_TYPE_ID
+	</select>
+
+
+	<!-- 계정ID 로 관리자 회원 정보 가져오기 -->
+	<select id="selectAccountById" parameterType="accountVo" resultType="accountVo" statementType="PREPARED">
+		SELECT
+			T1.ACCOUNT_ID
+			,T1.COMPANY_ID
+			,T1.ACCOUNT
+			,T1.ACCOUNT_TYPE_ID
+			,T1.COMPANY_ID
+			,T1.ACCOUNT_NAME
+			,T1.ACCOUNT_TEL
+			,T1.ACCOUNT_EMAIL
+			,T1.LOGIN_IP
+			,T1.LOGIN_DEVICE_TYPE
+			,T1.ACCESS_TOKEN
+			,T1.SERVER_IP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T3.ACCOUNT_TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T3.ACCOUNT_TYPE_NAME_KO as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T3.ACCOUNT_TYPE_NAME_US as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T3.ACCOUNT_TYPE_NAME_CN as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T3.ACCOUNT_TYPE_NAME_JP as ACCOUNT_TYPE_NAME
+				</when>
+				<otherwise>
+					,T3.ACCOUNT_TYPE_NAME_DEFAULT as ACCOUNT_TYPE_NAME
+				</otherwise>
+			</choose>
+		FROM ACCOUNT AS T1
+		LEFT OUTER JOIN ACCOUNT_TYPE T3 ON T1.ACCOUNT_TYPE_ID = T3.ACCOUNT_TYPE_ID
+		WHERE T1.ACCOUNT_ID = #{accountId}
+		<if test="companyId != null and companyId !=0">
+		AND T1.COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<!-- account 테이블에 1건의 데이터를 변경한다. -->
+	<!-- 필수 데이터 accountId -->
+	<update id="updateAccount" parameterType="accountVo" statementType="PREPARED">
+		UPDATE ACCOUNT
+		SET
+			UPDATE_DATE 	= NOW()
+			<if test='accountTypeId != null and accountTypeId !=0'>
+			,ACCOUNT_TYPE_ID = #{accountTypeId}
+			</if>
+			<if test='companyId != null and companyId !=0'>
+			,COMPANY_ID	= #{companyId}
+			</if>
+			,ACCOUNT_NAME = #{accountName}
+			,ACCOUNT_TEL = #{accountTel}
+			,ACCOUNT_EMAIL = #{accountEmail}
+			,ACCOUNT 	= #{account}
+			<if test='accountPassword != null and accountPassword !=""'>
+			,ACCOUNT_PASSWORD = #{accountPassword}
+			</if>
+			,USE_YN 			= #{useYn}
+		WHERE 1=1
+ 		AND ACCOUNT_ID = #{accountId}
+	</update>
+	<!-- account 테이블에 1건의 비밀번호를 변경한다. -->
+	<!-- 필수 데이터 accountId -->
+	<update id="updateAccountPassword" parameterType="accountVo" statementType="PREPARED">
+		UPDATE ACCOUNT
+		SET
+			ACCOUNT 	= #{account}
+			,ACCOUNT_NAME 		= #{accountName}
+			,ACCOUNT_TEL 		= #{accountTel}
+			,UPDATE_DATE 	= NOW()
+			,ACCOUNT_LEVEL 	= #{accountLevel}
+			,USE_YN 			= #{useYn}
+			,ACCOUNT_PASSWORD 	= #{accountPassword}
+		WHERE 1=1
+ 		AND ACCOUNT_ID = #{accountId}
+	</update>
+
+
+	<!-- account 테이블에 1건의 데이터를 추가한다. -->
+	<!-- 필수 데이터 account, accountPassword -->
+	<insert id="insertAccount" parameterType="accountVo" statementType="PREPARED">
+		INSERT INTO ACCOUNT(
+			ACCOUNT
+			<if test="companyId != null and companyId != 0">
+			,COMPANY_ID
+			</if>
+			,ACCOUNT_TYPE_ID
+			,ACCOUNT_NAME
+			,ACCOUNT_TEL
+			,ACCOUNT_EMAIL
+			,REGISTER_DATE
+			,USE_YN
+			,ACCOUNT_PASSWORD
+		)VALUES(
+			#{account}
+			<if test="companyId != null and companyId != 0">
+			,#{companyId}
+			</if>
+			,#{accountTypeId}
+			,#{accountName}
+			,#{accountTel}
+			,#{accountEmail}
+			,NOW()
+			,#{useYn}
+			,#{accountPassword}
+		)
+		<selectKey resultType="int" keyProperty="accountId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<!-- account 테이블의 1건의 데이터를 삭제한다. -->
+	<!-- 필수 데이터 accountId -->
+	<insert id="deleteAccount" parameterType="accountVo" statementType="PREPARED">
+		DELETE FROM ACCOUNT
+		WHERE 1=1
+ 		AND ACCOUNT_ID = #{accountId}
+	</insert>
+
+	<!-- 캐싱용 -->
+	<select id="selectAccountListAll" resultType="accountVo" statementType="PREPARED">
+		SELECT
+			ACCOUNT_ID
+			,ACCOUNT
+			,ACCOUNT_SESSION_ID
+			,COMPANY_ID
+			,ACCOUNT_TYPE_ID
+			,ACCOUNT_PASSWORD
+			,ACCOUNT_NAME
+			,ACCOUNT_TEL
+			,ACCOUNT_EMAIL
+			,LOGIN_IP
+			,LOGIN_DEVICE_TYPE
+			,LOGIN_STATUS
+			,ACCESS_TOKEN
+			,SERVER_IP
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM ACCOUNT
+		WHERE 1=1
+	</select>
+</mapper>

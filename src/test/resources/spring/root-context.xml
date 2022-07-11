@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:mybatis-spring="http://mybatis.org/schema/mybatis-spring"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:mybatis="http://mybatis.org/schema/mybatis-spring"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://mybatis.org/schema/mybatis-spring
+						http://mybatis.org/schema/mybatis-spring-1.2.xsd
+						http://www.springframework.org/schema/beans
+						http://www.springframework.org/schema/beans/spring-beans.xsd
+						http://www.springframework.org/schema/context
+						http://www.springframework.org/schema/context/spring-context-3.2.xsd
+						http://www.springframework.org/schema/tx
+						http://www.springframework.org/schema/tx/spring-tx.xsd
+						http://www.springframework.org/schema/util
+						http://www.springframework.org/schema/util/spring-util.xsd
+						http://www.springframework.org/schema/task
+						http://www.springframework.org/schema/task/spring-task.xsd
+						http://www.springframework.org/schema/aop
+						http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+	<context:annotation-config/>
+	<!-- @Transactional 애노테이션을 사용하기 위해 다음의 설정을 추가한다. -->
+	<tx:annotation-driven transaction-manager="transactionManager" proxy-target-class="true"/>
+
+	<!-- com.alan.cms 패키지 경로에서 @Controller 를 제외한 나머지 빈 객체를 메모리에 등록한다. -->
+	<context:component-scan base-package="com.alan">
+		<context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller" />
+	</context:component-scan>
+
+	<aop:aspectj-autoproxy/>
+	<!-- AOP 설정 -->
+	<bean id="authorizationAspect" class="com.alan.spring.aop.advices.AuthorizationAspect"/>
+	<bean id="checkRestRequestHeaderAspect" class="com.alan.spring.aop.advices.CheckRestRequestHeaderAspect"/>
+
+
+	<!-- redis, db 접속 설정 파일 xml 에서 로딩 -->
+	<bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+	    <property name="locations">
+	        <list>
+	            <!-- <value>classpath:config/#{systemProperties['spring.profiles.active']}.mariaDB.properties</value> -->
+	            <value>classpath:config/#{systemProperties['spring.profiles.active']}.redis.properties</value>
+	        </list>
+	    </property>
+	    <property name="ignoreUnresolvablePlaceholders" value="true"/>
+	</bean>
+	
+	
+	
+
+	<!-- 메세지 프로퍼티 설정 파일 -->
+<!-- 	<bean id="messageSource" class="org.springframework.context.support.ReloadableResourceBundleMessageSource">
+		<property name="basenames">
+			<list>
+				<value>classpath:lang/messages</value>
+				<value>classpath:lang/messages_cn</value>
+				<value>classpath:lang/messages_en</value>
+				<value>classpath:lang/messages_jp</value>
+				<value>classpath:lang/messages_ko</value>
+			</list>
+		</property>
+		<property name="defaultEncoding" value="UTF-8"></property>
+		<property name="cacheSeconds" value="10"/>
+	</bean> -->
+
+	<bean id="messageSource" class="org.springframework.context.support.ReloadableResourceBundleMessageSource">
+		<property name="basenames">
+			<list>
+				<value>/WEB-INF/messages/messages</value>
+				<value>/WEB-INF/messages/messages_cn</value>
+				<value>/WEB-INF/messages/messages_us</value>
+				<value>/WEB-INF/messages/messages_jp</value>
+				<value>/WEB-INF/messages/messages_ko</value>
+			</list>
+		</property>
+		<property name="defaultEncoding" value="UTF-8"></property>
+		<property name="cacheSeconds" value="10"/>
+		<property name="fileEncodings" value="UTF-8"/>
+	</bean>
+
+	<!-- @Transactional 에노 테이션을 사용하기위한 커넥션 객체를 지정한다. -->
+	<!-- <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+		<property name="dataSource" ref="dataSource01"/>
+	</bean> -->
+
+	<!-- 데이터 베이스 커넥션 객체 설정 정보 -->
+	<!-- <bean id="dataSource01" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		쿼리 로그 출력을 위한 bean properties수정 //config 폴더 확인
+		<property name="driverClassName" value="${alan.driverClass}" />
+		<property name="url" value="${alan.url}" />
+		<property name="username" value="${alan.username}" />
+		<property name="password" value="${alan.password}" />
+		<property name="initialSize" value="20" />
+		<property name="maxActive" value="30" />
+		<property name="maxWait" value="10000" />
+		<property name="maxIdle" value="30" />
+		<property name="minIdle" value="20" />
+		<property name="testOnBorrow" value="true" />
+		<property name="testOnReturn" value="true" />
+		<property name="validationQuery" value="select 1 from dual" />
+		<property name="testWhileIdle" value="true" />
+		<property name="timeBetweenEvictionRunsMillis" value="130000" />
+		<property name="minEvictableIdleTimeMillis" value="120000" />
+		<property name="numTestsPerEvictionRun" value="20" />
+		<property name="removeAbandonedTimeout" value="30" />
+		<property name="removeAbandoned" value="true" />
+		<property name="logAbandoned" value="false" />
+		<property name="defaultAutoCommit" value="false"/>
+	</bean> -->
+	
+	
+
+
+	<!-- 스프링 sql세션 팩토리 사용시(배포용: xml 설정 시 서버 재시작 해야함) -->
+	<!-- <bean id="sqlSessionFactoryDataSource01" class="org.mybatis.spring.SqlSessionFactoryBean">
+		<property name="dataSource" ref="dataSource01" />
+		<property name="configLocation" value="classpath:mariaDB/mybatis-config-datasource01.xml"></property>
+		<property name="mapperLocations" value="classpath*:mariaDB/**/*Mapper.xml" />
+	</bean> -->
+
+	<!-- xml 업로드시 자동 적용(개발용 : xml 파일 설정 시 재동 재기동) -->
+	<!-- <bean id="sqlSessionFactoryDataSource01" class="com.alan.util.RefreshableSqlSessionFactoryBean">
+		<property name="dataSource" ref="dataSource01" />
+		<property name="configLocation" value="classpath:mybatis/mybatis-config-datasource01.xml"></property>
+		<property name="mapperLocations" value="classpath*:mybatis/**/*Mapper.xml" />
+		<property name="interval" value="1000"></property>
+	</bean>
+
+	<mybatis:scan base-package="com.alan" factory-ref="sqlSessionFactoryDataSource01"/>
+
+	<bean id="sqlSessionDataSource01" class="org.mybatis.spring.SqlSessionTemplate">
+		<constructor-arg ref="sqlSessionFactoryDataSource01" />
+	</bean> -->
+
+	<bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig" />
+
+	<bean id="jedisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="usePool" value="${alan.redis.usePool}" />
+		<property name="hostName" value="${alan.redis.hostName}" />
+		<property name="port" value="${alan.redis.port}" />
+		<property name="poolConfig" ref="jedisPoolConfig" />
+		<property name="password" value="${alan.redis.password}" />
+		<property name="database" value="0"/>
+	</bean>
+
+	<bean id="jedisConnectionFactoryDataBase0" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="usePool" value="${alan.redis.usePool}" />
+		<property name="hostName" value="${alan.redis.hostName}" />
+		<property name="port" value="${alan.redis.port}" />
+		<property name="poolConfig" ref="jedisPoolConfig" />
+		<property name="password" value="${alan.redis.password}" />
+		<property name="database" value="0"/>
+	</bean>
+
+	<bean id="jedisConnectionFactoryDataBase1" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="usePool" value="${alan.redis.usePool}" />
+		<property name="hostName" value="${alan.redis.hostName}" />
+		<property name="port" value="${alan.redis.port}" />
+		<property name="poolConfig" ref="jedisPoolConfig" />
+		<property name="password" value="${alan.redis.password}" />
+		<property name="database" value="1"/>
+	</bean>
+
+	<bean id="jedisConnectionFactoryDataBase2" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="usePool" value="${alan.redis.usePool}" />
+		<property name="hostName" value="${alan.redis.hostName}" />
+		<property name="port" value="${alan.redis.port}" />
+		<property name="poolConfig" ref="jedisPoolConfig" />
+		<property name="password" value="${alan.redis.password}" />
+		<property name="database" value="2"/>
+	</bean>
+
+	<bean id="jedisConnectionFactoryDataBase3" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="usePool" value="${alan.redis.usePool}" />
+		<property name="hostName" value="${alan.redis.hostName}" />
+		<property name="port" value="${alan.redis.port}" />
+		<property name="poolConfig" ref="jedisPoolConfig" />
+		<property name="password" value="${alan.redis.password}" />
+		<property name="database" value="3"/>
+	</bean>
+
+	<bean id="redisTemplate" class="org.springframework.data.redis.core.RedisTemplate">
+	    <property name="connectionFactory" ref="jedisConnectionFactory" />
+	    <!-- 키는 스트링으로 고정 -->
+	    <property name="keySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="valueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+		<!-- 키는 스트링으로 고정 -->
+		<property name="hashKeySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="hashValueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="redisTemplateDataBase0" class="org.springframework.data.redis.core.RedisTemplate">
+	    <property name="connectionFactory" ref="jedisConnectionFactoryDataBase0" />
+	    <!-- 키는 스트링으로 고정 -->
+	    <property name="keySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="valueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+		<!-- 키는 스트링으로 고정 -->
+		<property name="hashKeySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="hashValueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="redisTemplateDataBase1" class="org.springframework.data.redis.core.RedisTemplate">
+	    <property name="connectionFactory" ref="jedisConnectionFactoryDataBase1" />
+	    <!-- 키는 스트링으로 고정 -->
+		<property name="keySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="valueSerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer">
+			</bean>
+		</property>
+		<!-- 키는 스트링으로 고정 -->
+		<property name="hashKeySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="hashValueSerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer">
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="redisTemplateDataBase2" class="org.springframework.data.redis.core.RedisTemplate">
+	    <property name="connectionFactory" ref="jedisConnectionFactoryDataBase2" />
+	    <!-- 키는 스트링으로 고정 -->
+	    <property name="keySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="valueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+		<!-- 키는 스트링으로 고정 -->
+		<property name="hashKeySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="hashValueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="redisTemplateDataBase3" class="org.springframework.data.redis.core.RedisTemplate">
+	    <property name="connectionFactory" ref="jedisConnectionFactoryDataBase3" />
+	    <!-- 키는 스트링으로 고정 -->
+	    <property name="keySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="valueSerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer">
+			</bean>
+		</property>
+		<!-- 키는 스트링으로 고정 -->
+		<property name="hashKeySerializer">
+			<bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<!-- 값은 json 자동 변환 설정 지원  -->
+		<property name="hashValueSerializer">
+			<bean class="org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer">
+				<constructor-arg value="java.lang.Object" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="messageListener" class="org.springframework.data.redis.listener.adapter.MessageListenerAdapter">
+		<constructor-arg>
+  			<bean class="com.alan.util.RedisMessageListener"/>
+		</constructor-arg>
+	</bean>
+
+	<bean id="redisContainer" class="org.springframework.data.redis.listener.RedisMessageListenerContainer">
+		<property name="connectionFactory" ref="jedisConnectionFactory"/>
+		<property name="messageListeners">
+		<map>
+			<entry key-ref="messageListener">
+				 <bean class="org.springframework.data.redis.listener.PatternTopic">
+				 	<constructor-arg value="__keyevent@0__:expired" />
+				 </bean>
+			</entry>
+		</map>
+		</property>
+	</bean>
+</beans>

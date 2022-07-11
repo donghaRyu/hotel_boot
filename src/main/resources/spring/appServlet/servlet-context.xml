@@ -35,11 +35,11 @@
 	<util:properties id="resourceinfo" location="classpath:/config/#{systemProperties['spring.profiles.active']}.resource.properties"/>
 	<util:properties id="fileinfo" location="classpath:/config/#{systemProperties['spring.profiles.active']}.file.properties"/>
 	<!-- view 리졸버 설정 컨트롤러에서 view Page 이동시 view 페이지 시작 경로 -->
-	<beans:bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+	<!-- <beans:bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
 		<beans:property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
 		<beans:property name="prefix" value="/WEB-INF/views" />
 		<beans:property name="suffix" value=".jsp" />
-	</beans:bean>
+	</beans:bean> -->
 
 	<!-- 웹소켓 요청 -->
 	<!-- 핸들러 등록 -->

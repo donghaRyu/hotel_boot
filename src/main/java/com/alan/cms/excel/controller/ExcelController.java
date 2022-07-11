@@ -26,6 +26,7 @@ import com.alan.cms.iot.vo.IotGroupVo;
 import com.alan.cms.iot.vo.IotReceiverVo;
 import com.alan.cms.room.service.RoomServiceImpl;
 import com.alan.cms.room.vo.RoomVo;
+import com.alan.spring.aop.annotations.CheckUser;
 
 @Controller
 public class ExcelController {
@@ -66,6 +67,7 @@ public class ExcelController {
 	 */
 	@Description(value = "엑셀 데이터 다운 로드(공통) Ver2")
 	@RequestMapping(value = "/excel/excelDownloadVer2")
+	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public void excelDownProcVer2(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		excelService.downloadExcelFileData(req,response,locale);
 	}

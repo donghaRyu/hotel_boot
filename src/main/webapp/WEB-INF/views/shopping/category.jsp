@@ -47,7 +47,6 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 <link href="${resource_path }/lib/startbootstrap-sb-admin/vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">
 <link href="${resource_path }/css/common/pagination.css?${resource_version}" rel="stylesheet" >
 <link href="${resource_path }/css/room/roomTms.css?${resource_version}" rel="stylesheet" >
-<script src="${resource_path }/js/shopping/kakao.js?${resource_version}"></script>
 <script src="${resource_path }/js/shopping/category.js?${resource_version}"></script>
 <link href="${resource_path }/css/common/excelTms.css?${resource_version}" rel="stylesheet" >
 <script src="${resource_path }/js/common/excelVer2.js?${resource_version}"></script>

@@ -9,7 +9,7 @@ import com.alan.cms.iot.vo.IotControllerVo;
 import com.alan.cms.iot.vo.IotGroupVo;
 import com.alan.cms.iot.vo.IotReceiverVo;
 import com.alan.cms.room.vo.RoomVo;
-import com.alan.cms.shopping.vo.ProductVo;
+import com.alan.mall.shopping.vo.ProductVo;
 
 public interface ExcelDao {
 	public abstract int insertRoomList(ArrayList<RoomVo> roomVoList) throws SQLException;

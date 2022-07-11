@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.mall.shopping.dao.ShoppingDao">
+	<!-- 카테고리 리스트 -->
+	<select id="selectCategoryList" parameterType="categoryVo" resultType="categoryVo">
+		select a.category_id
+			,a.company_id
+			,a.category_code
+			<choose>
+				<when test='lang == "ko"'>
+				,a.category_name_ko as category_name
+				</when>
+				<when test='lang == "us"'>
+				,a.category_name_us	as category_name
+				</when>
+				<when test='lang == "cn"'>
+				,a.category_name_cn	as category_name
+				</when>
+				<when test='lang == "jp"'>
+				,a.category_name_jp	as category_name
+				</when>
+				<otherwise>
+				,a.category_name_default as category_name
+				</otherwise>
+			</choose>
+			,a.use_yn
+			,a.register_date
+			,row_number() over(order by a.category_id asc) as rownum
+			,b.company_name
+		from category a
+		left join company b
+			on a.company_id = b.company_id
+		where 1=1
+		<if test='startDate != null and startDate != ""'>
+			and a.register_date <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			and a.register_date <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			and a.use_yn = #{useYn}
+		</if>
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='categoryName != null and categoryName != ""'>
+			<choose>
+				<when test='lang == "ko"'>
+				and a.category_name_ko like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "us"'>
+				and a.category_name_us like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "cn"'>
+				and a.category_name_cn like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "jp"'>
+				and a.category_name_jp like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<otherwise>
+				and a.category_name_default like CONCAT('%', #{categoryName}, '%')
+				</otherwise>
+			</choose>
+		</if>
+		order by rownum desc
+		<if test='start != null and start != "" and end != null and end != ""'>
+		limit #{start}, #{end}
+		</if>
+	</select>
+	
+	<!-- 카테고리 total count -->
+	<select id="selectCategoryListCount" parameterType="categoryVo" resultType="int">
+		select count(*)
+		from (
+			select
+				a.category_id
+				,a.company_id
+				,a.category_code
+				,a.category_name_default
+				,a.category_name_ko
+				,a.category_name_us
+				,a.category_name_cn
+				,a.category_name_jp
+				,a.use_yn
+				,a.register_date
+			from category a
+			where 1=1
+			<if test='startDate != null and startDate != ""'>
+				and a.register_date <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				and a.register_date <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				and a.company_id = #{companyId}
+			</if>
+			<if test='categoryName != null and categoryName != ""'>
+			<choose>
+				<when test='lang == "ko"'>
+				and a.category_name_ko like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "us"'>
+				and a.category_name_us like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "cn"'>
+				and a.category_name_cn like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<when test='lang == "jp"'>
+				and a.category_name_jp like CONCAT('%', #{categoryName}, '%')
+				</when>
+				<otherwise>
+				and a.category_name_default like CONCAT('%', #{categoryName}, '%')
+				</otherwise>
+			</choose>
+		</if>
+		) as T
+	</select>
+	
+	<!-- 카테고리 단건 조회 -->
+	<select id="selectCategory" parameterType="categoryVo" resultType="categoryVo">
+		select a.category_id
+			,a.company_id
+			,a.category_code
+			,a.category_name_default
+			,a.category_name_ko
+			,a.category_name_us
+			,a.category_name_cn
+			,a.category_name_jp
+			,a.use_yn
+			,a.register_date
+		from category a
+		left join company b
+			on a.company_id = b.company_id
+		where 1=1
+			and a.category_id = #{categoryId}
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+			
+	</select>
+	
+	<select id="selectCategoryIdListByCompanyId" parameterType="categoryVo" resultType="categoryVo">
+		select a.category_id
+			,a.category_name_default
+			,a.category_name_ko
+			,a.category_name_us
+			,a.category_name_cn
+			,a.category_name_jp
+		from category a
+		where 1=1
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+	</select>
+	
+	<!-- 카테고리 insert / 추후 여러개 insert 방식으로 변환 필요 excelMapper -->
+	<insert id="insertCategory" parameterType="categoryVo">
+		insert into category(
+			company_id
+			,category_code
+			,category_name_default
+			,category_name_ko
+			,category_name_us
+			,category_name_cn
+			,category_name_jp
+			,use_yn
+			,register_date
+		)values(
+			#{companyId}
+			,#{categoryCode}
+			,#{categoryNameDefault}
+			,#{categoryNameKo}
+			,#{categoryNameUs}
+			,#{categoryNameCn}
+			,#{categoryNameJp}
+			,#{useYn}
+			,now()
+		)
+	</insert>
+	
+	<update id="updateCategory" parameterType="categoryVo">
+		update category
+		set
+		update_date = NOW()
+		<if test='companyId != null and companyId != 0'>
+		,company_id = #{companyId}
+		</if>
+		<if test='categoryCode != null and categoryCode != ""'>
+		,category_code = #{categoryCode}
+		</if>
+		<if test='categoryNameDefault != null and categoryNameDefault != ""'>
+		,category_name_default = #{categoryNameDefault}
+		</if>
+		<if test='categoryNameKo != null and categoryNameKo != ""'>
+		,category_name_ko = #{categoryNameKo}
+		</if>
+		<if test='categoryNameUs != null and categoryNameUs != ""'>
+		,category_name_us = #{categoryNameUs}
+		</if>
+		<if test='categoryNameCn != null and categoryNameCn != ""'>
+		,category_name_cn = #{categoryNameCn}
+		</if>
+		<if test='categoryNameJp != null and categoryNameJp != ""'>
+		,category_name_jp = #{categoryNameJp}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		,use_yn = #{useYn}
+		</if>
+		WHERE 
+			category_id = #{categoryId}
+	</update>
+
+	<!-- 카테고리 단건 삭제 -->
+	<delete id="deleteCategory" parameterType="categoryVo">
+		delete
+		from category
+		WHERE 
+			category_id = #{categoryId}
+	</delete>
+
+	<!-- 카테고리 여러건 삭제 -->
+	<delete id="deleteCategoryList" parameterType="list">
+	    delete
+	    from category
+	    WHERE
+	    <foreach open="(" close=")" collection="list" item="categoryVo" separator="OR" index="index">
+			(category_id = #{categoryId})
+	    </foreach>
+	</delete>
+	
+	<select id="selectProductList" parameterType="productVo" resultType="productVo">
+		select a.product_id
+			,a.company_id
+			,a.category_id
+			,a.product_code
+			<choose>
+				<when test='lang == "ko"'>
+				,a.product_name_ko as product_name
+				,c.category_name_ko as category_name
+				</when>
+				<when test='lang == "us"'>
+				,a.product_name_us as product_name
+				,c.category_name_us as category_name
+				</when>
+				<when test='lang == "cn"'>
+				,a.product_name_cn as product_name
+				,c.category_name_cn as category_name
+				</when>
+				<when test='lang == "jp"'>
+				,a.product_name_jp as product_name
+				,c.category_name_jp as category_name
+				</when>
+				<otherwise>
+				,a.product_name_default as product_name
+				,c.category_name_default as category_name
+				</otherwise>
+			</choose>
+			,a.product_price
+			,a.product_sold_out_yn
+			,a.product_img
+			,a.use_yn
+			,a.register_date
+			,row_number() over(order by a.product_id asc) as rownum
+			,b.company_name
+		from product a
+		left join company b
+			on a.company_id = b.company_id
+		left join category c
+			on a.category_id = c.category_id
+		where 1=1
+		<if test='startDate != null and startDate != ""'>
+			and a.register_date <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			and a.register_date <![CDATA[<]]> #{endDate}
+		</if>
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			and a.use_yn = #{useYn}
+		</if>
+		<if test='categoryId != null and categoryId !=0'>
+			and a.category_id = #{categoryId}
+		</if>
+		<if test='productSoldOutYn != null and productSoldOutYn != ""'>
+			and a.product_sold_out_yn = #{productSoldOutYn}
+		</if>
+		<if test='productName != null and productName != ""'>
+			<choose>
+				<when test='lang == "ko"'>
+				and a.product_name_ko like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "us"'>
+				and a.product_name_us like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "cn"'>
+				and a.product_name_cn like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "jp"'>
+				and a.product_name_jp like CONCAT('%', #{productName}, '%')
+				</when>
+				<otherwise>
+				and a.product_name_default like CONCAT('%', #{productName}, '%')
+				</otherwise>
+			</choose>
+		</if>
+		order by rownum desc
+		<if test='start != null and start != "" and end != null and end != ""'>
+		limit #{start}, #{end}
+		</if>
+	</select>
+	
+	<select id="selectProductListCount" parameterType="productVo" resultType="int">
+		select count(*)
+		from (
+			select	a.product_id
+				,a.company_id
+				,a.category_id
+				,a.product_code
+				,a.product_name_default
+				,a.product_name_ko
+				,a.product_name_us
+				,a.product_name_cn
+				,a.product_name_jp
+				,a.product_price
+				,a.product_sold_out_yn
+				,a.product_img
+				,a.use_yn
+				,a.register_date
+			from product a
+			where 1=1
+			<if test='startDate != null and startDate != ""'>
+				and a.register_date <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				and a.register_date <![CDATA[<]]> #{endDate}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				and a.company_id = #{companyId}
+			</if>
+			<if test='categoryId != null and categoryId !=""'>
+				and a.category_id = #{categoryId}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+			and a.use_yn = #{useYn}
+			</if>
+			<if test='productSoldOutYn != null and productSoldOutYn != ""'>
+			and a.product_sold_out_yn = #{productSoldOutYn}
+			</if>
+			<if test='productName != null and productName != ""'>
+			<choose>
+				<when test='lang == "ko"'>
+				and a.product_name_ko like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "us"'>
+				and a.product_name_us like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "cn"'>
+				and a.product_name_cn like CONCAT('%', #{productName}, '%')
+				</when>
+				<when test='lang == "jp"'>
+				and a.product_name_jp like CONCAT('%', #{productName}, '%')
+				</when>
+				<otherwise>
+				and a.product_name_default like CONCAT('%', #{productName}, '%')
+				</otherwise>
+			</choose>
+		</if>
+		) as T
+	</select>
+	<select id="selectProduct" parameterType="productVo" resultType="productVo">
+		select a.product_id
+			,a.company_id
+			,a.category_id
+			,a.product_code
+			,a.product_name_default
+			,a.product_name_ko
+			,a.product_name_us
+			,a.product_name_cn
+			,a.product_name_jp
+			,a.product_detail_default
+			,a.product_detail_ko
+			,a.product_detail_us
+			,a.product_detail_cn
+			,a.product_detail_jp
+			,a.product_price
+			,a.product_sold_out_yn
+			,a.product_img
+			,a.use_yn
+			,a.register_date
+		from product a
+		left join company b
+			on a.company_id = b.company_id
+		where 1=1
+			and a.product_id = #{productId}
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='categoryId != null and categoryId != ""'>
+			and a.category_id = #{categoryId}
+		</if>
+			
+	</select>
+	<insert id="insertProduct" parameterType="productVo">
+		insert into product(
+			company_id
+			,category_id
+			,product_code
+			,product_name_default
+			,product_name_ko
+			,product_name_us
+			,product_name_cn
+			,product_name_jp
+			,product_detail_default
+			,product_detail_ko
+			,product_detail_us
+			,product_detail_cn
+			,product_detail_jp
+			,product_price
+			,product_sold_out_yn
+			,product_img
+			,use_yn
+			,register_date
+		)values(
+			#{companyId}
+			,#{categoryId}
+			,#{productCode}
+			,#{productNameDefault}
+			,#{productNameKo}
+			,#{productNameUs}
+			,#{productNameCn}
+			,#{productNameJp}
+			,#{productDetailDefault}
+			,#{productDetailKo}
+			,#{productDetailUs}
+			,#{productDetailCn}
+			,#{productDetailJp}
+			,#{productPrice}
+			,#{productSoldOutYn}
+			,#{productImg}
+			,#{useYn}
+			,now()
+		)
+	</insert>
+	
+	<update id="updateProduct" parameterType="productVo">
+		update product
+		set
+		update_date = NOW()
+		<if test='companyId != null and companyId != 0'>
+		,company_id = #{companyId}
+		</if>
+		<if test='categoryId != null and categoryId != ""'>
+		,category_id = #{categoryId}
+		</if>
+		<if test='productCode != null and productCode != ""'>
+		,product_code = #{productCode}
+		</if>
+		,product_name_default = #{productNameDefault}
+		,product_name_ko = #{productNameKo}
+		,product_name_us = #{productNameUs}
+		,product_name_cn = #{productNameCn}
+		,product_name_jp = #{productNameJp}
+		<if test='useYn != null and useYn != ""'>
+		,use_yn = #{useYn}
+		</if>
+		,product_price = #{productPrice}
+		<if test='productSoldOutYn != null and productSoldOutYn != ""'>
+		,product_sold_out_yn = #{productSoldOutYn}
+		</if>
+		,product_img = #{productImg}
+		,product_detail_default = #{productDetailDefault}
+		,product_detail_ko = #{productDetailKo}
+		,product_detail_us = #{productDetailUs}
+		,product_detail_cn = #{productDetailCn}
+		,product_detail_jp = #{productDetailJp}
+		WHERE 
+			product_id = #{productId}
+	</update>
+
+	<delete id="deleteProduct" parameterType="productVo">
+		delete
+		from product
+		WHERE 
+			product_id = #{productId}
+	</delete>
+
+	<delete id="deleteProductList" parameterType="list">
+	    delete
+	    from product
+	    WHERE
+	    <foreach open="(" close=")" collection="list" item="productVo" separator="OR" index="index">
+			(product_id = #{productVo.productId})
+	    </foreach>
+	</delete>
+	
+	<select id="selectOrderList" parameterType="orderVo" resultType="orderVo">
+		select a.order_id
+			,a.company_id
+			,a.room_id
+			,a.order_total_price
+			,a.order_status 
+			,a.order_person
+			,a.order_phone
+			,a.receipt_status
+			,a.register_date
+			,row_number() over(order by a.order_id asc) as rownum
+			,b.company_name
+			,c.room_name
+		from `order` a
+		left join company b
+			on a.company_id = b.company_id
+		left join hotel_solution.room c
+			on a.room_id = c.room_id
+		where 1=1
+		<if test='startDate != null and startDate != ""'>
+			and a.register_date <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			and a.register_date <![CDATA[<]]> #{endDate}
+		</if>
+		<if test="companyId != null and companyId != 0">
+			and a.company_id = #{companyId}
+		</if>
+		<if test='roomName != null and roomName != ""'>
+			and c.room_name like CONCAT('%', #{roomName}, '%')
+		</if>
+		<if test='orderCode != null and orderCode != ""'>
+			and a.order_code = #{orderCode}
+		</if>
+		<if test='orderPerson != null and orderPerson != ""'>
+			and a.order_person like CONCAT('%', #{orderPerson}, '%')
+		</if>
+		<if test='orderPhone != null and orderPhone != ""'>
+			and a.order_phone = #{orderPhone}
+		</if>
+		<if test='orderStatus != null and orderStatus != ""'>
+			and a.order_status = #{orderStatus}
+		</if>
+		<if test='receiptStatus != null and receiptStatus != ""'>
+			and a.receipt_status = #{receiptStatus}
+		</if>
+		order by rownum desc
+		limit #{start}, #{end}
+	</select>
+	
+	<select id="selectOrderListCount" parameterType="orderVo" resultType="int">
+		select count(*)
+		from (
+			select
+				a.order_id
+				,a.company_id
+				,a.room_id
+				,a.order_total_price
+				,a.order_status
+				,a.order_person
+				,a.order_phone
+				,a.receipt_status
+				,a.register_date
+			from `order` a
+			where 1=1
+			<if test='startDate != null and startDate != ""'>
+				and a.register_date <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				and a.register_date <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				and a.use_yn = #{useYn}
+			</if>
+			<if test="companyId != null and companyId != 0">
+				and a.company_id = #{companyId}
+			</if>
+			<if test='roomName != null and roomName != ""'>
+				and c.room_name like CONCAT('%', #{roomName}, '%')
+			</if>
+			<if test='orderCode != null and orderCode != ""'>
+				and a.order_code = #{orderCode}
+			</if>
+			<if test='orderPerson != null and orderPerson != ""'>
+				and a.order_person like CONCAT('%', #{orderPerson}, '%')
+			</if>
+			<if test='orderPhone != null and orderPhone != ""'>
+				and a.order_phone = #{orderPhone}
+			</if>
+			<if test='orderStatus != null and orderStatus != ""'>
+				and a.order_status = #{orderStatus}
+			</if>
+			<if test='receiptStatus != null and receiptStatus != ""'>
+				and a.receipt_status = #{receiptStatus}
+			</if>
+		) as T
+		
+	</select>
+	
+	<select id="selectOrderDetailList" parameterType="orderDetailVo" resultType="orderDetailVo">
+		select a.order_detail_id
+			,a.order_id
+			,a.product_id
+			,a.order_detail_quantity
+			,a.order_detail_price
+			,a.register_date
+			,row_number() over(order by a.order_detail_id asc) as rownum
+			<choose>
+				<when test='lang == "ko"'>
+				,b.product_name_ko as product_name
+				</when>
+				<when test='lang == "us"'>
+				,b.product_name_us as product_name
+				</when>
+				<when test='lang == "cn"'>
+				,b.product_name_cn as product_name
+				</when>
+				<when test='lang == "jp"'>
+				,b.product_name_jp as product_name
+				</when>
+				<otherwise>
+				,b.product_name_default as product_name
+				</otherwise>
+			</choose>
+			from order_detail a
+			left join product b
+				on a.product_id = b.product_id
+			where 1=1
+				and a.order_id = #{orderId}
+			order by rownum desc	
+	</select>
+	
+	<select id="selectOrderDetailListCount" parameterType="orderDetailVo" resultType="int">
+		select count(*)
+		from (
+			select
+				a.order_detail_id
+				,a.order_id
+				,a.product_id
+				,a.order_detail_quantity
+				,a.order_detail_price
+				,a.register_date
+			from order_detail a
+			where 1=1
+				and order_id = #{orderId}
+		) as T
+	</select>
+	<update id="updateOrder" parameterType="orderVo">
+		update 
+			`order`
+		set 
+			receipt_status = #{receiptStatus}
+		where 
+			order_id = #{orderId}
+	</update>
+</mapper>

@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.resource.dao.ResourceDao">
+	<!-- 총 리소스 개수를 가져온다. -->
+	<select id="selectResourceListCount" parameterType="resourceVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*) AS COUNT
+		FROM RESOURCE
+		WHERE 1=1
+		<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+		AND RESOURCE_ALIAS LIKE CONCAT('%', #{searchText}, '%')
+		</if>
+		<if test='companyId != null and companyId != 0'>
+		AND COMPANY_ID = #{companyId}
+		</if>
+		<if test='resourceTypeId != null and resourceTypeId != 0'>
+		AND RESOURCE_TYPE_ID = #{resourceTypeId}
+		</if>
+		<if test='resourceLangType != null and resourceLangType != ""'>
+		AND RESOURCE_LANG_TYPE = #{resourceLangType}
+		</if>
+	</select>
+
+	<!-- 리소스 리스트를 가져온다. -->
+	<select id="selectResourceList" parameterType="resourceVo" resultType="resourceVo" statementType="PREPARED">
+		SELECT
+			T1.RESOURCE_ID
+			,T1.RESOURCE_TYPE_ID
+			,T1.RESOURCE_NAME
+			,T1.RESOURCE_ALIAS
+			,T1.RESOURCE_FILE_SIZE
+			,T1.RESOURCE_FILE_TYPE
+			,T1.RESOURCE_NAME_ORIGIN
+			,T1.RESOURCE_URL
+			,T1.RESOURCE_THUMB_URL
+			,T1.COMPANY_ID
+			,T1.RESOURCE_LANG_TYPE
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.ROWNUM
+			,T2.TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T2.RESOURCE_TYPE_NAME_KO as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T2.RESOURCE_TYPE_NAME_US as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T2.RESOURCE_TYPE_NAME_CN as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T2.RESOURCE_TYPE_NAME_JP as RESOURCE_TYPE_NAME
+				</when>
+				<otherwise>
+					,T2.RESOURCE_TYPE_NAME_DEFAULT as RESOURCE_TYPE_NAME
+				</otherwise>
+			</choose>
+			,T3.COMPANY_NAME
+		FROM (
+			SELECT
+				RESOURCE_ID
+				,RESOURCE_TYPE_ID
+				,RESOURCE_NAME
+				,RESOURCE_ALIAS
+				,RESOURCE_FILE_SIZE
+				,RESOURCE_FILE_TYPE
+				,RESOURCE_NAME_ORIGIN
+				,RESOURCE_URL
+				,RESOURCE_THUMB_URL
+				,COMPANY_ID
+				,RESOURCE_LANG_TYPE
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,ROW_NUMBER() OVER(ORDER BY RESOURCE_ID ASC) AS ROWNUM
+			FROM RESOURCE
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND RESOURCE_ALIAS LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test='companyId != null and companyId != 0'>
+				AND COMPANY_ID = #{companyId}
+			</if>
+			<if test='resourceTypeId != null and resourceTypeId != 0'>
+				AND RESOURCE_TYPE_ID = #{resourceTypeId}
+			</if>
+			<if test='resourceLangType != null and resourceLangType != ""'>
+				AND RESOURCE_LANG_TYPE = #{resourceLangType}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T1
+		LEFT OUTER JOIN RESOURCE_TYPE T2 ON T1.RESOURCE_TYPE_ID = T2.RESOURCE_TYPE_ID
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+	</select>
+
+	<select id="selectResourceTypeList" resultType="resourceTypeVo" statementType="PREPARED">
+		SELECT
+			RESOURCE_TYPE_ID
+			,TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,RESOURCE_TYPE_NAME_KO as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,RESOURCE_TYPE_NAME_US as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,RESOURCE_TYPE_NAME_CN as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,RESOURCE_TYPE_NAME_JP as RESOURCE_TYPE_NAME
+				</when>
+				<otherwise>
+					,RESOURCE_TYPE_NAME_DEFAULT as RESOURCE_TYPE_NAME
+				</otherwise>
+			</choose>
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM RESOURCE_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY RESOURCE_TYPE_ID DESC
+	</select>
+
+	<select id="selectResource" resultType="resourceVo" statementType="PREPARED">
+		SELECT
+			T1.RESOURCE_ID
+			,T1.RESOURCE_TYPE_ID
+			,T1.COMPANY_ID
+			,T1.RESOURCE_NAME
+			,T1.RESOURCE_ALIAS
+			,T1.RESOURCE_FILE_TYPE
+			,T1.RESOURCE_URL
+			,T1.RESOURCE_THUMB_URL
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.RESOURCE_NAME_ORIGIN
+			,T1.RESOURCE_LANG_TYPE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,T2.RESOURCE_TYPE_NAME_KO as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,T2.RESOURCE_TYPE_NAME_US as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,T2.RESOURCE_TYPE_NAME_CN as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,T2.RESOURCE_TYPE_NAME_JP as RESOURCE_TYPE_NAME
+				</when>
+				<otherwise>
+					,T2.RESOURCE_TYPE_NAME_DEFAULT as RESOURCE_TYPE_NAME
+				</otherwise>
+			</choose>
+			,T2.TYPE_CODE
+			,T3.COMPANY_NAME
+		FROM RESOURCE T1
+		LEFT OUTER JOIN RESOURCE_TYPE T2 ON T1.RESOURCE_TYPE_ID = T2.RESOURCE_TYPE_ID
+		LEFT OUTER JOIN COMPANY T3 ON T1.COMPANY_ID = T3.COMPANY_ID
+		WHERE 1=1
+		AND T1.RESOURCE_ID = #{resourceId}
+	</select>
+
+	<!-- action_type 테이블 2건 이상의  데이터를 추가한다. -->
+	<insert id="insertResourceList" parameterType="list" statementType="PREPARED">
+		INSERT INTO RESOURCE
+		(
+			RESOURCE_TYPE_ID
+			,COMPANY_ID
+			,RESOURCE_NAME
+			,RESOURCE_ALIAS
+			,RESOURCE_FILE_SIZE
+			,RESOURCE_FILE_TYPE
+			,RESOURCE_NAME_ORIGIN
+			,RESOURCE_URL
+			,RESOURCE_THUMB_URL
+			,REGISTER_DATE
+			,USE_YN
+			,RESOURCE_LANG_TYPE
+		)
+		VALUES
+		<foreach item="resourceVo" collection="list" separator=",">
+		(
+			#{resourceVo.resourceTypeId}
+			,#{resourceVo.companyId}
+			,#{resourceVo.resourceName}
+			,#{resourceVo.resourceAlias}
+			,#{resourceVo.resourceFileSize}
+			,#{resourceVo.resourceFileType}
+			,#{resourceVo.resourceNameOrigin}
+			,#{resourceVo.resourceUrl}
+			,#{resourceVo.resourceThumbUrl}
+			,NOW()
+			,#{resourceVo.useYn}
+			,#{resourceVo.resourceLangType}
+		)
+		</foreach>
+	</insert>
+
+	<update id="updateResource" parameterType="resourceVo" statementType="PREPARED">
+		UPDATE RESOURCE
+		SET
+		UPDATE_DATE = NOW()
+		<if test='resourceTypeId != null and resourceTypeId !=""'>
+		,RESOURCE_TYPE_ID = #{resourceTypeId}
+		</if>
+		<if test='companyId != null and companyId !=0'>
+		,COMPANY_ID = #{companyId}
+		</if>
+		<if test='resourceName != null and resourceName !=""'>
+		,RESOURCE_NAME = #{resourceName}
+		</if>
+		<if test='resourceAlias != null and resourceAlias !=""'>
+		,RESOURCE_ALIAS = #{resourceAlias}
+		</if>
+		<if test='resourceFileSize != null and resourceFileSize !=""'>
+		,RESOURCE_FILE_SIZE = #{resourceFileSize}
+		</if>
+		<if test='resourceFileType != null and resourceFileType !=""'>
+		,RESOURCE_FILE_TYPE = #{resourceFileType}
+		</if>
+		<if test='resourceNameOrigin != null and resourceNameOrigin !=""'>
+		,RESOURCE_NAME_ORIGIN = #{resourceNameOrigin}
+		</if>
+		<if test='resourceUrl != null and resourceUrl !=""'>
+		,RESOURCE_URL = #{resourceUrl}
+		</if>
+		<if test='resourceThumbUrl != null and resourceThumbUrl !=""'>
+		,RESOURCE_THUMB_URL = #{resourceThumbUrl}
+		</if>
+		<if test='useYn != null and useYn !=""'>
+		,USE_YN = #{useYn}
+		</if>
+		<if test='resourceLangType != null and resourceLangType !=""'>
+		,RESOURCE_LANG_TYPE = #{resourceLangType}
+		</if>
+		WHERE 1=1
+		AND RESOURCE_ID = #{resourceId}
+	</update>
+
+	<select id="selectResourceByTypeCodeId" parameterType="resourceVo" resultType="resourceVo" statementType="PREPARED">
+		SELECT
+			RESOURCE_ID
+			,RESOURCE_TYPE_ID
+			,COMPANY_ID
+			,RESOURCE_NAME
+			,RESOURCE_URL
+			,RESOURCE_FILE_TYPE
+			,RESOURCE_THUMB_URL
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+			,RESOURCE_ALIAS
+			,RESOURCE_NAME_ORIGIN
+			,RESOURCE_LANG_TYPE
+		FROM RESOURCE
+		WHERE 1=1
+		<!-- 현재 10 공통 타입 리소스 하드코딩 ㅠ -->
+		AND (RESOURCE_TYPE_ID = #{resourceTypeId} OR RESOURCE_TYPE_ID = 10)
+		<if test='resourceLangType != null and resourceLangType !=""'>
+		AND (RESOURCE_LANG_TYPE = #{resourceLangType} OR RESOURCE_LANG_TYPE = 'common')
+		</if>
+		<if test="companyId != null and companyId != 0">
+		AND COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<select id="selectResourceByTypeCode" parameterType="resourceVo" resultType="resourceVo" statementType="PREPARED">
+		SELECT
+			T1.RESOURCE_ID
+			,T1.RESOURCE_TYPE_ID
+			,T1.COMPANY_ID
+			,T1.RESOURCE_NAME
+			,T1.RESOURCE_URL
+			,T1.RESOURCE_FILE_TYPE
+			,T1.RESOURCE_THUMB_URL
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.RESOURCE_ALIAS
+			,T1.RESOURCE_NAME_ORIGIN
+			,T1.RESOURCE_LANG_TYPE
+		FROM RESOURCE T1
+		<!-- 현재 V010 공통 타입 리소스 하드코딩 ㅠ -->
+		INNER JOIN RESOURCE_TYPE T2 ON T1.RESOURCE_TYPE_ID = T2.RESOURCE_TYPE_ID  AND ((T2.TYPE_CODE = #{typeCode} OR T2.TYPE_CODE = 'V010' ))
+		WHERE 1=1
+		<if test='resourceLangType != null and resourceLangType !=""'>
+		AND (T1.RESOURCE_LANG_TYPE = #{resourceLangType} OR T1.RESOURCE_LANG_TYPE = 'common')
+		</if>
+		<if test="companyId != null and companyId != 0">
+		AND COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+
+	<delete id="deleteResource" parameterType="resourceVo" statementType="PREPARED">
+		DELETE FROM RESOURCE
+		WHERE RESOURCE_ID = #{resourceId}
+	</delete>
+
+	<select id="selectResourceTypeByTypeCode" statementType="PREPARED" parameterType="resourceVo" resultType="resourceVo">
+		SELECT
+			RESOURCE_TYPE_ID
+			,TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,RESOURCE_TYPE_NAME_KO as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,RESOURCE_TYPE_NAME_US as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,RESOURCE_TYPE_NAME_CN as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,RESOURCE_TYPE_NAME_JP as RESOURCE_TYPE_NAME
+				</when>
+				<otherwise>
+					,RESOURCE_TYPE_NAME_DEFAULT as RESOURCE_TYPE_NAME
+				</otherwise>
+			</choose>
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM RESOURCE_TYPE
+		WHERE 1=1
+		AND TYPE_CODE = #{typeCode}
+		<if test="useYn != null and useYn !=''">
+		AND USE_YN = #{useYn}
+		</if>
+	</select>
+</mapper>

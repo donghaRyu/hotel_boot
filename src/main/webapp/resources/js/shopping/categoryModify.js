@@ -17,13 +17,6 @@ function updateCategory(){
 			return;
 		}
 		
-		if(isNull($("input[name=categoryNameDefault]").val())){
-			defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-				$("input[name=categoryNameDefault]").focus();
-			}, null);
-			return;
-		}
-		
 		if(isNull($("input[name=categoryNameKo]").val())){
 			defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
 				$("input[name=categoryNameKo]").focus();
@@ -64,11 +57,18 @@ function updateCategory(){
 			ajaxType = "POST";
 		}
 	
+		/*
+		default 값에 현재 선택된 언어로 데이터가 들어가게 하기 위한 변수 setting
+		*/
+		var lang = $("input[name=lang]").val();
+		console.log(lang);
+		var currentLang = lang.replace(/\b[a-z]/, letter => letter.toUpperCase());
+	
 		var param = {
 			"categoryId"					: $("input[name=categoryId]").val()
-			,"companyId"					: $("select[name=companyId").val()
+			,"companyId"					: isNull($("select[name=companyId").val()) ? $("input[name=companyId]").val() : $("select[name=companyId").val()
 			,"categoryCode"					: $("input[name=categoryCode]").val()
-			,"categoryNameDefault" 			: $("input[name=categoryNameDefault]").val()
+			,"categoryNameDefault" 			: $("input[name=categoryName"+ currentLang +"]").val()
 			,"categoryNameKo" 				: $("input[name=categoryNameKo]").val()
 			,"categoryNameUs"				: $("input[name=categoryNameUs]").val()
 			,"categoryNameCn" 				: $("input[name=categoryNameCn]").val()

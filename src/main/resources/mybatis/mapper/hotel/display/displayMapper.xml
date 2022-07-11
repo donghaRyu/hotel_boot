@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.display.dao.DisplayDao">
+
+	<select id="selectDisplayList" parameterType="displayVo" resultType="displayVo" statementType="PREPARED">
+		SELECT
+			T.DISPLAY_ID
+			,T.COMPANY_ID
+			,T.DISPLAY_TYPE_ID
+			,T.ROOM_ID
+			,T.THEME_ID
+			,T.MODEL
+			,T.OS_VER
+			,T.IP
+			,T.APP_KEY
+			,T.PW
+			,T.LOGIN_STATUS
+			,T.ACCESS_TOKEN
+			,T.SERVER_IP
+			,T.REGISTER_DATE
+			,T.UPDATE_DATE
+			,T.USE_YN
+			,T.ROWNUM
+			,T.COMPANY_NAME
+			,T.DISPLAY_TYPE_NAME
+			,T.ROOM_NAME
+			,T.THEME_NAME
+		FROM (
+			SELECT
+				T1.DISPLAY_ID
+				,T1.COMPANY_ID
+				,T1.DISPLAY_TYPE_ID
+				,T1.ROOM_ID
+				,T1.THEME_ID
+				,T1.MODEL
+				,T1.OS_VER
+				,T1.IP
+				,T1.APP_KEY
+				,T1.PW
+				,T1.LOGIN_STATUS
+				,T1.ACCESS_TOKEN
+				,T1.SERVER_IP
+				,T1.REGISTER_DATE
+				,T1.UPDATE_DATE
+				,T1.USE_YN
+				,ROW_NUMBER() OVER(ORDER BY DISPLAY_ID ASC) AS ROWNUM
+				,T2.COMPANY_NAME
+				<choose>
+					<when test='lang != null and lang == "ko"'>
+						,T3.DISPLAY_TYPE_NAME_KO as DISPLAY_TYPE_NAME
+					</when>
+					<when test='lang != null and lang == "us"'>
+						,T3.DISPLAY_TYPE_NAME_US as DISPLAY_TYPE_NAME
+					</when>
+					<when test='lang != null and lang == "cn"'>
+						,T3.DISPLAY_TYPE_NAME_CN as DISPLAY_TYPE_NAME
+					</when>
+					<when test='lang != null and lang == "jp"'>
+						,T3.DISPLAY_TYPE_NAME_JP as DISPLAY_TYPE_NAME
+					</when>
+					<otherwise>
+						,T3.DISPLAY_TYPE_NAME_DEFAULT as DISPLAY_TYPE_NAME
+					</otherwise>
+				</choose>
+				,T4.ROOM_NAME
+				,IFNULL(T5.THEME_NAME,'-') AS THEME_NAME
+			FROM DISPLAY T1
+			INNER JOIN COMPANY T2 ON T1.COMPANY_ID = T2.COMPANY_ID
+			INNER JOIN DISPLAY_TYPE T3 ON T1.DISPLAY_TYPE_ID = T3.DISPLAY_TYPE_ID
+			INNER JOIN ROOM T4 ON T1.ROOM_ID = T4.ROOM_ID
+			LEFT JOIN THEME T5 ON T1.THEME_ID = T5.THEME_ID
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND T1.REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND T1.REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				AND T1.USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND T1.APP_KEY LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND T1.COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId != null and roomId != 0">
+				AND T1.ROOM_ID = #{roomId}
+			</if>
+			<if test="displayTypeId != null and displayTypeId != 0">
+				AND T1.DISPLAY_TYPE_ID = #{displayTypeId}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T
+	</select>
+
+	<select id="selectDisplayListCount" parameterType="displayVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM (
+			SELECT
+				T1.DISPLAY_ID
+				,T1.COMPANY_ID
+				,T1.DISPLAY_TYPE_ID
+				,T1.ROOM_ID
+				,T1.THEME_ID
+				,T1.MODEL
+				,T1.OS_VER
+				,T1.IP
+				,T1.APP_KEY
+				,T1.PW
+				,T1.LOGIN_STATUS
+				,T1.ACCESS_TOKEN
+				,T1.SERVER_IP
+				,T1.REGISTER_DATE
+				,T1.UPDATE_DATE
+				,T1.USE_YN
+			FROM DISPLAY T1
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+				AND T1.REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+				AND T1.REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+				AND T1.USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+				AND T1.APP_KEY LIKE CONCAT('%', #{searchText}, '%')
+			</if>
+			<if test="companyId != null and companyId != 0">
+				AND T1.COMPANY_ID = #{companyId}
+			</if>
+			<if test="roomId != null and roomId != 0">
+				AND T1.ROOM_ID = #{roomId}
+			</if>
+			<if test="displayTypeId != null and displayTypeId != 0">
+				AND T1.DISPLAY_TYPE_ID = #{displayTypeId}
+			</if>
+		) as T
+
+	</select>
+
+	<select id="selectDisplayById" parameterType="displayVo" resultType="displayVo" statementType="PREPARED">
+		SELECT
+			T1.DISPLAY_ID
+			,T1.COMPANY_ID
+			,T1.DISPLAY_TYPE_ID
+			,T1.ROOM_ID
+			,T1.THEME_ID
+			,T1.MODEL
+			,T1.OS_VER
+			,T1.IP
+			,T1.APP_KEY
+			,T1.PW
+			,T1.LOGIN_STATUS
+			,T1.ACCESS_TOKEN
+			,T1.SERVER_IP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+		FROM DISPLAY T1
+		WHERE 1=1
+		AND T1.DISPLAY_ID = #{displayId}
+		<if test="companyId != null and companyId != 0">
+		AND T1.COMPANY_ID = #{companyId}
+		</if>
+	</select>
+
+	<select id="selectDisplayListByCompanyId" parameterType="displayVo" resultType="displayVo" statementType="PREPARED">
+		SELECT
+			T1.DISPLAY_ID
+			,T1.COMPANY_ID
+			,T1.DISPLAY_TYPE_ID
+			,T1.ROOM_ID
+			,T1.THEME_ID
+			,T1.MODEL
+			,T1.OS_VER
+			,T1.IP
+			,T1.APP_KEY
+			,T1.PW
+			,T1.LOGIN_STATUS
+			,T1.ACCESS_TOKEN
+			,T1.SERVER_IP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+		FROM DISPLAY T1
+		WHERE 1=1
+		AND T1.COMPANY_ID = #{companyId}
+	</select>
+
+	<update id="updateDisplay" parameterType="displayVo" statementType="PREPARED">
+		UPDATE DISPLAY
+		SET
+		UPDATE_DATE = NOW()
+		<if test="companyId != null and companyId != 0">
+		,COMPANY_ID = #{companyId}
+		</if>
+		<if test="displayTypeId != null and displayTypeId != 0">
+		,DISPLAY_TYPE_ID = #{displayTypeId}
+		</if>
+		<if test="roomId != null and roomId != 0">
+		,ROOM_ID = #{roomId}
+		</if>
+		<choose>
+			<when test="themeId != null and themeId !=0">
+			,THEME_ID = #{themeId}
+			</when>
+			<otherwise>
+			,THEME_ID = null
+			</otherwise>
+		</choose>
+		<if test="model != null and model != ''">
+		,MODEL = #{model}
+		</if>
+		<if test="osVer != null and osVer != ''">
+		,OS_VER = #{osVer}
+		</if>
+		<if test="ip != null and ip != ''">
+		,IP = #{ip}
+		</if>
+		<if test="appKey != null and appKey != ''">
+		,APP_KEY = #{appKey}
+		</if>
+		<if test="pw != null and pw != ''">
+		,PW = #{pw}
+		</if>
+		<if test="useYn != null and useYn != ''">
+		,USE_YN = #{useYn}
+		</if>
+		WHERE 1=1
+		AND DISPLAY_ID = #{displayId}
+	</update>
+
+	<delete id="deleteDisplay" parameterType="displayVo" statementType="PREPARED">
+		DELETE FROM DISPLAY
+		WHERE 1=1
+		AND COMPANY_ID = #{companyId}
+		AND ROOM_ID = #{roomId}
+		AND DISPLAY_ID = #{displayId}
+	</delete>
+
+	<delete id="deleteDisplayList" parameterType="list" statementType="PREPARED">
+		DELETE FROM DISPLAY
+	    WHERE
+	    <foreach open="("  close=")"  collection="list" item="displayVo" separator="OR" index="index">
+			(COMPANY_ID = #{displayVo.companyId} AND ROOM_ID = #{displayVo.roomId} AND DISPLAY_ID = #{displayVo.displayId})
+	    </foreach>
+	</delete>
+
+	<insert id="insertDisplay" parameterType="displayVo" statementType="PREPARED" >
+		INSERT INTO DISPLAY(
+			COMPANY_ID
+			,DISPLAY_TYPE_ID
+			,ROOM_ID
+			<if test="themeId != null and themeId != 0">
+			,THEME_ID
+			</if>
+			,MODEL
+			,OS_VER
+			,APP_KEY
+			,PW
+			,REGISTER_DATE
+		)VALUES(
+			#{companyId}
+			,#{displayTypeId}
+			,#{roomId}
+			<if test="themeId != null and themeId != 0">
+			,#{themeId}
+			</if>
+			,#{model}
+			,#{osVer}
+			,#{appKey}
+			,#{pw}
+			,NOW()
+		)
+		<selectKey resultType="int" keyProperty="displayId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<!-- 캐싱 -->
+	<select id="selectDisplayListAll" resultType="displayVo" statementType="PREPARED">
+		SELECT
+			T1.DISPLAY_ID
+			,T1.COMPANY_ID
+			,T1.DISPLAY_TYPE_ID
+			,T1.ROOM_ID
+			,T1.THEME_ID
+			,T1.MODEL
+			,T1.OS_VER
+			,T1.IP
+			,T1.APP_KEY
+			,T1.PW
+			,T1.LOGIN_STATUS
+			,T1.ACCESS_TOKEN
+			,T1.SERVER_IP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+		FROM DISPLAY T1
+		WHERE 1=1
+	</select>
+
+	<select id="selectDisplayByAppKey" parameterType="displayVo" resultType="displayVo" statementType="PREPARED">
+		SELECT
+			T1.DISPLAY_ID
+			,T1.COMPANY_ID
+			,T1.DISPLAY_TYPE_ID
+			,T1.ROOM_ID
+			,T1.THEME_ID
+			,T1.MODEL
+			,T1.OS_VER
+			,T1.IP
+			,T1.APP_KEY
+			,T1.PW
+			,T1.LOGIN_STATUS
+			,T1.ACCESS_TOKEN
+			,T1.SERVER_IP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+		FROM DISPLAY T1
+		WHERE 1=1
+		AND T1.APP_KEY = #{appKey}
+<!-- 		<if test="companyId != null and companyId != 0">
+		AND T1.COMPANY_ID = #{companyId}
+		</if> -->
+		<if test="displayId != null and displayId !=0">
+		AND T1.DISPLAY_ID <![CDATA[<>]]> #{displayId}
+		</if>
+	</select>
+
+	<update id="updateDisplayLoginState" parameterType="displayVo" statementType="PREPARED">
+		UPDATE DISPLAY
+		SET
+			IP = #{ip}
+			,LOGIN_STATUS = #{loginStatus}
+			,ACCESS_TOKEN = #{accessToken}
+			,SERVER_IP = #{serverIp}
+		WHERE 1=1
+		AND DISPLAY_ID = #{displayId}
+		<if test="companyId != null and companyId !=0">
+		AND COMPANY_ID = #{companyId}
+		</if>
+	</update>
+
+	<select id="selectDisplayListByThemeId" resultType="displayVo" parameterType="themeVo" statementType="PREPARED">
+		SELECT
+			DISPLAY_ID
+			,COMPANY_ID
+			,THEME_ID
+		FROM DISPLAY
+		WHERE 1=1
+		AND THEME_ID = #{themeId}
+	</select>
+</mapper>

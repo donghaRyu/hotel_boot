@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+
+
+
+<configuration scan="true" scanPeriod="30 seconds" >
+
+  <timestamp key="date" datePattern="yyyyMMdd"/>
+  <timestamp key="year" datePattern="YYYY"/>
+  <timestamp key="month" datePattern="MM"/>
+  <timestamp key="day" datePattern="dd"/>
+
+  <!-- 콘솔로 로그를 남기는 설정 -->
+  <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <Pattern>[%d{yyyy-MM-dd HH:mm:ss}] [%p] [%t] [%c]%m%n</Pattern>
+    </encoder>
+  </appender>
+
+
+
+  
+  
+  <!-- Application Loggers -->
+	<logger name="com.alan.hotel" level="INFO">
+    	<appender-ref ref="console" />
+  	</logger>
+	<!-- 3rdparty Loggers -->
+	<logger name="org.springframework.core">
+		<level value="INFO" />
+		<appender-ref ref="console" />
+	</logger>
+
+	<logger name="org.springframework.beans">
+		<level value="INFO" />
+		<appender-ref ref="console" />
+	</logger>
+
+	<logger name="org.springframework.context">
+		<level value="INFO" />
+		<appender-ref ref="console" />
+	</logger>
+
+	<logger name="org.springframework.web">
+		<level value="INFO" />
+		<appender-ref ref="console" />
+	</logger>
+
+	<!-- SQL Logger -->
+	<logger name="jdbc" level="OFF" />
+	<!--  SQL문과 해당 SQL을 실행시키는데 수행된 시간 정보(milliseconds) + SQL문 출력 -->
+	<logger name="jdbc.sqltiming" level="DEBUG"/>
+	<!--  SQL 쿼리 문장 -->
+	<logger name="jdbc.sqlonly" level="OFF"/>
+	<!--  ResultSet을 제외한 모든 JDBC 호출 정보 -->
+	<logger name="jdbc.audit" level="OFF"/>
+	<!--  ResultSet을 포함한 모든 JDBC 호출 정보 -->
+	<logger name="jdbc.resultset" level="OFF"/>
+	<!-- SQL 결과 조회된 데이터의 table을 로그 -->
+	<logger name="jdbc.resultsettable" level="INFO"/>
+	<!-- DB Connection로그 -->
+	<logger name="jdbc.connection" level="OFF"/>
+
+  <!-- root는 글로벌 로거를 의미하며, 위의 logger에 해당하지 않으면 root 로거가 실행된다. -->
+  <root level="INFO">
+    <appender-ref ref="console" />
+  </root>
+
+</configuration>

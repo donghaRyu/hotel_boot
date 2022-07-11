@@ -23,7 +23,7 @@
 <spring:message code="common.use" 				var="commonUse"></spring:message>
 <spring:message code="common.notUse" 				var="commonNotUse"></spring:message>
 <!DOCTYPE html>
-<html lang="ko">
+<html>
 <head>
 <%@include file="/WEB-INF/views/common/include.jsp"%>
 <script>
@@ -45,8 +45,8 @@ _MULTILANG["roomModifyFcode"] = '${roomModifyFcode}';
 _MULTILANG["roomModifyTheme"] = '${roomModifyTheme}';
 _MULTILANG["commonUse"] = '${commonUse}';
 _MULTILANG["commonNotUse"] = '${commonNotUse}';
-
 </script>
+
 <link href="${resource_path }/lib/startbootstrap-sb-admin/vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">
 <link href="${resource_path }/css/room/roomModifyTms.css?${resource_version}" rel="stylesheet" >
 <link href="${resource_path }/css/common/pagination.css?${resource_version}" rel="stylesheet" >
@@ -57,6 +57,25 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 <script src="${resource_path}/summernote/plugin/hello/summernote-ext-hello.js" type="text/javascript" ></script>
 <script src="${resource_path}/summernote/plugin/specialchars/summernote-ext-specialchars.js" type="text/javascript" ></script>
 <link href="${resource_path}/summernote/summernote-bs4.min.css" rel="stylesheet">
+<style type="text/css">
+    button[data-name=resizedDataImage]  {
+        position: relative;
+        overflow: hidden;
+    }
+
+    button[data-name=resizedDataImage] input {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        opacity: 0;
+        font-size: 200px;
+        max-width: 100%;
+        -ms-filter: 'alpha(opacity=0)';
+        direction: ltr;
+        cursor: pointer;
+    }
+</style>
 </head>
 <body id="page-top">
 	<!-- 헤더 공통 -->
@@ -98,6 +117,8 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 				<div class="card mb-3 common-card">
 					<div class="card-body">
 						<input type="hidden" name="productId" value="${data.product.productId }">
+						<input type="hidden" name="lang" value="${lang }">
+						<input type="hidden" name="companyId" value="${companyId }">
 						<div class="form-group">
 							<div class="form-row" id="roomPositionInfoWrap">
 							<c:if test="${accountTypeId == 1 }">
@@ -112,7 +133,7 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 								</div>
 							</c:if>
 								<div class="col-md-2 mb-2">
-									<label for="companyId"><spring:message code="roomModify.company"/></label>
+									<label for="categoryId"><spring:message code="shopping.category"/></label>
 									<select class="form-control" name="categoryId" id="categoryId">
 										<option value="0">카테고리를 선택하세요</option>
 										<c:forEach var="categoryList" items="${list.categoryList }">
@@ -124,7 +145,7 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 									<label for="productCode">상품 코드</label>
 									<input maxlength="10" name="productCode" id="productCode" type="text" class="form-control" value="${data.product.productCode }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
-								<div class="col-md-2 mb-2">
+								<div class="col-md-2 mb-2" style="display:none;">
 									<label for="productNameDefault">상품명 기본</label>
 									<input maxlength="50" name="productNameDefault" id="productNameDefault" type="text" class="form-control" value="${data.product.productNameDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
@@ -145,6 +166,28 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 									<input maxlength="50" name="productNameJp" id="productNameJp" type="text" class="form-control" value="${data.product.productNameJp }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
 								</div>
 								<div class="col-md-2 mb-2">
+									<label for="productCode">상품 가격</label>
+									<input maxlength="10" name="productPrice" id="productPrice" type="text" class="form-control" value="${data.product.productPrice }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+								</div>
+								<div class="col-md-2 mb-2">
+									<label for="useYn">상품 매진 여부</label>
+									<select class="form-control" name="productSoldOutYn" id="productSoldOutYn">
+										<option ${data.product.productSoldOutYn eq 'N' ? 'selected':'' } value="N">판매 가능</option>
+										<option ${data.product.productSoldOutYn eq 'Y' ? 'selected':'' } value="Y">매진</option>
+									</select>
+								</div>
+								<div class="col-md-2 mb-2">
+									<label for="useYn"><spring:message code="common.useYn"/></label>
+									<select class="form-control" name="useYn" id="useYn">
+										<option ${data.product.useYn eq 'Y' ? 'selected':'' } value="Y"><spring:message code="common.use"/></option>
+										<option ${data.product.useYn eq 'N' ? 'selected':'' } value="N"><spring:message code="common.notUse"/></option>
+									</select>
+								</div>
+								<div class="col-md-2 mb-2"></div><div class="col-md-2 mb-2"></div>
+								<c:if test="${accountTypeId == 2 }">
+								<div class="col-md-2 mb-2"></div>
+								</c:if>
+								<div class="col-md-2 mb-2" style="display:none;">
 									<label for="productDetailDefault">상품설명 기본</label><br>
 									<input type="button" id="buttonProductDetailDefault" value="클릭시 작성 가능"/>
 								</div>
@@ -163,24 +206,6 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 								<div class="col-md-2 mb-2">
 									<label for="productDetailJp">상품설명 일본어</label><br>
 									<input type="button" id="buttonProductDetailJp" value="클릭시 작성 가능"/>
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productCode">상품 가격</label>
-									<input maxlength="10" name="productPrice" id="productPrice" type="text" class="form-control" value="${data.product.productPrice }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="useYn">상품 매진 여부</label>
-									<select class="form-control" name="productSoldOutYn" id="productSoldOutYn">
-										<option ${data.product.productSoldOutYn eq 'N' ? 'selected':'' } value="N">판매 가능</option>
-										<option ${data.product.productSoldOutYn eq 'Y' ? 'selected':'' } value="Y">매진</option>
-									</select>
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="useYn"><spring:message code="common.useYn"/></label>
-									<select class="form-control" name="useYn" id="useYn">
-										<option ${data.product.useYn eq 'Y' ? 'selected':'' } value="Y"><spring:message code="common.use"/></option>
-										<option ${data.product.useYn eq 'N' ? 'selected':'' } value="N"><spring:message code="common.notUse"/></option>
-									</select>
 								</div>
 								<div id="productDetailDefault" style="display:none;">
 									<textarea class="summernote" name="productDetailDefault" placeholder="제품 상세 설명을 입력하세요."></textarea>
@@ -228,6 +253,7 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 <script src="${resource_path }/lib/startbootstrap-sb-admin/js/sb-admin.min.js"></script>
 <script>
 $(function(){
+	let fileSize = 1;	//이미지 용량 조절 MB 단위
 	$('.summernote').summernote({
 		  toolbar: [
 			    // [groupName, [list of button]]
@@ -239,18 +265,27 @@ $(function(){
 			    ['para', ['ul', 'ol', 'paragraph']],
 			    ['height', ['height']],
 			    ['insert',['picture','link','video']],
-			    ['view', ['fullscreen', 'help']]
+			    ['view', ['fullscreen', 'help']],
 			  ],
 			fontNames: ['Arial', 'Arial Black', 'Comic Sans MS', 'Courier New','맑은 고딕','궁서','굴림체','굴림','돋움체','바탕체'],
 			fontSizes: ['8','9','10','11','12','14','16','18','20','22','24','28','30','36','50','72'],
 			inheritPlaceholder: true,
 			height:300,
+			maximumImageFileSize: fileSize*1024*1024, //1kb
 			callbacks: {	//여기 부분이 이미지를 첨부하는 부분
 				onImageUpload : function(files) {
-					console.log("files : ",files);
-					uploadSummernoteImageFile(files[0],this);
+					if(files[0].type.split("/")[1] == 'jpg' || files[0].type.split("/")[1] == 'jpeg' || files[0].type.split("/")[1] == 'png' || files[0].type.split("/")[1] == 'gif' || files[0].type.split("/")[1] == 'bmp') {
+						if(files[0].size <= fileSize*1024*1024){
+							uploadSummernoteImageFile(files[0],this);
+						} else {
+							alert("파일 용량이 "+fileSize+"MB를 초과하였습니다. 용량을 확인해 주세요");
+						}
+					}else {
+						alert("jpg, jpeg, png, gif, bmp 파일만 업로드 가능합니다. 확장자를 확인해 주세요");
+					}
 				},
 				onPaste: function (e) {
+					console.log("e : ",e)
 					var clipboardData = e.originalEvent.clipboardData;
 					if (clipboardData && clipboardData.items && clipboardData.items.length) {
 						var item = clipboardData.items[0];
@@ -295,9 +330,8 @@ $(function(){
 * 이미지 파일 업로드
 */
 function uploadSummernoteImageFile(file, editor) {
-	data = new FormData();
+	var data = new FormData();
 	data.append("file", file);
-	console.log(file);
 	$.ajax({
 		data : data,
 		type : "POST",
@@ -305,10 +339,9 @@ function uploadSummernoteImageFile(file, editor) {
 		cache : false,
 		contentType : false,
 		processData : false,
-		success : function(data) {
+		success : function(result) {
         	//항상 업로드된 파일의 url이 있어야 한다.
-        	console.log(data);
-			$(editor).summernote('insertImage', data.url);
+			$(editor).summernote('insertImage', result.url);
 		},
 		error : function(error) {
 			console.log("ajax에러 : ");

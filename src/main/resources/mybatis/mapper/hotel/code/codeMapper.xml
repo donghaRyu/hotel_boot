@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.code.dao.CodeDao">
+
+	<!-- 계정 타입 관리 -->
+	<select id="selectAccountTypeList" resultType="accountTypeVo" statementType="PREPARED">
+		SELECT
+			ACCOUNT_TYPE_ID
+			,ACCOUNT_TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,ACCOUNT_TYPE_NAME_KO as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,ACCOUNT_TYPE_NAME_US as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,ACCOUNT_TYPE_NAME_CN as ACCOUNT_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,ACCOUNT_TYPE_NAME_JP as ACCOUNT_TYPE_NAME
+				</when>
+				<otherwise>
+					,ACCOUNT_TYPE_NAME_DEFAULT as ACCOUNT_TYPE_NAME
+				</otherwise>
+			</choose>
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM ACCOUNT_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<select id="selectAccountTypeListAll" resultType="accountTypeVo" statementType="PREPARED">
+		SELECT
+			ACCOUNT_TYPE_ID
+			,ACCOUNT_TYPE_CODE
+			,ACCOUNT_TYPE_NAME_KO
+			,ACCOUNT_TYPE_NAME_US
+			,ACCOUNT_TYPE_NAME_CN
+			,ACCOUNT_TYPE_NAME_JP
+			,ACCOUNT_TYPE_NAME_DEFAULT
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM ACCOUNT_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<update id="updateAccountType" parameterType="accountTypeVo" statementType="PREPARED">
+		UPDATE ACCOUNT_TYPE
+		SET
+			ACCOUNT_TYPE_NAME_DEFAULT = #{accountTypeNameDefault}
+			,ACCOUNT_TYPE_NAME_KO = #{accountTypeNameKo}
+			,ACCOUNT_TYPE_NAME_US = #{accountTypeNameUs}
+			,ACCOUNT_TYPE_NAME_CN = #{accountTypeNameCn}
+			,ACCOUNT_TYPE_NAME_JP = #{accountTypeNameJp}
+			,USE_YN = #{useYn}
+			,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND ACCOUNT_TYPE_ID = #{accountTypeId}
+	</update>
+
+	<delete id="deleteAccountType" parameterType="accountTypeVo" statementType="PREPARED">
+		DELETE FROM ACCOUNT_TYPE
+		WHERE 1=1
+		AND ACCOUNT_TYPE_ID = #{accountTypeId}
+	</delete>
+
+	<insert id="insertAccountType" parameterType="accountTypeVo" statementType="PREPARED">
+		INSERT INTO ACCOUNT_TYPE(
+			ACCOUNT_TYPE_CODE
+			,ACCOUNT_TYPE_NAME_DEFAULT
+			,ACCOUNT_TYPE_NAME_KO
+			,ACCOUNT_TYPE_NAME_US
+			,ACCOUNT_TYPE_NAME_CN
+			,ACCOUNT_TYPE_NAME_JP
+			,REGISTER_DATE
+		)VALUES(
+			#{accountTypeCode}
+			,#{accountTypeNameDefault}
+			,#{accountTypeNameKo}
+			,#{accountTypeNameUs}
+			,#{accountTypeNameCn}
+			,#{accountTypeNameJp}
+			,NOW()
+		)
+	</insert>
+	<!-- 계정 타입 관리 끝-->
+
+	<!-- 배포 앱 타입 관리 -->
+	<select id="selectAppTypeList" resultType="appTypeVo" statementType="PREPARED">
+		SELECT
+			APP_TYPE_ID
+			,APP_TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,APP_TYPE_NAME_KO as APP_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,APP_TYPE_NAME_US as APP_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,APP_TYPE_NAME_CN as APP_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,APP_TYPE_NAME_JP as APP_TYPE_NAME
+				</when>
+				<otherwise>
+					,APP_TYPE_NAME_DEFAULT as APP_TYPE_NAME
+				</otherwise>
+			</choose>
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM APP_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<select id="selectAppTypeListAll" resultType="appTypeVo" statementType="PREPARED">
+		SELECT
+			APP_TYPE_ID
+			,APP_TYPE_CODE
+			,APP_TYPE_NAME_KO
+			,APP_TYPE_NAME_US
+			,APP_TYPE_NAME_CN
+			,APP_TYPE_NAME_JP
+			,APP_TYPE_NAME_DEFAULT
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM APP_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<update id="updateAppType" parameterType="appTypeVo" statementType="PREPARED">
+		UPDATE APP_TYPE
+		SET
+			APP_TYPE_NAME_DEFAULT = #{appTypeNameDefault}
+			,APP_TYPE_NAME_KO = #{appTypeNameKo}
+			,APP_TYPE_NAME_US = #{appTypeNameUs}
+			,APP_TYPE_NAME_CN = #{appTypeNameCn}
+			,APP_TYPE_NAME_JP = #{appTypeNameJp}
+			,USE_YN = #{useYn}
+			,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND APP_TYPE_ID = #{appTypeId}
+	</update>
+
+	<delete id="deleteAppType" parameterType="appTypeVo" statementType="PREPARED">
+		DELETE FROM APP_TYPE
+		WHERE 1=1
+		AND APP_TYPE_ID = #{appTypeId}
+	</delete>
+
+	<insert id="insertAppType" parameterType="appTypeVo" statementType="PREPARED">
+		INSERT INTO APP_TYPE(
+			APP_TYPE_CODE
+			,APP_TYPE_NAME_DEFAULT
+			,APP_TYPE_NAME_KO
+			,APP_TYPE_NAME_US
+			,APP_TYPE_NAME_CN
+			,APP_TYPE_NAME_JP
+			,REGISTER_DATE
+		)VALUES(
+			#{appTypeCode}
+			,#{appTypeNameDefault}
+			,#{appTypeNameKo}
+			,#{appTypeNameUs}
+			,#{appTypeNameCn}
+			,#{appTypeNameJp}
+			,NOW()
+		)
+	</insert>
+	<!-- 배포 앱 타입 관리 끝 -->
+
+	<!-- 솔루션 디스플레이 타입 관리 -->
+	<select id="selectDisplayTypeList" resultType="displayTypeVo" statementType="PREPARED">
+		SELECT
+			DISPLAY_TYPE_ID
+			,DISPLAY_TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,DISPLAY_TYPE_NAME_KO as DISPLAY_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,DISPLAY_TYPE_NAME_US as DISPLAY_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,DISPLAY_TYPE_NAME_CN as DISPLAY_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,DISPLAY_TYPE_NAME_JP as DISPLAY_TYPE_NAME
+				</when>
+				<otherwise>
+					,DISPLAY_TYPE_NAME_DEFAULT as DISPLAY_TYPE_NAME
+				</otherwise>
+			</choose>
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM DISPLAY_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<select id="selectDisplayTypeListAll" resultType="displayTypeVo" statementType="PREPARED">
+		SELECT
+			DISPLAY_TYPE_ID
+			,DISPLAY_TYPE_CODE
+			,DISPLAY_TYPE_NAME_KO
+			,DISPLAY_TYPE_NAME_US
+			,DISPLAY_TYPE_NAME_CN
+			,DISPLAY_TYPE_NAME_JP
+			,DISPLAY_TYPE_NAME_DEFAULT
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM DISPLAY_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<update id="updateDisplayType" parameterType="displayTypeVo" statementType="PREPARED">
+		UPDATE DISPLAY_TYPE
+		SET
+			DISPLAY_TYPE_NAME_DEFAULT = #{displayTypeNameDefault}
+			,DISPLAY_TYPE_NAME_KO = #{displayTypeNameKo}
+			,DISPLAY_TYPE_NAME_US = #{displayTypeNameUs}
+			,DISPLAY_TYPE_NAME_CN = #{displayTypeNameCn}
+			,DISPLAY_TYPE_NAME_JP = #{displayTypeNameJp}
+			,USE_YN = #{useYn}
+			,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND DISPLAY_TYPE_ID = #{displayTypeId}
+	</update>
+
+	<delete id="deleteDisplayType" parameterType="displayTypeVo" statementType="PREPARED">
+		DELETE FROM DISPLAY_TYPE
+		WHERE 1=1
+		AND DISPLAY_TYPE_ID = #{displayTypeId}
+	</delete>
+
+	<insert id="insertDisplayType" parameterType="displayTypeVo" statementType="PREPARED">
+		INSERT INTO DISPLAY_TYPE(
+			DISPLAY_TYPE_CODE
+			,DISPLAY_TYPE_NAME_DEFAULT
+			,DISPLAY_TYPE_NAME_KO
+			,DISPLAY_TYPE_NAME_US
+			,DISPLAY_TYPE_NAME_CN
+			,DISPLAY_TYPE_NAME_JP
+			,REGISTER_DATE
+		)VALUES(
+			#{displayTypeCode}
+			,#{displayTypeNameDefault}
+			,#{displayTypeNameKo}
+			,#{displayTypeNameUs}
+			,#{displayTypeNameCn}
+			,#{displayTypeNameJp}
+			,NOW()
+		)
+	</insert>
+	<!-- 솔루션 디스플레이 타입 관리 끝 -->
+
+	<!-- 솔루션 리소스 타입 관리 -->
+	<select id="selectResourceTypeList" resultType="resourceTypeVo" statementType="PREPARED">
+		SELECT
+			RESOURCE_TYPE_ID
+			,TYPE_CODE
+			<choose>
+				<when test='lang != null and lang == "ko"'>
+					,RESOURCE_TYPE_NAME_KO as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "us"'>
+					,RESOURCE_TYPE_NAME_US as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "cn"'>
+					,RESOURCE_TYPE_NAME_CN as RESOURCE_TYPE_NAME
+				</when>
+				<when test='lang != null and lang == "jp"'>
+					,RESOURCE_TYPE_NAME_JP as RESOURCE_TYPE_NAME
+				</when>
+				<otherwise>
+					,RESOURCE_TYPE_NAME_DEFAULT as RESOURCE_TYPE_NAME
+				</otherwise>
+			</choose>
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM RESOURCE_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<select id="selectResourceTypeListAll" resultType="resourceTypeVo" statementType="PREPARED">
+		SELECT
+			RESOURCE_TYPE_ID
+			,TYPE_CODE
+			,RESOURCE_TYPE_NAME_KO
+			,RESOURCE_TYPE_NAME_US
+			,RESOURCE_TYPE_NAME_CN
+			,RESOURCE_TYPE_NAME_JP
+			,RESOURCE_TYPE_NAME_DEFAULT
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+		FROM RESOURCE_TYPE
+		WHERE 1=1
+		<if test="useYn != null and useYn != ''">
+		AND USE_YN = #{useYn}
+		</if>
+		ORDER BY REGISTER_DATE ASC
+	</select>
+
+	<update id="updateResourceType" parameterType="resourceTypeVo" statementType="PREPARED">
+		UPDATE RESOURCE_TYPE
+		SET
+			RESOURCE_TYPE_NAME_DEFAULT = #{resourceTypeNameDefault}
+			,RESOURCE_TYPE_NAME_KO = #{resourceTypeNameKo}
+			,RESOURCE_TYPE_NAME_US = #{resourceTypeNameUs}
+			,RESOURCE_TYPE_NAME_CN = #{resourceTypeNameCn}
+			,RESOURCE_TYPE_NAME_JP = #{resourceTypeNameJp}
+			,USE_YN = #{useYn}
+			,UPDATE_DATE = NOW()
+		WHERE 1=1
+		AND RESOURCE_TYPE_ID = #{resourceTypeId}
+	</update>
+
+	<delete id="deleteResourceType" parameterType="resourceTypeVo" statementType="PREPARED">
+		DELETE FROM RESOURCE_TYPE
+		WHERE 1=1
+		AND RESOURCE_TYPE_ID = #{resourceTypeId}
+	</delete>
+
+	<insert id="insertResourceType" parameterType="resourceTypeVo" statementType="PREPARED">
+		INSERT INTO RESOURCE_TYPE(
+			TYPE_CODE
+			,RESOURCE_TYPE_NAME_DEFAULT
+			,RESOURCE_TYPE_NAME_KO
+			,RESOURCE_TYPE_NAME_US
+			,RESOURCE_TYPE_NAME_CN
+			,RESOURCE_TYPE_NAME_JP
+			,REGISTER_DATE
+		)VALUES(
+			#{typeCode}
+			,#{resourceTypeNameDefault}
+			,#{resourceTypeNameKo}
+			,#{resourceTypeNameUs}
+			,#{resourceTypeNameCn}
+			,#{resourceTypeNameJp}
+			,NOW()
+		)
+	</insert>
+	<!-- 솔루션 리소스 타입 관리 끝 -->
+</mapper>

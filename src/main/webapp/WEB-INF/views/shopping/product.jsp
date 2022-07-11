@@ -113,8 +113,9 @@ _MULTILANG["categoryName"] = '${categoryName}';
 										</div>
 										<!--// 공통 -->
 										<!-- 페이지별 셋팅 -->
-										<c:if test="${accountTypeId == 1 }">
+										
 											<div class="form-inline form-group search-form-row" id="companyPositionInfoWrap">
+											<c:if test="${accountTypeId == 1 }">
 												<label for="companyIdForm" class="col-sm-1 control-label search-form-cell"><spring:message code="room.company"/>:</label>
 												<div class="col-sm-2 search-form-cell">
 													<select class="form-control full-width" name="companyIdForm" id="companyIdForm"  onchange="javascript:getCompanyPositionInfo(this);">
@@ -124,11 +125,15 @@ _MULTILANG["categoryName"] = '${categoryName}';
 														</c:forEach>
 													</select>
 												</div>
+											</c:if>
 												<!-- 회사가 선택되었을때 해당 회사에 등록되어있는 카테고리 name 불러옴 추후 구현-->
 												<c:if test="${data.companyId ne 0}">
+													<c:if test="${accountTypeId == 2 }">
+													<label for="categoryIdForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.category"/>:</label>
+													</c:if>
 													<div class="col-sm-2 search-form-cell companyPositionForm">
 														<select class="form-control full-width" name="categoryIdForm" id="categoryIdForm">
-															<option value="0"><spring:message code="room.r.code"/></option>
+															<option value="0"><spring:message code="shopping.category.code"/></option>
 															<c:forEach var="categoryList" items="${data.categoryList }">
 																<option value="${categoryList.categoryId }" ${data.categoryId eq categoryList.categoryId ? 'selected':'' }>${categoryList.categoryName }</option>
 															</c:forEach>
@@ -136,7 +141,7 @@ _MULTILANG["categoryName"] = '${categoryName}';
 													</div>
 												</c:if>
 											</div>
-										</c:if>
+										
 										<div class="form-inline form-group search-form-row">
 											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.product.name"/>:</label>
 											<div class="col-sm-2 search-form-cell">

@@ -136,6 +136,9 @@ public class PushDaemonWebAppListener implements ServletContextListener, Runnabl
 						case Constant.TOPIC_FRONT:
 							this.sendFront(message);
 							break;
+						case Constant.TOPIC_SHOPPING:
+							this.sendManageMall(message);
+							break;
 						default:
 							break;
 						}
@@ -357,6 +360,13 @@ public class PushDaemonWebAppListener implements ServletContextListener, Runnabl
     	String messageStr = messageFilter(message);
     	ManageSocketHandler.sendMessageCompanySession(Integer.parseInt(companyId), messageStr);
     	ManageSocketHandler.sendMessageRoomSession(Integer.parseInt(roomId), messageStr);
+    }
+    
+    public void sendManageMall(JsonObject message) {
+    	JsonObject body = message.get("body").getAsJsonObject();
+    	String companyId = body.get("companyId").getAsString();
+    	String messageStr = messageFilter(message);
+    	ManageSocketHandler.sendMessageCompanySession(Integer.parseInt(companyId), messageStr);
     }
 
     public void sendFront(JsonObject message) {

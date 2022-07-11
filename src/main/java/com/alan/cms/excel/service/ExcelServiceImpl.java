@@ -62,8 +62,8 @@ import com.alan.cms.position.vo.RoomFloorTypeVo;
 import com.alan.cms.position.vo.RoomTypeVo;
 import com.alan.cms.room.dao.RoomDao;
 import com.alan.cms.room.vo.RoomVo;
-import com.alan.cms.shopping.dao.ShoppingDao;
-import com.alan.cms.shopping.vo.ProductVo;
+import com.alan.mall.shopping.dao.ShoppingDao;
+import com.alan.mall.shopping.vo.ProductVo;
 import com.alan.cms.theme.dao.ThemeDao;
 import com.alan.cms.theme.vo.ThemeVo;
 import com.alan.spring.aop.annotations.CheckUser;
@@ -393,7 +393,6 @@ public class ExcelServiceImpl implements ExcelService{
 	 * @desc 엑셀 데이터를 다운로드 한다. (쇼핑 사용) orderName = 수행 쿼리 jsp 메타 설정을 필요
 	 */
 	@SuppressWarnings("unchecked")
-	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@Override
 	public void downloadExcelFileData(HttpServletRequest req, HttpServletResponse res,
 			Locale locale) throws Exception {

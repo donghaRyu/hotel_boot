@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alan.cms.multiLang.dao.MultiLangDao">
+	<insert id="insertMultiLang" parameterType="multiLangVo" statementType="PREPARED" >
+		INSERT INTO MULTI_LANG(
+			MULTI_LANG_CODE
+			,MULTI_LANG_DEFAULT
+			,MULTI_LANG_KO
+			,MULTI_LANG_US
+			,MULTI_LANG_CN
+			,MULTI_LANG_JP
+			,REGISTER_DATE
+			,USE_YN
+			,MULTI_LANG_TYPE
+		)VALUES(
+			#{multiLangCode}
+			,#{multiLangDefault}
+			,#{multiLangKo}
+			,#{multiLangUs}
+			,#{multiLangCn}
+			,#{multiLangJp}
+			,NOW()
+			,#{useYn}
+			,#{multiLangType}
+		)
+		<selectKey resultType="int" keyProperty="multiLangId" order="AFTER">
+	        SELECT LAST_INSERT_ID()
+	    </selectKey>
+	</insert>
+
+	<update id="updateMultiLang" parameterType="multiLangVo" statementType="PREPARED">
+		UPDATE MULTI_LANG
+		SET
+		UPDATE_DATE = NOW()
+		<if test='multiLangCode != null and multiLangCode != ""'>
+		,MULTI_LANG_CODE = #{multiLangCode}
+		</if>
+		<if test='multiLangDefault != null and multiLangDefault != ""'>
+		,MULTI_LANG_DEFAULT = #{multiLangDefault}
+		</if>
+		<if test='multiLangKo != null and multiLangKo != ""'>
+		,MULTI_LANG_KO = #{multiLangKo}
+		</if>
+		<if test='multiLangUs != null and multiLangUs != ""'>
+		,MULTI_LANG_US = #{multiLangUs}
+		</if>
+		<if test='multiLangCn != null and multiLangCn != ""'>
+		,MULTI_LANG_CN = #{multiLangCn}
+		</if>
+		<if test='multiLangJp != null and multiLangJp != ""'>
+		,MULTI_LANG_JP = #{multiLangJp}
+		</if>
+		<if test="useYn != null and useYn !=''">
+		,USE_YN = #{useYn}
+		</if>
+		<if test="multiLangType != null and multiLangType !=''">
+		,MULTI_LANG_TYPE = #{multiLangType}
+		</if>
+		WHERE 1=1
+		AND MULTI_LANG_ID = #{multiLangId}
+	</update>
+
+	<select id="selectMultiLangListCount" parameterType="multiLangVo" resultType="int" statementType="PREPARED">
+		SELECT
+			COUNT(*)
+		FROM MULTI_LANG T1
+		WHERE 1=1
+		<if test='startDate != null and startDate != ""'>
+		AND T1.REGISTER_DATE <![CDATA[>=]]> #{startDate}
+		</if>
+		<if test='endDate != null and endDate != ""'>
+		AND T1.REGISTER_DATE <![CDATA[<]]> #{endDate}
+		</if>
+		<if test='useYn != null and useYn != ""'>
+		AND T1.USE_YN = #{useYn}
+		</if>
+		<if test='searchText != null and searchText != ""'>
+		AND
+			(T1.MULTI_LANG_CODE LIKE CONCAT('%', #{searchText}, '%'))
+			OR (T1.MULTI_LANG_DEFAULT LIKE CONCAT('%', #{searchText}, '%'))
+			OR (T1.MULTI_LANG_KO LIKE CONCAT('%', #{searchText}, '%'))
+			OR (T1.MULTI_LANG_US LIKE CONCAT('%', #{searchText}, '%'))
+			OR (T1.MULTI_LANG_CN LIKE CONCAT('%', #{searchText}, '%'))
+			OR (T1.MULTI_LANG_JP LIKE CONCAT('%', #{searchText}, '%'))
+		</if>
+		<if test="multiLangType != null and multiLangType != ''">
+		AND T1.MULTI_LANG_TYPE = #{multiLangType}
+		</if>
+	</select>
+
+	<select id="selectMultiLangList" parameterType="multiLangVo" resultType="multiLangVo" statementType="PREPARED">
+		SELECT
+			T1.MULTI_LANG_ID
+			,T1.MULTI_LANG_CODE
+			,T1.MULTI_LANG_DEFAULT
+			,T1.MULTI_LANG_KO
+			,T1.MULTI_LANG_US
+			,T1.MULTI_LANG_CN
+			,T1.MULTI_LANG_JP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.MULTI_LANG_TYPE
+			,T1.ROWNUM
+		FROM (
+			SELECT
+				MULTI_LANG_ID
+				,MULTI_LANG_CODE
+				,MULTI_LANG_DEFAULT
+				,MULTI_LANG_KO
+				,MULTI_LANG_US
+				,MULTI_LANG_CN
+				,MULTI_LANG_JP
+				,REGISTER_DATE
+				,UPDATE_DATE
+				,USE_YN
+				,MULTI_LANG_TYPE
+				,ROW_NUMBER() OVER(ORDER BY MULTI_LANG_ID ASC) AS ROWNUM
+			FROM MULTI_LANG
+			WHERE 1=1
+			<if test='startDate != null and startDate != ""'>
+			AND REGISTER_DATE <![CDATA[>=]]> #{startDate}
+			</if>
+			<if test='endDate != null and endDate != ""'>
+			AND REGISTER_DATE <![CDATA[<]]> #{endDate}
+			</if>
+			<if test='useYn != null and useYn != ""'>
+			AND USE_YN = #{useYn}
+			</if>
+			<if test='searchText != null and searchText != ""'>
+			AND (MULTI_LANG_CODE LIKE CONCAT('%', #{searchText}, '%')) OR (MULTI_LANG_DEFAULT LIKE CONCAT('%', #{searchText}, '%'))
+			</if>
+			<if test="multiLangType != null and multiLangType != ''">
+			AND MULTI_LANG_TYPE = #{multiLangType}
+			</if>
+			ORDER BY ROWNUM DESC
+			LIMIT #{start}, #{end}
+		) T1
+	</select>
+
+	<select id="selectMultiLangById" parameterType="multiLangVo" resultType="multiLangVo" statementType="PREPARED">
+		SELECT
+			T1.MULTI_LANG_ID
+			,T1.MULTI_LANG_CODE
+			,T1.MULTI_LANG_DEFAULT
+			,T1.MULTI_LANG_KO
+			,T1.MULTI_LANG_US
+			,T1.MULTI_LANG_CN
+			,T1.MULTI_LANG_JP
+			,T1.REGISTER_DATE
+			,T1.UPDATE_DATE
+			,T1.USE_YN
+			,T1.MULTI_LANG_TYPE
+		FROM MULTI_LANG T1
+		WHERE 1=1
+		AND T1.MULTI_LANG_ID = #{multiLangId}
+	</select>
+
+	<delete id="deleteMultilang" statementType="PREPARED" parameterType="multiLangVo">
+		DELETE FROM MULTI_LANG
+		WHERE 1=1
+		AND MULTI_LANG_ID = #{multiLangId}
+	</delete>
+
+	<select id="checkExistsMultiLangCode" statementType="PREPARED" resultType="int" parameterType="multiLangVo">
+		SELECT COUNT(*)
+		FROM MULTI_LANG
+		WHERE 1=1
+		AND MULTI_LANG_CODE = #{multiLangCode}
+		<if test="multiLangId != null and multiLangId != 0">
+		AND MULTI_LANG_ID <![CDATA[<>]]> #{multiLangId}
+		</if>
+	</select>
+
+	<select id="selectAllMultiLangList" resultType="multiLangVo" statementType="PREPARED">
+		SELECT
+			MULTI_LANG_ID
+			,MULTI_LANG_CODE
+			,MULTI_LANG_DEFAULT
+			,MULTI_LANG_KO
+			,MULTI_LANG_US
+			,MULTI_LANG_CN
+			,MULTI_LANG_JP
+			,REGISTER_DATE
+			,UPDATE_DATE
+			,USE_YN
+			,MULTI_LANG_TYPE
+		FROM MULTI_LANG
+		WHERE 1=1
+	</select>
+</mapper>

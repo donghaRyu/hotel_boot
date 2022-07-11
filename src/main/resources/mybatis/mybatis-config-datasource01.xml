@@ -59,10 +59,5 @@
 		<typeAlias alias="noticeLogVo" 					type="com.alan.cms.log.vo.NoticeLogVo"/>
 
 		<typeAlias alias="apiCompanyVo" 				type="com.alan.api.display.vo.ApiCompanyVo"/>
-		
-		<typeAlias alias="categoryVo"					type="com.alan.cms.shopping.vo.CategoryVo"/>
-		<typeAlias alias="productVo"					type="com.alan.cms.shopping.vo.ProductVo"/>
-		<typeAlias alias="orderVo"						type="com.alan.cms.shopping.vo.OrderVo"/>
-		<typeAlias alias="orderDetailVo"				type="com.alan.cms.shopping.vo.OrderDetailVo"/>
 	</typeAliases>
 </configuration>
