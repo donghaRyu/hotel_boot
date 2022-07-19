@@ -13,30 +13,10 @@ function updateProduct(){
 		return;
 	}
 	
-	if(isNull($("input[name=productNameKo]").val())){
+	if(isNull($("input[name=productNameDefault]").val()) && isNull($("input[name=productNameKo]").val()) 
+		&& isNull($("input[name=productNameUs]").val()) && isNull($("input[name=productNameCn]").val()) && isNull($("input[name=productNameJp]").val())){
 		defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
 			$("input[name=productNameKo]").focus();
-		}, null);
-		return;
-	}
-	
-	if(isNull($("input[name=productNameUs]").val())){
-		defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-			$("input[name=productNameUs]").focus();
-		}, null);
-		return;
-	}
-	
-	if(isNull($("input[name=productNameCn]").val())){
-		defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-			$("input[name=productNameCn]").focus();
-		}, null);
-		return;
-	}
-	
-	if(isNull($("input[name=productNameJp]").val())){
-		defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-			$("input[name=productNameJp]").focus();
 		}, null);
 		return;
 	}
@@ -61,21 +41,22 @@ function updateProduct(){
 	
 	/*
 		default 값에 현재 선택된 언어로 데이터가 들어가게 하기 위한 변수 setting
+		20220718 현재 setting 된 locale 별 다른 div가 표시되게끔 수정하여 해당 기능 주석처리
 	*/
-	var lang = $("input[name=lang]").val();
-	var currentLang = lang.replace(/\b[a-z]/, letter => letter.toUpperCase());
-
+	/*var lang = $("input[name=lang]").val();
+	var currentLang = lang.replace(/\b[a-z]/, letter => letter.toUpperCase());*/
+	console.log($("select[name=categoryId]").val());
 	var param = {
 		"companyId"						: isNull($("select[name=companyId").val()) ? $("input[name=companyId]").val() : $("select[name=companyId").val()
 		,"categoryId"					: $("select[name=categoryId]").val()
 		,"productId"					: $("input[name=productId]").val()
 		,"productCode"					: $("input[name=productCode]").val()
-		,"productNameDefault" 			: $("input[name=productName"+ currentLang +"]").val()
+		,"productNameDefault" 			: $("input[name=productNameDefault").val()
 		,"productNameKo" 				: $("input[name=productNameKo]").val()
 		,"productNameUs"				: $("input[name=productNameUs]").val()
 		,"productNameCn" 				: $("input[name=productNameCn]").val()
 		,"productNameJp"				: $("input[name=productNameJp]").val()
-		,"productDetailDefault" 		: $("textarea[name=productDetail"+ currentLang +"]").val()
+		,"productDetailDefault" 		: $("textarea[name=productDetailDefault").val()
 		,"productDetailKo" 				: $("textarea[name=productDetailKo]").val()
 		,"productDetailUs"				: $("textarea[name=productDetailUs]").val()
 		,"productDetailCn" 				: $("textarea[name=productDetailCn]").val()
@@ -136,9 +117,10 @@ function getCompanyPositionInfo(obj){
 function setCompanyPositionInfo(data){
 	$("#companyPositionInfoWrap .companyPositionForm").remove();
 	var html = '';
-	html += '<div class="col-sm-2 search-form-cell companyPositionForm">';
-	html += '	<select class="form-control full-width" name="categoryIdForm" id="categoryIdForm">';
-	html += '		<option value="0">'+_MULTILANG.categoryName+'</option>';
+	html += `<div class="col-md-2 mb-2 companyPositionForm">
+				<label for="categoryId">${_MULTILANG.category}</label>
+				<select class="form-control full-width" name="categoryId" id="categoryId">
+				<option value="0">${_MULTILANG.categoryName}</option>`
 	for(var i in data.categoryList){
 		html += '<option value="'+data.categoryList[i].categoryId+'">'+data.categoryList[i].categoryName+'</option>';
 	}

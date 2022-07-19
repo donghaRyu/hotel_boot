@@ -507,8 +507,8 @@
 			,a.register_date
 			,row_number() over(order by a.category_id asc) as rownum
 			,b.company_name
-		from category a
-		left join company b
+		from mall_solution.category a
+		left join mall_solution.company b
 			on a.company_id = b.company_id
 		where 1=1
 		<if test='startDate != null and startDate != ""'>
@@ -578,10 +578,10 @@
 			,a.register_date
 			,row_number() over(order by a.product_id asc) as rownum
 			,b.company_name
-		from product a
-		left join company b
+		from mall_solution.product a
+		left join mall_solution.company b
 			on a.company_id = b.company_id
-		left join category c
+		left join mall_solution.category c
 			on a.category_id = c.category_id
 		where 1=1
 		<if test='startDate != null and startDate != ""'>
@@ -637,8 +637,8 @@
 			,row_number() over(order by a.order_id asc) as rownum
 			,b.company_name
 			,c.room_name
-		from `order` a
-		left join company b
+		from mall_solution.order a
+		left join mall_solution.company b
 			on a.company_id = b.company_id
 		left join room c
 			on a.room_id = c.room_id

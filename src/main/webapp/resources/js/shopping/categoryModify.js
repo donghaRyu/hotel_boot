@@ -17,30 +17,10 @@ function updateCategory(){
 			return;
 		}
 		
-		if(isNull($("input[name=categoryNameKo]").val())){
+		if(isNull($("input[name=categoryNameDefault]").val()) && isNull($("input[name=categoryNameKo]").val()) 
+			&& isNull($("input[name=categoryNameUs]").val()) && isNull($("input[name=categoryNameCn]").val()) && isNull($("input[name=categoryNameJp]").val())){
 			defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
 				$("input[name=categoryNameKo]").focus();
-			}, null);
-			return;
-		}
-		
-		if(isNull($("input[name=categoryNameUs]").val())){
-			defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-				$("input[name=categoryNameUs]").focus();
-			}, null);
-			return;
-		}
-		
-		if(isNull($("input[name=categoryNameCn]").val())){
-			defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-				$("input[name=categoryNameCn]").focus();
-			}, null);
-			return;
-		}
-		
-		if(isNull($("input[name=categoryNameJp]").val())){
-			defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
-				$("input[name=categoryNameJp]").focus();
 			}, null);
 			return;
 		}
@@ -59,16 +39,16 @@ function updateCategory(){
 	
 		/*
 		default 값에 현재 선택된 언어로 데이터가 들어가게 하기 위한 변수 setting
+		20220718 현재 setting 된 locale 별 다른 div가 표시되게끔 수정하여 해당 기능 주석처리
 		*/
-		var lang = $("input[name=lang]").val();
-		console.log(lang);
-		var currentLang = lang.replace(/\b[a-z]/, letter => letter.toUpperCase());
+		/*var lang = $("input[name=lang]").val();
+		var currentLang = lang.replace(/\b[a-z]/, letter => letter.toUpperCase());*/
 	
 		var param = {
 			"categoryId"					: $("input[name=categoryId]").val()
 			,"companyId"					: isNull($("select[name=companyId").val()) ? $("input[name=companyId]").val() : $("select[name=companyId").val()
 			,"categoryCode"					: $("input[name=categoryCode]").val()
-			,"categoryNameDefault" 			: $("input[name=categoryName"+ currentLang +"]").val()
+			,"categoryNameDefault" 			: $("input[name=categoryNameDefault").val()
 			,"categoryNameKo" 				: $("input[name=categoryNameKo]").val()
 			,"categoryNameUs"				: $("input[name=categoryNameUs]").val()
 			,"categoryNameCn" 				: $("input[name=categoryNameCn]").val()

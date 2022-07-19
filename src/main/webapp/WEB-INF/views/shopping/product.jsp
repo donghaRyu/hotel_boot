@@ -133,7 +133,7 @@ _MULTILANG["categoryName"] = '${categoryName}';
 													</c:if>
 													<div class="col-sm-2 search-form-cell companyPositionForm">
 														<select class="form-control full-width" name="categoryIdForm" id="categoryIdForm">
-															<option value="0"><spring:message code="shopping.category.code"/></option>
+															<option value="0"><spring:message code="shopping.category.name"/></option>
 															<c:forEach var="categoryList" items="${data.categoryList }">
 																<option value="${categoryList.categoryId }" ${data.categoryId eq categoryList.categoryId ? 'selected':'' }>${categoryList.categoryName }</option>
 															</c:forEach>

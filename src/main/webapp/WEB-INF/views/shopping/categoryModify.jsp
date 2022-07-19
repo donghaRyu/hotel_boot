@@ -109,29 +109,42 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 								</div>
 								</c:if>
 								<div class="col-md-2 mb-2">
-									<label for="roomName">카테고리 코드</label>
-									<input maxlength="20" name="categoryCode" id="categoryCode" type="text" class="form-control" value="${data.category.categoryCode }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="roomName" value="카테고리 코드"><spring:message code="shopping.category.code"/></label>
+									<input maxlength="20" name="categoryCode" id="categoryCode" type="text" class="form-control" value="${data.category.categoryCode }" placeholder="">
 								</div>
-								<div class="col-md-2 mb-2" style="display:none;">
-									<label for="roomName">카테고리 기본명</label>
-									<input maxlength="20" name="categoryNameDefault" id="categoryNameDefault" type="text" class="form-control" value="${data.category.categoryNameDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="roomName">카테고리 한국어</label>
-									<input maxlength="20" name="categoryNameKo" id="categoryNameKo" type="text" class="form-control" value="${data.category.categoryNameKo }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="roomName">카테고리 영어</label>
-									<input maxlength="20" name="categoryNameUs" id="categoryNameUs" type="text" class="form-control" value="${data.category.categoryNameUs }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="roomName">카테고리 중국어</label>
-									<input maxlength="20" name="categoryNameCn" id="categoryNameCn" type="text" class="form-control" value="${data.category.categoryNameCn }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="roomName">카테고리 일본어</label>
-									<input maxlength="20" name="categoryNameJp" id="categoryNameJp" type="text" class="form-control" value="${data.category.categoryNameJp }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
+								<c:choose>
+								<c:when test="${lang == 'ko' }">
+									<div class="col-md-2 mb-2">
+										<label for="roomName" value="카테고리 한국어"><spring:message code="shopping.category.name"/></label>
+										<input maxlength="20" name="categoryNameKo" id="categoryNameKo" type="text" class="form-control" value="${data.category.categoryNameKo }" placeholder="">
+									</div>
+								</c:when>
+								<c:when test="${lang == 'us' }">
+									<div class="col-md-2 mb-2">
+										<label for="roomName" value="카테고리 영어"><spring:message code="shopping.category.name"/></label>
+										<input maxlength="20" name="categoryNameUs" id="categoryNameUs" type="text" class="form-control" value="${data.category.categoryNameUs }" placeholder="">
+									</div>
+								</c:when>
+								<c:when test="${lang == 'cn' }">
+									<div class="col-md-2 mb-2">
+										<label for="roomName" value="카테고리 중국어"><spring:message code="shopping.category.name"/></label>
+										<input maxlength="20" name="categoryNameCn" id="categoryNameCn" type="text" class="form-control" value="${data.category.categoryNameCn }" placeholder="">
+									</div>
+								</c:when>
+								<c:when test="${lang == 'jp' }">
+									<div class="col-md-2 mb-2">
+										<label for="roomName" value="카테고리 일본어"><spring:message code="shopping.category.name"/></label>
+										<input maxlength="20" name="categoryNameJp" id="categoryNameJp" type="text" class="form-control" value="${data.category.categoryNameJp }" placeholder="">
+									</div>
+								</c:when>
+								<c:otherwise>
+									<div class="col-md-2 mb-2">
+										<label for="roomName" value="카테고리 기본명"><spring:message code="shopping.category.name"/></label>
+										<input maxlength="20" name="categoryNameDefault" id="categoryNameDefault" type="text" class="form-control" value="${data.category.categoryNameDefault }" placeholder="">
+									</div>
+								</c:otherwise>
+								</c:choose>
+
 								<div class="col-md-2 mb-2">
 									<label for="useYn"><spring:message code="common.useYn"/></label>
 									<select class="form-control" name="useYn" id="useYn">

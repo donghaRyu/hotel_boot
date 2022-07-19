@@ -22,6 +22,8 @@
 <spring:message code="roomModify.theme" 		var="roomModifyTheme"></spring:message>
 <spring:message code="common.use" 				var="commonUse"></spring:message>
 <spring:message code="common.notUse" 				var="commonNotUse"></spring:message>
+<spring:message code="shopping.category.name" var="categoryName"/>
+<spring:message code="shopping.category" var="category"/>
 <!DOCTYPE html>
 <html>
 <head>
@@ -45,6 +47,8 @@ _MULTILANG["roomModifyFcode"] = '${roomModifyFcode}';
 _MULTILANG["roomModifyTheme"] = '${roomModifyTheme}';
 _MULTILANG["commonUse"] = '${commonUse}';
 _MULTILANG["commonNotUse"] = '${commonNotUse}';
+_MULTILANG["categoryName"] = '${categoryName}';
+_MULTILANG["category"] = '${category}';
 </script>
 
 <link href="${resource_path }/lib/startbootstrap-sb-admin/vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">
@@ -120,11 +124,11 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 						<input type="hidden" name="lang" value="${lang }">
 						<input type="hidden" name="companyId" value="${companyId }">
 						<div class="form-group">
-							<div class="form-row" id="roomPositionInfoWrap">
+							<div class="form-row" id="companyPositionInfoWrap">
 							<c:if test="${accountTypeId == 1 }">
 								<div class="col-md-2 mb-2">
 									<label for="companyId"><spring:message code="roomModify.company"/></label>
-									<select class="form-control" name="companyId" id="companyId">
+									<select class="form-control" name="companyId" id="companyId" onchange="javascript:getCompanyPositionInfo(this);">
 										<option value="0"><spring:message code="roomModify.select.company"/></option>
 										<c:forEach var="companyIdList" items="${list.companyIdList }">
 											<option ${data.product.companyId eq companyIdList.companyId ? 'selected':'' } value="${companyIdList.companyId }">${companyIdList.companyName }</option>
@@ -132,8 +136,9 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 									</select>
 								</div>
 							</c:if>
-								<div class="col-md-2 mb-2">
-									<label for="categoryId"><spring:message code="shopping.category"/></label>
+								<c:if test="${companyId ne 0}">
+								<div class="col-md-2 mb-2 companyPositionForm">
+									<label for="categoryId" value="카테고리"><spring:message code="shopping.category"/></label>
 									<select class="form-control" name="categoryId" id="categoryId">
 										<option value="0">카테고리를 선택하세요</option>
 										<c:forEach var="categoryList" items="${list.categoryList }">
@@ -141,36 +146,71 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 										</c:forEach>
 									</select>
 								</div>
+								</c:if>
 								<div class="col-md-2 mb-2">
-									<label for="productCode">상품 코드</label>
-									<input maxlength="10" name="productCode" id="productCode" type="text" class="form-control" value="${data.product.productCode }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+									<label for="productCode" value="상품 코드"><spring:message code="shopping.product.code"/></label>
+									<input maxlength="10" name="productCode" id="productCode" type="text" class="form-control" value="${data.product.productCode }" placeholder="">
 								</div>
-								<div class="col-md-2 mb-2" style="display:none;">
-									<label for="productNameDefault">상품명 기본</label>
-									<input maxlength="50" name="productNameDefault" id="productNameDefault" type="text" class="form-control" value="${data.product.productNameDefault }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
+								
+								<c:choose>
+									<c:when test="${lang == 'ko' }">
+										<div class="col-md-2 mb-2">
+											<label for="productNameKo" value="상품명 한국어"><spring:message code="shopping.product.name"/></label>
+											<input maxlength="50" name="productNameKo" id="productNameKo" type="text" class="form-control" value="${data.product.productNameKo }" placeholder="">
+										</div>
+										<div class="col-md-2 mb-2">
+											<label for="productDetailKo" value="상품설명 한국어"><spring:message code="shopping.product.detail"/></label><br>
+											<input type="button" id="buttonProductDetailKo" value="클릭시 작성 가능"/>
+										</div>
+									</c:when>
+									<c:when test="${lang == 'us' }">
+										<div class="col-md-2 mb-2">
+											<label for="productNameUs" value="상품명 영어"><spring:message code="shopping.product.name"/></label>
+											<input maxlength="50" name="productNameUs" id="productNameUs" type="text" class="form-control" value="${data.product.productNameUs }" placeholder="">
+										</div>
+										<div class="col-md-2 mb-2">
+											<label for="productDetailUs" value="상품설명 영어"><spring:message code="shopping.product.detail"/></label><br>
+											<input type="button" id="buttonProductDetailUs" value="클릭시 작성 가능"/>
+										</div>
+									</c:when>
+									<c:when test="${lang == 'cn' }">
+										<div class="col-md-2 mb-2">
+											<label for="productNameCn" value="상품명 중국어"><spring:message code="shopping.product.name"/></label>
+											<input maxlength="50" name="productNameCn" id="productNameCn" type="text" class="form-control" value="${data.product.productNameCn }" placeholder="">
+										</div>
+										<div class="col-md-2 mb-2">
+											<label for="productDetailCn" value="상품설명 중국어"><spring:message code="shopping.product.detail"/></label><br>
+											<input type="button" id="buttonProductDetailCn" value="클릭시 작성 가능"/>
+										</div>
+									</c:when>
+									<c:when test="${lang == 'jp' }">
+										<div class="col-md-2 mb-2">
+											<label for="productNameJp" value="상품명 일본어"><spring:message code="shopping.product.name"/></label>
+											<input maxlength="50" name="productNameJp" id="productNameJp" type="text" class="form-control" value="${data.product.productNameJp }" placeholder="">
+										</div>
+										<div class="col-md-2 mb-2">
+											<label for="productDetailJp" value="상품설명 일본어"><spring:message code="shopping.product.detail"/></label><br>
+											<input type="button" id="buttonProductDetailJp" value="클릭시 작성 가능"/>
+										</div>
+									</c:when>
+									<c:otherwise>
+										<div class="col-md-2 mb-2">
+											<label for="productNameDefault" value="상품명 기본"><spring:message code="shopping.product.name"/></label>
+											<input maxlength="50" name="productNameDefault" id="productNameDefault" type="text" class="form-control" value="${data.product.productNameDefault }" placeholder="">
+										</div>
+										<div class="col-md-2 mb-2">
+											<label for="productDetailDefault" value="상품설명 기본"><spring:message code="shopping.product.detail"/></label><br>
+											<input type="button" id="buttonProductDetailDefault" value="클릭시 작성 가능"/>
+										</div>
+									</c:otherwise>
+								</c:choose>
+								
+								<div class="col-md-2 mb-2">
+									<label for="productCode" value="상품 가격"><spring:message code="shopping.product.price"/></label>
+									<input maxlength="10" name="productPrice" id="productPrice" type="text" class="form-control" value="${data.product.productPrice }" placeholder="">
 								</div>
 								<div class="col-md-2 mb-2">
-									<label for="productNameKo">상품명 한국어</label>
-									<input maxlength="50" name="productNameKo" id="productNameKo" type="text" class="form-control" value="${data.product.productNameKo }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productNameUs">상품명 영어</label>
-									<input maxlength="50" name="productNameUs" id="productNameUs" type="text" class="form-control" value="${data.product.productNameUs }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productNameCn">상품명 중국어</label>
-									<input maxlength="50" name="productNameCn" id="productNameCn" type="text" class="form-control" value="${data.product.productNameCn }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productNameJp">상품명 일본어</label>
-									<input maxlength="50" name="productNameJp" id="productNameJp" type="text" class="form-control" value="${data.product.productNameJp }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productCode">상품 가격</label>
-									<input maxlength="10" name="productPrice" id="productPrice" type="text" class="form-control" value="${data.product.productPrice }" placeholder="<spring:message code="roomModify.ph.roomName"/>">
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="useYn">상품 매진 여부</label>
+									<label for="useYn" value="상품 매진 여부"><spring:message code="shopping.product.soldoutYn"/></label>
 									<select class="form-control" name="productSoldOutYn" id="productSoldOutYn">
 										<option ${data.product.productSoldOutYn eq 'N' ? 'selected':'' } value="N">판매 가능</option>
 										<option ${data.product.productSoldOutYn eq 'Y' ? 'selected':'' } value="Y">매진</option>
@@ -182,30 +222,6 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 										<option ${data.product.useYn eq 'Y' ? 'selected':'' } value="Y"><spring:message code="common.use"/></option>
 										<option ${data.product.useYn eq 'N' ? 'selected':'' } value="N"><spring:message code="common.notUse"/></option>
 									</select>
-								</div>
-								<div class="col-md-2 mb-2"></div><div class="col-md-2 mb-2"></div>
-								<c:if test="${accountTypeId == 2 }">
-								<div class="col-md-2 mb-2"></div>
-								</c:if>
-								<div class="col-md-2 mb-2" style="display:none;">
-									<label for="productDetailDefault">상품설명 기본</label><br>
-									<input type="button" id="buttonProductDetailDefault" value="클릭시 작성 가능"/>
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productDetailKo">상품설명 한국어</label><br>
-									<input type="button" id="buttonProductDetailKo" value="클릭시 작성 가능"/>
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productDetailUs">상품설명 영어</label><br>
-									<input type="button" id="buttonProductDetailUs" value="클릭시 작성 가능"/>
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productDetailCn">상품설명 중국어</label><br>
-									<input type="button" id="buttonProductDetailCn" value="클릭시 작성 가능"/>
-								</div>
-								<div class="col-md-2 mb-2">
-									<label for="productDetailJp">상품설명 일본어</label><br>
-									<input type="button" id="buttonProductDetailJp" value="클릭시 작성 가능"/>
 								</div>
 								<div id="productDetailDefault" style="display:none;">
 									<textarea class="summernote" name="productDetailDefault" placeholder="제품 상세 설명을 입력하세요."></textarea>

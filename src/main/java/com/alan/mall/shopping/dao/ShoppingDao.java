@@ -14,27 +14,27 @@ import com.alan.mall.shopping.vo.ProductVo;
 
 public interface ShoppingDao {
 	
-	public CategoryVo selectCategory(CategoryVo categoryVo) throws SQLException;
-	public ArrayList<CategoryVo> selectCategoryList(CategoryVo categoryVo) throws SQLException;
-	public int selectCategoryListCount(CategoryVo categoryVo) throws SQLException;
-	public int insertCategory(CategoryVo categoryVo) throws SQLException;
-	public int updateCategory(CategoryVo categoryVo) throws SQLException;
-	public int deleteCategory(CategoryVo categoryVo) throws SQLException;
-	public int deleteCategoryList(ArrayList<CategoryVo> categoryVoList) throws SQLException;
+	CategoryVo selectCategory(CategoryVo categoryVo) throws SQLException;
+	ArrayList<CategoryVo> selectCategoryList(CategoryVo categoryVo) throws SQLException;
+	int selectCategoryListCount(CategoryVo categoryVo) throws SQLException;
+	int insertCategory(CategoryVo categoryVo) throws SQLException;
+	int updateCategory(CategoryVo categoryVo) throws SQLException;
+	int deleteCategory(CategoryVo categoryVo) throws SQLException;
+	int deleteCategoryList(ArrayList<CategoryVo> categoryVoList) throws SQLException;
 	
-	public ArrayList<CategoryVo> selectCategoryIdListByCompanyId(CategoryVo categoryVo) throws SQLException;
+	ArrayList<CategoryVo> selectCategoryIdListByCompanyId(CategoryVo categoryVo) throws SQLException;
 	
-	public ProductVo selectProduct(ProductVo productVo) throws SQLException;
-	public ArrayList<ProductVo> selectProductList(ProductVo productVo) throws SQLException;
-	public int selectProductListCount(ProductVo productVo) throws SQLException;
-	public int insertProduct(ProductVo productVo) throws SQLException;
-	public int updateProduct(ProductVo productVo) throws SQLException;
-	public int deleteProduct(ProductVo productVo) throws SQLException;
-	public int deleteProductList(ArrayList<ProductVo> productVoList) throws SQLException;
+	ProductVo selectProduct(ProductVo productVo) throws SQLException;
+	ArrayList<ProductVo> selectProductList(ProductVo productVo) throws SQLException;
+	int selectProductListCount(ProductVo productVo) throws SQLException;
+	int insertProduct(ProductVo productVo) throws SQLException;
+	int updateProduct(ProductVo productVo) throws SQLException;
+	int deleteProduct(ProductVo productVo) throws SQLException;
+	int deleteProductList(ArrayList<ProductVo> productVoList) throws SQLException;
 	
-	public ArrayList<OrderDetailVo> selectOrderDetailList(OrderDetailVo orderDetailVo) throws SQLException;
-	public int selectOrderDetailListCount(OrderDetailVo orderDetailVo) throws SQLException;
-	public ArrayList<OrderVo> selectOrderList(OrderVo orderVo) throws SQLException;
-	public int selectOrderListCount(OrderVo orderVo) throws SQLException;
-	public int updateOrder(OrderVo orderVo) throws SQLException;
+	ArrayList<OrderDetailVo> selectOrderDetailList(OrderDetailVo orderDetailVo) throws SQLException;
+	int selectOrderDetailListCount(OrderDetailVo orderDetailVo) throws SQLException;
+	ArrayList<OrderVo> selectOrderList(OrderVo orderVo) throws SQLException;
+	int selectOrderListCount(OrderVo orderVo) throws SQLException;
+	int updateOrder(OrderVo orderVo) throws SQLException;
 }

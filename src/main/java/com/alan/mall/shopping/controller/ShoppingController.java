@@ -460,9 +460,10 @@ public class ShoppingController {
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public ModelAndView orders(HttpServletRequest req, ModelAndView mav, OrderVo orderVo, Locale locale ) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
-		mav.addObject("accountTypeId",accountVo.getAccountTypeId());
+		mav.addObject("accountTypeId",accountVo.getAccountTypeId());		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
+			orderVo.setCompanyId(accountVo.getCompanyId());
+		}
 		mav.addObject("data",shoppingService.getOrderList(orderVo, locale));
-		mav.addObject("accountTypeId",accountVo.getAccountTypeId());
 		mav.setViewName("/shopping/order");
 
 		return mav;

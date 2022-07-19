@@ -12,7 +12,6 @@ import org.springframework.context.annotation.ImportResource;
 import org.springframework.context.annotation.PropertySource;
 
 @SpringBootApplication
-@Configuration
 @EnableAutoConfiguration
 @ImportResource(value = {"classpath:spring/appServlet/servlet-context.xml",
 						"classpath:spring/root-context.xml"

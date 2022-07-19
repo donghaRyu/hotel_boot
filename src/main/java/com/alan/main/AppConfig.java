@@ -23,19 +23,12 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-@PropertySource({"classpath:config/${spring.profiles.active}.file.properties"
-				,"classpath:config/${spring.profiles.active}.redis.properties"
-				,"classpath:config/${spring.profiles.active}.resource.properties"
-				,"classpath:config/${spring.profiles.active}.websocket.properties"})
 public class AppConfig implements WebMvcConfigurer {
 	
 	private static final Logger logger = LoggerFactory.getLogger(AppConfig.class);
 	
 	@Autowired
 	ApplicationContext applicationContext;
-	
-	@Autowired
-	Environment env;
 	
 	private static final String profiles = System.getProperty("spring.profiles.active");
     

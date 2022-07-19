@@ -23,7 +23,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 @PropertySource("classpath:config/${spring.profiles.active}.mariaDB.properties")
-@MapperScan(value= {"com.alan.cms.*.dao"}, sqlSessionFactoryRef="sqlSessionTemplateHotel")
+@MapperScan(value= {"com.alan.cms.*.dao"}, sqlSessionFactoryRef="sqlSessionFactoryHotel")
 public class HotelDatabaseConfig implements WebMvcConfigurer {
 	
 	private static final Logger logger = LoggerFactory.getLogger(HotelDatabaseConfig.class);
