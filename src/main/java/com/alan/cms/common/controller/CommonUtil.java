@@ -33,9 +33,9 @@ public class CommonUtil {
 	
 	private static final Logger logger = LoggerFactory.getLogger(CommonUtil.class);
 	
-	@RequestMapping(value="/uploadSummernoteImageFile", produces = "application/json")
+	@RequestMapping(value="/uploadImageFile", produces = "application/json")
 	@ResponseBody
-	public String uploadSummernoteImageFile(@RequestParam("file") MultipartFile multipartFile) {
+	public String uploadImageFile(@RequestParam("file") MultipartFile multipartFile) {
 		
 		ObjectMapper mapper = new ObjectMapper();
 		ObjectNode jsonObject = mapper.createObjectNode();

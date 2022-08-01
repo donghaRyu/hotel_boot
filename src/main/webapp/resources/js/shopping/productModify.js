@@ -64,6 +64,7 @@ function updateProduct(){
 		,"productPrice"					: $("input[name=productPrice]").val()
 		,"productSoldOutYn"				: $("select[name=productSoldOutYn]").val()
 		,"useYn" 						: $("select[name=useYn]").val()
+		,"productImg"					: $("input[name=productImg]").val()
 	}
 	console.log(JSON.stringify(param));
 	$.ajax({

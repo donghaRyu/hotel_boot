@@ -123,6 +123,7 @@ _MULTILANG["category"] = '${category}';
 						<input type="hidden" name="productId" value="${data.product.productId }">
 						<input type="hidden" name="lang" value="${lang }">
 						<input type="hidden" name="companyId" value="${companyId }">
+						<input type="hidden" name="productImg" value="${productImg }">
 						<div class="form-group">
 							<div class="form-row" id="companyPositionInfoWrap">
 							<c:if test="${accountTypeId == 1 }">
@@ -223,6 +224,16 @@ _MULTILANG["category"] = '${category}';
 										<option ${data.product.useYn eq 'N' ? 'selected':'' } value="N"><spring:message code="common.notUse"/></option>
 									</select>
 								</div>
+								<div class="col-sm-12 col-md-12 excelUploadWrap">
+									<div class="filebox">
+										<label title="이미지파일 업로드" for="excelFile">이미지 파일 업로드</label>
+										<input type="file" id="imgUpload" name="imgUpload" class="upload-hidden" value="">
+										<c:if test="${data.product.productImg != null && data.product.productImg != '' && !empty data.product.productImg}">
+											<img src=${data.product.productImg }/>
+										</c:if>
+										<div id="imgShowing"></div>
+									</div>
+								</div>
 								<div id="productDetailDefault" style="display:none;">
 									<textarea class="summernote" name="productDetailDefault" placeholder="제품 상세 설명을 입력하세요."></textarea>
 								</div>
@@ -287,12 +298,14 @@ $(function(){
 			fontSizes: ['8','9','10','11','12','14','16','18','20','22','24','28','30','36','50','72'],
 			inheritPlaceholder: true,
 			height:300,
-			maximumImageFileSize: fileSize*1024*1024, //1kb
+			maximumImageFileSize: fileSize*1024*1024, //1MB
 			callbacks: {	//여기 부분이 이미지를 첨부하는 부분
 				onImageUpload : function(files) {
 					if(files[0].type.split("/")[1] == 'jpg' || files[0].type.split("/")[1] == 'jpeg' || files[0].type.split("/")[1] == 'png' || files[0].type.split("/")[1] == 'gif' || files[0].type.split("/")[1] == 'bmp') {
 						if(files[0].size <= fileSize*1024*1024){
 							uploadSummernoteImageFile(files[0],this);
+							console.log(files[0]);
+							console.log(files);
 						} else {
 							alert("파일 용량이 "+fileSize+"MB를 초과하였습니다. 용량을 확인해 주세요");
 						}
@@ -312,6 +325,7 @@ $(function(){
 				}
 			}
 	  });
+	//제품 상세 내용 summernote로 가져오기
 	$("textarea[name=productDetailDefault]").summernote('code','${data.product.productDetailDefault}');
 	$("textarea[name=productDetailKo]").summernote('code','${data.product.productDetailKo}');
 	$("textarea[name=productDetailUs]").summernote('code','${data.product.productDetailUs}');
@@ -345,18 +359,39 @@ $(function(){
 /**
 * 이미지 파일 업로드
 */
+$('#imgUpload').change(function(){
+	var file = $('#imgUpload').prop('files')[0];
+	var data = new FormData();
+	data.append("file", file);
+	$.ajax({
+		data : data,
+		type : "POST",
+		url : "/uploadImageFile",
+		cache : false,
+		contentType : false,
+		processData : false,
+		success : function(result) {
+			var tag = "<img src="+result.url+"/>";
+			$('input[name=productImg]').val(result.url);
+			$('#imgShowing').append(tag);
+		},
+		error : function(error) {
+			console.log("ajax에러 : ");
+			console.log(error)
+		}
+	});
+});
 function uploadSummernoteImageFile(file, editor) {
 	var data = new FormData();
 	data.append("file", file);
 	$.ajax({
 		data : data,
 		type : "POST",
-		url : "/uploadSummernoteImageFile",
+		url : "/uploadImageFile",
 		cache : false,
 		contentType : false,
 		processData : false,
 		success : function(result) {
-        	//항상 업로드된 파일의 url이 있어야 한다.
 			$(editor).summernote('insertImage', result.url);
 		},
 		error : function(error) {
