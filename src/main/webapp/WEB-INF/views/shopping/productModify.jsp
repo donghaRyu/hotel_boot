@@ -371,6 +371,7 @@ $('#imgUpload').change(function(){
 		contentType : false,
 		processData : false,
 		success : function(result) {
+			//미리보기 이미지 생성
 			var tag = "<img src="+result.url+"/>";
 			$('input[name=productImg]').val(result.url);
 			$('#imgShowing').append(tag);

@@ -219,6 +219,7 @@ _MULTILANG["categoryName"] = '${categoryName}';
 												</c:if>
 												<th class="excel-cell" keyParam="category_name" valueParam=<spring:message code="shopping.category.name"/>><spring:message code="shopping.category.name"/></th>
 												<th class="excel-cell" keyParam="product_name" valueParam=<spring:message code="shopping.product.name"/>><spring:message code="shopping.product.name"/></th>
+												<th valueParam="상품 이미지">상품 이미지</th>
 												<th class="excel-cell" keyParam="product_price" valueParam=<spring:message code="shopping.product.price"/>><spring:message code="shopping.product.price"/></th>
 												<th class="excel-cell" keyParam="product_sold_out_yn" valueParam=<spring:message code="shopping.product.soldoutYn"/>><spring:message code="shopping.product.soldoutYn"/></th>
 												<th class="excel-cell" keyParam="use_yn" valueParam=<spring:message code="common.useYn"/>><spring:message code="common.useYn"/></th>
@@ -262,6 +263,7 @@ _MULTILANG["categoryName"] = '${categoryName}';
 															</c:if>
 															<td>${product.categoryName }</td>
 															<td>${product.productName }</td>
+															<td><img id="img" src=${product.productImg } height="50" width="50" onclick="openImg();"/></td>
 															<td>${product.productPrice }</td>
 															<td>${product.productSoldOutYn }</td>
 															<td>${product.useYn}</td>
@@ -320,4 +322,10 @@ _MULTILANG["categoryName"] = '${categoryName}';
 	</div>
 </body>
 <script src="${resource_path }/lib/startbootstrap-sb-admin/js/sb-admin.min.js"></script>
+<script>
+	//이미지 클릭시 새창으로 이미지 열기(크게 보기)
+	function openImg(){
+		window.open($('#img').attr("src"));
+	}
+</script>
 </html>
