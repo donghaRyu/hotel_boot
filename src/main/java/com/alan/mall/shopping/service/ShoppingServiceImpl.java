@@ -72,6 +72,7 @@ public class ShoppingServiceImpl implements ShoppingService{
 		String categoryName = "";
 		if(categoryVo.getCurrPage() != 0) {
 			currPage = categoryVo.getCurrPage();
+			
 		}
 		if(categoryVo.getPageRow() != 0) {
 			pageRow = categoryVo.getPageRow();
@@ -97,25 +98,27 @@ public class ShoppingServiceImpl implements ShoppingService{
 		categoryVo.setLang(locale.getLanguage());
 		
 		
-		int total = 0;//shoppingDao.selectCategoryListCount(categoryVo);
+		int total = shoppingDao.selectCategoryListCount(categoryVo);
 		
-		try {
-			total = shoppingDao.selectCategoryListCount(categoryVo);
-		} catch (Exception e) {
-			// TODO: handle exception
-			logger.info("error : {}",e);
-		}
+//		try {
+//			total = shoppingDao.selectCategoryListCount(categoryVo);
+//		} catch (Exception e) {
+//			// TODO: handle exception
+//			logger.info("error : {}",e);
+//		}
 		QuerystringPageing paging = new QuerystringPageing(total, currPage, pageRow);
 
 		categoryVo.setStart((int)paging.getLimit().get("start"));
 		categoryVo.setEnd((int) paging.getLimit().get("end"));
+		
+		System.out.println(categoryVo.getStart());
+		System.out.println(categoryVo.getEnd());
 
 		resultMap.put("currPage",currPage);
 		resultMap.put("pageRow",pageRow);
 		resultMap.put("startDate", startDate);
 		resultMap.put("endDate", endDate);
 		resultMap.put("categoryName", categoryName);
-
 		resultMap.put("total",total);
 		resultMap.put("pagination",paging.getScript("frm",messageSource.getMessage("common.page.first", null, locale), messageSource.getMessage("common.page.prev", null, locale), messageSource.getMessage("common.page.next", null, locale), messageSource.getMessage("common.page.last", null, locale)));
 

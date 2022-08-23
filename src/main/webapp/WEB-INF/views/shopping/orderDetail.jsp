@@ -86,34 +86,20 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<!-- 엑셀 다운로드 관련 프로퍼티 설정 -->
 											<tr id="excelHeaderInfo" orderName="selectRoomList" searchFormId="frm" saveFileName="객실현황">
 												<!-- 다운로드-->
-												<th class="excel-cell" keyParam="ROWNUM" valueParam="번호"><spring:message code="common.rownum"/></th>
-												<th class="excel-cell" keyParam="COMPANY_NAME" valueParam="가맹점"><spring:message code="room.company"/></th>
-												<th class="excel-cell" keyParam="ROOM_BUILDING_TYPE_NAME" valueParam="건물"><spring:message code="shopping.product.name"/></th>
-												<th class="excel-cell" keyParam="ROOM_FLOOR_TYPE_NAME" valueParam="층"><spring:message code="room.floor"/></th>
-												<th class="excel-cell" keyParam="USE_YN" valueParam="사용여부"><spring:message code="shopping.product.price"/></th>
-												<th class="excel-cell" keyParam="USE_YN" valueParam="사용여부"><spring:message code="common.useYn"/></th>
-												<th class="excel-cell" keyParam="REGISTER_DATE" valueParam="등록일"><spring:message code="common.registerDate"/></th>
-												<th></th>
-											</tr>
-											<!-- 양식 다운로드 프로퍼티 설정 -->
-											<tr id="excelSampleHeaderInfo" saveFileName="객실등록" style="display: none;">
-												<th class="excel-cell" keyParam="COMPANY_ID" valueParam="가맹점"></th>
-												<th class="excel-cell" keyParam="ROOM_BUILDING_TYPE_ID" valueParam="건물"></th>
-												<th class="excel-cell" keyParam="ROOM_FLOOR_TYPE_ID" valueParam="층"></th>
-												<th class="excel-cell" keyParam="ROOM_TYPE_ID" valueParam="객실타입"></th>
-												<th class="excel-cell" keyParam="ROOM_NAME" valueParam="객실명"></th>
-												<th class="excel-cell" keyParam="USE_YN" valueParam="사용여부"></th>
+												<th><spring:message code="common.rownum"/></th>
+												<th><spring:message code="shopping.product.name"/></th>
+												<th>상품 갯수</th>
+												<th><spring:message code="shopping.product.price"/></th>
+												<th>주문 일시</th>
 											</tr>
 										</thead>
 										<tbody>
 											<c:forEach var="orderDetail" items="${data.orderDetailList }" varStatus="status">
 													<tr>
 														<td>${orderDetail.rownum }</td>
-														<td>${orderDetail.orderId }</td>
 														<td>${orderDetail.productName }</td>
 														<td>${orderDetail.orderDetailQuantity }
 														<td>${orderDetail.orderDetailPrice }</td>
-														<td>${orderDetail.useYn}</td>
 														<td><fmt:formatDate value="${orderDetail.registerDate}" pattern="yyyy-MM-dd HH:mm:ss" /></td>
 													</tr>
 											</c:forEach>
@@ -124,7 +110,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 						</div>
 						<div class="form-row">
 							<div class="col-md-12 mb-12 center-block">
-								<button class="btn btn-warning" onclick="javascript:moveToReutrnUrl('/shopping/orders');"><spring:message code="common.btn.cancel"/></button>
+								<button class="btn btn-warning" onclick="javascript:moveToReutrnUrl('/shopping/orders');">뒤로</button>
 							</div>
 						</div>
 					</div>
