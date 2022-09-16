@@ -211,7 +211,7 @@
 				<div class="modal-body" id="companyIdCheckBox">
 					<c:forEach var="companyIdList" items="${data.companyIdList }">
 						<div class="custom-control custom-checkbox">
-							<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateCheckList(); return false;" id="${companyIdList.companyId }" ${fn:contains(data.menu.accountTypeIdList, companyIdList.companyId) ? 'checked' : ''}>
+							<input type="checkbox" class="custom-control-input child-checkbox" onchange="javascript:updateCheckList(); return false;" id="${companyIdList.companyId }" ${fn:contains(data.menu.companyIdList, companyIdList.companyId) ? 'checked' : ''}>
 							<label class="custom-control-label" for="${companyIdList.companyId }">${companyIdList.companyName }</label>
 						</div>
 					</c:forEach>
