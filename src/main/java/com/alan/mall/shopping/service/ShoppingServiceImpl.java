@@ -557,13 +557,17 @@ public class ShoppingServiceImpl implements ShoppingService{
 	  * @작성일 : 2022. 6. 9.
 	  * @author : 최승환
 	  * @변경이력 : 
-	  * @Method 설명 : selectCategoryList와 유사한 비지니스로직인데 따로 둘 필요성이 있나. 책임분산 원칙을 적용해야하나. 
+	  * @Method 설명 : selectCategoryList와 유사한 비지니스로직인데 따로 둘 필요성이 있나. 책임분산 원칙을 적용해야하나. 상품쪽에서 사용하는 로직이므로 카테고리의 등록 날짜와는 무관
 	  */
 	@Override
 	public HashMap<String, Object> getProductCategoryInfoByCompanyId(ProductVo productVo, Locale locale) throws Exception {
 		HashMap<String,Object> resultMap = new HashMap<String,Object>();
 		HashMap<String,Object> map = new HashMap<String,Object>();
 		CategoryVo categoryVo = productVo;
+		//검색시 해당 카테고리 등록 날짜여부와 상관 없이 가져와야하므로 해당 data null 처리
+		categoryVo.setStartDate(null);
+		categoryVo.setEndDate(null);
+		
 		categoryVo.setLang(locale.getLanguage());
 
 		resultMap.put("categoryList", shoppingDao.selectCategoryList(categoryVo));
