@@ -21,6 +21,7 @@
 <spring:message code="room.reset.complete" var="roomResetComplete"/>
 <spring:message code="room.manage.stb" var="roomManageStb"/>
 <spring:message code="shopping.category.name" var="categoryName"/>
+<spring:message code="common.delete" var="commonDelete"/>
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -43,6 +44,7 @@ _MULTILANG["roomServerError"] = '${roomServerError}';
 _MULTILANG["roomResetComplete"] = '${roomResetComplete}';
 _MULTILANG["roomManageStb"] = '${roomManageStb}';
 _MULTILANG["categoryName"] = '${categoryName}';
+_MULTILANG["commonDelete"] = '${commonDelete}';
 
 </script>
 <link href="${resource_path }/lib/startbootstrap-sb-admin/vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">
@@ -169,12 +171,12 @@ _MULTILANG["categoryName"] = '${categoryName}';
 											<form id="productListExcel" method="post" enctype="multipart/form-data">
 												<div class="col-sm-12 col-md-12 excelUploadWrap">
 													<div class="filebox">
-														<input class="uploadName" id="uploadName" value="<spring:message code="room.btn.selectFile"/>" disabled="disabled">
+														<%-- <input class="uploadName" id="uploadName" value="<spring:message code="room.btn.selectFile"/>" disabled="disabled">
 														<label title="<spring:message code="room.title.findFile"/>" for="excelFile"><spring:message code="room.btn.findFile"/><img src="/resources/images/icon/icon_search_black.png"/></label>
 														<input type="file" id="excelFile" name="excelFile" class="upload-hidden" onchange="javascript:setExecFileName(this,'uploadName');">
-														<button title="<spring:message code="room.title.upload"/>" class="btn btn-primary" type="button" onclick="javascript:excelUpload('excelFile','productListExcel','/excel/productListExcelUpload');"><spring:message code="room.btn.upload"/></button>
+														<button title="<spring:message code="room.title.upload"/>" class="btn btn-primary" type="button" onclick="javascript:excelUpload('excelFile','productListExcel','/excel/productListExcelUpload');"><spring:message code="room.btn.upload"/></button> --%>
 														<div class="excel-upload-div">
-															<button title="<spring:message code="room.title.excelSample"/>" class="btn btn-white" type="button" onclick="javascript:excelSampleDownLoad('/excel/productSampleDownload');"><spring:message code="room.btn.excelSample"/><img src="/resources/images/icon/icon_download_black.png"/></button>
+															<%-- <button title="<spring:message code="room.title.excelSample"/>" class="btn btn-white" type="button" onclick="javascript:excelSampleDownLoad('/excel/productSampleDownload');"><spring:message code="room.btn.excelSample"/><img src="/resources/images/icon/icon_download_black.png"/></button> --%>
 															<button title="<spring:message code="room.title.excel"/>" class="btn btn-white" type="button" onclick="javascript:excelDownLoad();"><spring:message code="room.btn.excel"/><img src="/resources/images/icon/icon_download_black.png"/></button>
 														</div>
 													</div>
@@ -219,7 +221,7 @@ _MULTILANG["categoryName"] = '${categoryName}';
 												</c:if>
 												<th class="excel-cell" keyParam="category_name" valueParam=<spring:message code="shopping.category.name"/>><spring:message code="shopping.category.name"/></th>
 												<th class="excel-cell" keyParam="product_name" valueParam=<spring:message code="shopping.product.name"/>><spring:message code="shopping.product.name"/></th>
-												<th valueParam="상품 이미지">상품 이미지</th>
+												<th valueParam=<spring:message code="shopping.product.image"/>><spring:message code="shopping.product.image"/></th>
 												<th class="excel-cell" keyParam="product_price" valueParam=<spring:message code="shopping.product.price"/>><spring:message code="shopping.product.price"/></th>
 												<th class="excel-cell" keyParam="product_sold_out_yn" valueParam=<spring:message code="shopping.product.soldoutYn"/>><spring:message code="shopping.product.soldoutYn"/></th>
 												<th class="excel-cell" keyParam="use_yn" valueParam=<spring:message code="common.useYn"/>><spring:message code="common.useYn"/></th>
@@ -263,8 +265,15 @@ _MULTILANG["categoryName"] = '${categoryName}';
 															</c:if>
 															<td>${product.categoryName }</td>
 															<td>${product.productName }</td>
-															<td><img id="img" src=${product.productImg } height="50" width="50" onclick="openImg();"/></td>
-															<td>${product.productPrice }</td>
+															<c:choose>
+																<c:when test="${product.productImg eq null || product.productImg eq ''}">
+																	<td></td>
+																</c:when>
+																<c:otherwise>
+																	<td><img id="img${status.index }" src="${product.productImg }" height="50" width="50" onclick="openImg(${status.index });"/></td>
+																</c:otherwise>
+															</c:choose>
+															<td><fmt:formatNumber value="${product.productPrice }" pattern="#,###" /></td>
 															<td>${product.productSoldOutYn }</td>
 															<td>${product.useYn}</td>
 															<td><fmt:formatDate value="${product.registerDate}" pattern="yyyy-MM-dd HH:mm:ss" /></td>
@@ -324,8 +333,8 @@ _MULTILANG["categoryName"] = '${categoryName}';
 <script src="${resource_path }/lib/startbootstrap-sb-admin/js/sb-admin.min.js"></script>
 <script>
 	//이미지 클릭시 새창으로 이미지 열기(크게 보기)
-	function openImg(){
-		window.open($('#img').attr("src"));
+	function openImg(index){
+		window.open($('#img'+index).attr("src"));
 	}
 </script>
 </html>

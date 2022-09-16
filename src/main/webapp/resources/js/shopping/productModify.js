@@ -1,13 +1,13 @@
 function updateProduct(){
 	if($("select[name=companyId]").val() == 0){
-		defaultAlert(_MULTILANG.roomModifyNocompany, null, function(){
+		defaultAlert("가맹점이 선택되지 않았습니다.", null, function(){
 			$("select[name=companyId]").focus();
 		}, null);
 		return;
 	}
 	
 	if($("select[name=productCode]").val() == 0){
-		defaultAlert(_MULTILANG.roomModifyNocompany, null, function(){
+		defaultAlert("상품코드가 입력되지 않았습니다.", null, function(){
 			$("select[name=productCode]").focus();
 		}, null);
 		return;
@@ -15,13 +15,13 @@ function updateProduct(){
 	
 	if(isNull($("input[name=productNameDefault]").val()) && isNull($("input[name=productNameKo]").val()) 
 		&& isNull($("input[name=productNameUs]").val()) && isNull($("input[name=productNameCn]").val()) && isNull($("input[name=productNameJp]").val())){
-		defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
+		defaultAlert("상품이름이 입력되지 않았습니다.", null, function(){
 			$("input[name=productNameKo]").focus();
 		}, null);
 		return;
 	}
 	if(isNull($("input[name=productPrice]").val())){
-		defaultAlert(_MULTILANG.roomModifyNoroom, null, function(){
+		defaultAlert("상품금액이 입력되지 않았습니다.", null, function(){
 			$("input[name=productPrice]").focus();
 		}, null);
 		return;

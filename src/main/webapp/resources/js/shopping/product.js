@@ -17,7 +17,8 @@ $(document).ready(function(){
 function removeProductList(){
 
 	defaultConfirm(
-	"선택하신 상품 정보가 삭제 됩니다. 정말 삭제 하시겟습니까?"
+	_MULTILANG.commonDelete
+	//"선택하신 상품 정보가 삭제 됩니다. 정말 삭제 하시겟습니까?"
 	//확인
 	,function(){
 		var paramArray = [];

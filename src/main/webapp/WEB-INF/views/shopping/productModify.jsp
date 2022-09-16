@@ -98,23 +98,23 @@ _MULTILANG["category"] = '${category}';
 				<!-- Breadcrumbs-->
 				<div class="common-title">
 					<ol class="breadcrumb">
-						<li class="breadcrumb-item">쇼핑 관리</li>
-						<li class="breadcrumb-item"><a href="/shopping/products">상품 정보</a></li>
+						<li class="breadcrumb-item"><spring:message code="shopping.shopping.manage"/></li>
+						<li class="breadcrumb-item"><a href="/shopping/products"><spring:message code="shopping.product.info"/></a></li>
 						<c:choose>
 							<c:when test="${empty data.product }">
-								<li class="breadcrumb-item active">상품 정보 등록</li>
+								<li class="breadcrumb-item active"><spring:message code="shopping.product.info"/> <spring:message code="registration"/></li>
 							</c:when>
 							<c:otherwise>
-								<li class="breadcrumb-item active">상품 정보 변경</li>
+								<li class="breadcrumb-item active"><spring:message code="shopping.product.info"/> <spring:message code="modify"/></li>
 							</c:otherwise>
 						</c:choose>
 					</ol>
 					<c:choose>
 						<c:when test="${empty data.product }">
-							상품 정보 등록
+							<spring:message code="shopping.product.info"/> <spring:message code="registration"/>
 						</c:when>
 						<c:otherwise>
-							상품 정보 변경
+							<spring:message code="shopping.product.info"/> <spring:message code="modify"/>
 						</c:otherwise>
 					</c:choose>
 				</div>
@@ -171,7 +171,7 @@ _MULTILANG["category"] = '${category}';
 										</div>
 										<div class="col-md-2 mb-2">
 											<label for="productDetailUs" value="상품설명 영어"><spring:message code="shopping.product.detail"/></label><br>
-											<input type="button" id="buttonProductDetailUs" value="클릭시 작성 가능"/>
+											<input type="button" id="buttonProductDetailUs" value="Can be written when clicked"/>
 										</div>
 									</c:when>
 									<c:when test="${lang == 'cn' }">
@@ -181,7 +181,7 @@ _MULTILANG["category"] = '${category}';
 										</div>
 										<div class="col-md-2 mb-2">
 											<label for="productDetailCn" value="상품설명 중국어"><spring:message code="shopping.product.detail"/></label><br>
-											<input type="button" id="buttonProductDetailCn" value="클릭시 작성 가능"/>
+											<input type="button" id="buttonProductDetailCn" value="点击时可以写入"/>
 										</div>
 									</c:when>
 									<c:when test="${lang == 'jp' }">
@@ -191,7 +191,7 @@ _MULTILANG["category"] = '${category}';
 										</div>
 										<div class="col-md-2 mb-2">
 											<label for="productDetailJp" value="상품설명 일본어"><spring:message code="shopping.product.detail"/></label><br>
-											<input type="button" id="buttonProductDetailJp" value="클릭시 작성 가능"/>
+											<input type="button" id="buttonProductDetailJp" value="クリックで書き込み可能"/>
 										</div>
 									</c:when>
 									<c:otherwise>
@@ -213,8 +213,8 @@ _MULTILANG["category"] = '${category}';
 								<div class="col-md-2 mb-2">
 									<label for="useYn" value="상품 매진 여부"><spring:message code="shopping.product.soldoutYn"/></label>
 									<select class="form-control" name="productSoldOutYn" id="productSoldOutYn">
-										<option ${data.product.productSoldOutYn eq 'N' ? 'selected':'' } value="N">판매 가능</option>
-										<option ${data.product.productSoldOutYn eq 'Y' ? 'selected':'' } value="Y">매진</option>
+										<option ${data.product.productSoldOutYn eq 'N' ? 'selected':'' } value="N"><spring:message code="sale"/></option>
+										<option ${data.product.productSoldOutYn eq 'Y' ? 'selected':'' } value="Y"><spring:message code="soldout"/></option>
 									</select>
 								</div>
 								<div class="col-md-2 mb-2">
@@ -226,10 +226,10 @@ _MULTILANG["category"] = '${category}';
 								</div>
 								<div class="col-sm-12 col-md-12 excelUploadWrap">
 									<div class="filebox">
-										<label title="이미지파일 업로드" for="excelFile">이미지 파일 업로드</label>
-										<input type="file" id="imgUpload" name="imgUpload" class="upload-hidden" value="">
+										<label title="대표 이미지파일 업로드" for="excelFile"><spring:message code="image.upload"/></label>
+										<input type="file" id="imgUpload" name="imgUpload" class="upload-hidden" value="123">
 										<c:if test="${data.product.productImg != null && data.product.productImg != '' && !empty data.product.productImg}">
-											<img src=${data.product.productImg }/>
+											<img src=${data.product.productImg }>
 										</c:if>
 										<div id="imgShowing"></div>
 									</div>
@@ -265,7 +265,7 @@ _MULTILANG["category"] = '${category}';
 							</div>
 						</div>
 					</div>
-					<div class="card-footer small text-muted"><spring:message code="roomModify.cm"/></div>
+					<div class="card-footer small text-muted"></div>
 				</div>
 			</div>
 			<!-- 푸터 공통-->
@@ -372,7 +372,7 @@ $('#imgUpload').change(function(){
 		processData : false,
 		success : function(result) {
 			//미리보기 이미지 생성
-			var tag = "<img src="+result.url+"/>";
+			var tag = "<img src="+result.url+">";
 			$('input[name=productImg]').val(result.url);
 			$('#imgShowing').append(tag);
 		},

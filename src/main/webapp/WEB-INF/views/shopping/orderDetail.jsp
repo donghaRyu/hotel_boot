@@ -68,10 +68,10 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 				<!-- Breadcrumbs-->
 				<div class="common-title">
 					<ol class="breadcrumb">
-						<li class="breadcrumb-item"><spring:message code="room.nav1"/></li>
-						<li class="breadcrumb-item active"><a href="/rooms"><spring:message code="room.nav2"/></a></li>
+						<li class="breadcrumb-item"><spring:message code="shopping.shopping.manage"/></li>
+						<li class="breadcrumb-item active"><a href="#"><spring:message code="shopping.order.detail"/></a></li>
 					</ol>
-					<spring:message code="room.title"/>
+					<spring:message code="shopping.order.detail"/>
 				</div>
 				<div class="card mb-3 common-card">
 					<div class="card-body">
@@ -88,9 +88,9 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 												<!-- 다운로드-->
 												<th><spring:message code="common.rownum"/></th>
 												<th><spring:message code="shopping.product.name"/></th>
-												<th>상품 갯수</th>
+												<th><spring:message code="shopping.product.quantity"/></th>
 												<th><spring:message code="shopping.product.price"/></th>
-												<th>주문 일시</th>
+												<th><spring:message code="common.registerDate"/></th>
 											</tr>
 										</thead>
 										<tbody>
@@ -99,7 +99,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 														<td>${orderDetail.rownum }</td>
 														<td>${orderDetail.productName }</td>
 														<td>${orderDetail.orderDetailQuantity }
-														<td>${orderDetail.orderDetailPrice }</td>
+														<td><fmt:formatNumber value="${orderDetail.orderDetailPrice}" pattern="#,###" /></td>
 														<td><fmt:formatDate value="${orderDetail.registerDate}" pattern="yyyy-MM-dd HH:mm:ss" /></td>
 													</tr>
 											</c:forEach>
@@ -110,7 +110,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 						</div>
 						<div class="form-row">
 							<div class="col-md-12 mb-12 center-block">
-								<button class="btn btn-warning" onclick="javascript:moveToReutrnUrl('/shopping/orders');">뒤로</button>
+								<button class="btn btn-warning" onclick="javascript:moveToReutrnUrl('/shopping/orders');"><spring:message code="common.page.prev"/></button>
 							</div>
 						</div>
 					</div>

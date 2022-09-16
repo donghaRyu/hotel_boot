@@ -70,23 +70,23 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 				<!-- Breadcrumbs-->
 				<div class="common-title">
 					<ol class="breadcrumb">
-						<li class="breadcrumb-item"><spring:message code="roomModify.nav1"/></li>
-						<li class="breadcrumb-item"><a href="/rooms"><spring:message code="roomModify.nav2"/></a></li>
+						<li class="breadcrumb-item"><spring:message code="shopping.shopping.manage"/></li>
+						<li class="breadcrumb-item"><a href="/rooms"><spring:message code="shopping.category"/></a></li>
 						<c:choose>
 							<c:when test="${empty data.category }">
-								<li class="breadcrumb-item active"><spring:message code="roomModify.nav3"/></li>
+								<li class="breadcrumb-item active"><spring:message code="shopping.category"/> <spring:message code="registration"/></li>
 							</c:when>
 							<c:otherwise>
-								<li class="breadcrumb-item active"><spring:message code="roomModify.nav4"/></li>
+								<li class="breadcrumb-item active"><spring:message code="shopping.category"/> <spring:message code="modify"/></li>
 							</c:otherwise>
 						</c:choose>
 					</ol>
 					<c:choose>
 						<c:when test="${empty data.category }">
-							<spring:message code="roomModify.nav3"/>
+							<spring:message code="shopping.category"/> <spring:message code="registration"/>
 						</c:when>
 						<c:otherwise>
-							<spring:message code="roomModify.nav4"/>
+							<spring:message code="shopping.category"/> <spring:message code="modify"/>
 						</c:otherwise>
 					</c:choose>
 				</div>
@@ -169,7 +169,7 @@ _MULTILANG["commonNotUse"] = '${commonNotUse}';
 							</div>
 						</div>
 					</div>
-					<div class="card-footer small text-muted"><spring:message code="roomModify.cm"/></div>
+					<div class="card-footer small text-muted"></div>
 				</div>
 			</div>
 			<!-- 푸터 공통-->

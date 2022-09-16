@@ -77,7 +77,8 @@ function removeCategoryList(){
  */
 function removeCategory(categoryId,companyId){
 	defaultConfirm(
-	"카테고리 삭제시 관련된 모든 데이터 (상품정보)가 삭제 됩니다. 정말 삭제 하시겟습니까?"
+	_MULTILANG.commonDelete
+	//"카테고리 삭제시 관련된 모든 데이터 (상품정보)가 삭제 됩니다. 정말 삭제 하시겟습니까?"
 	//확인
 	,function(){
 		var param = {

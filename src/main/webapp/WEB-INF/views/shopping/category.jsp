@@ -20,6 +20,7 @@
 <spring:message code="room.server.error" var="roomServerError"/>
 <spring:message code="room.reset.complete" var="roomResetComplete"/>
 <spring:message code="room.manage.stb" var="roomManageStb"/>
+<spring:message code="common.delete" var="commonDelete"/>
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -42,6 +43,7 @@ _MULTILANG["roomNoExcel"] = '${roomNoExcel}';
 _MULTILANG["roomServerError"] = '${roomServerError}';
 _MULTILANG["roomResetComplete"] = '${roomResetComplete}';
 _MULTILANG["roomManageStb"] = '${roomManageStb}';
+_MULTILANG["commonDelete"] = '${commonDelete}';
 
 </script>
 <link href="${resource_path }/lib/startbootstrap-sb-admin/vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">

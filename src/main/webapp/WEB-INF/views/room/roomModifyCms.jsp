@@ -131,7 +131,7 @@ _MULTILANG["commonRequirLogin"] = '${commonRequirLogin}';
 							</div>
 						</div>
 					</div>
-					<div class="card-footer small text-muted"><spring:message code="roomModify.cm"/></div>
+					<div class="card-footer small text-muted"></div>
 				</div>
 			</div>
 			<!-- 푸터 공통-->

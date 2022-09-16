@@ -130,8 +130,8 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<div class="col-sm-2 search-form-cell">
 												<select class="form-control full-width" name="receiptStatusForm" id="receiptStatusForm">
 													<option	value=""><spring:message code="common.all"/></option>
-													<option ${data.receiptStatus eq 'N' ? 'selected' : '' } value="N">미수령</option>
-													<option ${data.receiptStatus eq 'Y' ? 'selected' : '' } value="Y">수령</option>
+													<option ${data.receiptStatus eq 'N' ? 'selected' : '' } value="N"><spring:message code="not.received"/></option>
+													<option ${data.receiptStatus eq 'Y' ? 'selected' : '' } value="Y"><spring:message code="receipt"/></option>
 												</select>
 											</div>
 										</div>
@@ -140,17 +140,17 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<div class="col-sm-2 search-form-cell">
 												<input class="form-control full-width" name="roomNameForm" id="roomNameForm" value="${data.roomName }"/>
 											</div>
-											<label for="useYnForm" class="col-sm-1 control-label search-form-cell">주문 번호:</label>
+											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.num"/>:</label>
 											<div class="col-sm-2 search-form-cell">
 												<input class="form-control full-width" name="orderCodeForm" id="orderCodeForm" value="${data.orderCode }"/>
 											</div>
 										</div>
 										<div class="form-inline form-group search-form-row">
-											<label for="useYnForm" class="col-sm-1 control-label search-form-cell">주문자:</label>
+											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.person"/>:</label>
 											<div class="col-sm-2 search-form-cell">
 												<input class="form-control full-width" name="orderPersonForm" id="orderPersonForm" value="${data.orderPerson }"/>
 											</div>
-											<label for="useYnForm" class="col-sm-1 control-label search-form-cell">핸드폰 번호:</label>
+											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.phone"/>:</label>
 											<div class="col-sm-2 search-form-cell">
 												<input class="form-control full-width" name="orderPhoneForm" id="orderPhoneForm" value="${data.orderPhone }"/>
 											</div>
@@ -227,37 +227,37 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<c:choose>
 												<c:when test="${not empty data.orderList }">
 													<c:forEach var="order" items="${data.orderList }" varStatus="status">
-															<tr>
-																<td style="cursor:pointer;" onclick="javascript:moveToPageWithReturnUrl('/shopping/order/${order.orderId}');">${order.rownum }</td>
+															<tr style="cursor:pointer;" onclick="javascript:moveToPageWithReturnUrl('/shopping/order/${order.orderId}');">
+																<td>${order.rownum }</td>
 																<c:if test="${accountTypeId == 1 }">
 																	<td>${order.companyName }</td>
 																</c:if>
 																<td>${order.roomName }
-																<td>${order.orderTotalPrice }</td>
+																<td><fmt:formatNumber value="${order.orderTotalPrice}" pattern="#,###" /></td>
 																<td>${order.orderPerson }</td>
 																<td>${order.orderPhone }</td>
 																<td>
 																	<c:choose>
 																		<c:when test="${order.orderStatus eq '1' }">
-																		완료
+																		<spring:message code="shopping.order.success"/>
 																		</c:when>
 																		<c:when test="${order.orderStatus eq '2' }">
-																		실패
+																		<spring:message code="shopping.order.failure"/>
 																		</c:when>
 																		<c:when test="${order.orderStatus eq '3' }">
-																		취소
+																		<spring:message code="shopping.order.cancle"/>
 																		</c:when>
 																		<c:otherwise>
-																		진행중
+																		<spring:message code="shopping.order.processing"/>
 																		</c:otherwise>
 																	</c:choose>
 																</td>
-																<td>
+																<td onclick="event.cancelBubble=true">
 																	<select id="receiptStatusSelect${order.orderId}" name="receiptStatusSelect${order.orderId}" >
-																		<option ${order.receiptStatus eq '0' ? 'selected' : '' } value="0" style="color:#006760">프론트 미수령</option>
-																		<option ${order.receiptStatus eq '1' ? 'selected' : '' } value="1">프론트 수령</option>
-																		<option ${order.receiptStatus eq '2' ? 'selected' : '' } value="2" style="color:red">택배 미수령</option>
-																		<option ${order.receiptStatus eq '3' ? 'selected' : '' } value="3">택배 수령</option>
+																		<option ${order.receiptStatus eq '0' ? 'selected' : '' } value="0"><spring:message code="front.desk"/> <spring:message code="not.received"/></option>
+																		<option ${order.receiptStatus eq '1' ? 'selected' : '' } value="1"><spring:message code="front.desk"/> <spring:message code="receipt"/></option>
+																		<option ${order.receiptStatus eq '2' ? 'selected' : '' } value="2"><spring:message code="parcel"/> <spring:message code="not.received"/></option>
+																		<option ${order.receiptStatus eq '3' ? 'selected' : '' } value="3"><spring:message code="parcel"/> <spring:message code="receipt"/></option>
 																	</select>
 																</td>
 																
