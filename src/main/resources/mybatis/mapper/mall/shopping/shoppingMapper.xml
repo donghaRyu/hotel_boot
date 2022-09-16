@@ -63,7 +63,9 @@
 			</choose>
 		</if>
 		order by rownum desc
+		<if test='start != null and end != null and end != 0'>
 		limit #{start}, #{end}
+		</if>
 	</select>
 	
 	<!-- 카테고리 total count -->
@@ -304,7 +306,9 @@
 			</choose>
 		</if>
 		order by rownum desc
+		<if test='start != null and end != null and end != 0'>
 		limit #{start}, #{end}
+		</if>
 	</select>
 	
 	<select id="selectProductListCount" parameterType="productVo" resultType="int">
