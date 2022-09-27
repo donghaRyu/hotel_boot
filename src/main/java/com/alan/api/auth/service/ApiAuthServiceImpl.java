@@ -232,6 +232,7 @@ public class ApiAuthServiceImpl implements ApiAuthService{
 
 	    	restResultVo.setResult(Constant.XHR_REQUEST_SUCCESS);
 			HashMap<String,Object> data = new HashMap<String,Object>();
+			data.put("accountId",accountAuthVo.getAccountId());
 			data.put("accessToken", accessToken);
 			restResultVo.setData(data);
 			return new ResponseEntity<RestResultVo>(restResultVo,HttpStatus.OK);

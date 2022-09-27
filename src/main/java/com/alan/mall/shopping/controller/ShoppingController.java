@@ -237,7 +237,7 @@ public class ShoppingController {
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
 	public HashMap<String,Object> removeCategorysProc(HttpServletRequest req, @RequestBody ArrayList<CategoryVo> categoryVoList, Locale locale) throws Exception {
-		
+		System.out.println("카테고리 삭제 진행!!!!!!!!!!!");
 		return shoppingService.removeCategoryList(categoryVoList, locale);
 	}
 	

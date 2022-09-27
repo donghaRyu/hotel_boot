@@ -22,7 +22,7 @@ function loginCheck(){
 		,success : function(result, status, xhr) {
 			if(result.isLogined){
 				defaultAlert(result.msg,null,function(){
-					location.href = "/rooms";
+					location.href = "/account/"+result.accountId;
 				});
 			}
 		}
@@ -116,7 +116,8 @@ function login(){
 					  		}
 
 					  		if(result.result === XHR_REQUEST_SUCCESS){
-					  			location.href = "/rooms?lang=" + $("#lang").val();
+								location.href = "/account/"+result.data.accountId;
+					  			//location.href = "/rooms?lang=" + $("#lang").val();
 					  		}else{
 					  			defaultAlert(result.msg);
 					  		}

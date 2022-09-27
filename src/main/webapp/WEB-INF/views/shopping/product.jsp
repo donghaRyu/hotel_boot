@@ -255,7 +255,7 @@ _MULTILANG["commonDelete"] = '${commonDelete}';
 														<tr>
 															<td>
 																<div class="custom-control custom-checkbox">
-																	<input id="product_checkbox_${status.index}" product-id="${product.categoryId}" company-id="${product.companyId }" type="checkbox" name="product_checkbox" class="custom-control-input" onchange="javascript:checkBoxOneCheck(this,'product_checkbox_all');">
+																	<input id="product_checkbox_${status.index}" product-id="${product.productId}" company-id="${product.companyId }" type="checkbox" name="product_checkbox" class="custom-control-input" onchange="javascript:checkBoxOneCheck(this,'product_checkbox_all');">
 																	<label class="custom-control-label" for="product_checkbox_${status.index}"></label>
 																</div>
 															</td>

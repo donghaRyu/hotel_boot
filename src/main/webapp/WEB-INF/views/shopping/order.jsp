@@ -81,6 +81,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 							<input type="hidden" name="orderStatus" value="${data.orderStatus }">
 							<input type="hidden" name="companyId" value="${data.companyId}">
 							<input type="hidden" name="roomName" value="${data.roomName }">
+							<input type="hidden" name="orderCode" value="${data.orderCode }">
 							<input type="hidden" name="orderPerson" value="${data.orderPerson }">
 							<input type="hidden" name="orderPhone" value="${data.orderPhone }">
 						</form>
@@ -121,9 +122,10 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 											<div class="col-sm-2 search-form-cell">
 												<select class="form-control full-width" name="orderStatusForm" id="orderStatusForm">
 													<option	value=""><spring:message code="common.all"/></option>
-													<option ${data.orderStatus eq '0' ? 'selected' : '' } value="0"><spring:message code="shopping.order.failure"/></option>
+													<option ${data.orderStatus eq '0' ? 'selected' : '' } value="0"><spring:message code="shopping.order.processing"/></option>
+													<option ${data.orderStatus eq '2' ? 'selected' : '' } value="2"><spring:message code="shopping.order.failure"/></option>
 													<option ${data.orderStatus eq '1' ? 'selected' : '' } value="1"><spring:message code="shopping.order.success"/></option>
-													<option ${data.orderStatus eq '2' ? 'selected' : '' } value="2"><spring:message code="shopping.order.cancle"/></option>
+													<option ${data.orderStatus eq '3' ? 'selected' : '' } value="3"><spring:message code="shopping.order.cancle"/></option>
 												</select>
 											</div>
 											<label for="useYnForm" class="col-sm-1 control-label search-form-cell"><spring:message code="shopping.order.getYn"/>:</label>
@@ -213,7 +215,8 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 												<c:if test="${accountTypeId == 1 }">
 													<th class="excel-cell" keyParam="company_name" valueParam=<spring:message code="room.company"/>><spring:message code="room.company"/></th>
 												</c:if>
-												<th class="excel-cell" keyParam="room_name" valueParam=<spring:message code="noticeLog.roomName"/>><spring:message code="noticeLog.roomName"/></th>
+												<th class="excel-cell" keyParam="order_code" valueParam=<spring:message code="shopping.order.num"/>><spring:message code="shopping.order.num"/></th>
+												<th class="excel-cell" keyParam="room_name" valueParam=<spring:message code="shopping.order.person"/>><spring:message code="noticeLog.roomName"/></th>
 												<th class="excel-cell" keyParam="order_total_price" valueParam=<spring:message code="shopping.product.total.price"/>><spring:message code="shopping.product.total.price"/></th>
 												<th class="excel-cell" keyParam="order_person" valueParam=<spring:message code="shopping.order.person"/>><spring:message code="shopping.order.person"/></th>
 												<th class="excel-cell" keyParam="order_phone" valueParam=<spring:message code="shopping.order.phone"/>><spring:message code="shopping.order.phone"/></th>
@@ -232,6 +235,7 @@ _MULTILANG["roomManageStb"] = '${roomManageStb}';
 																<c:if test="${accountTypeId == 1 }">
 																	<td>${order.companyName }</td>
 																</c:if>
+																<td>${order.orderCode }</td>
 																<td>${order.roomName }
 																<td><fmt:formatNumber value="${order.orderTotalPrice}" pattern="#,###" /></td>
 																<td>${order.orderPerson }</td>

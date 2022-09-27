@@ -226,6 +226,10 @@
 			<if test='companyId != null and companyId !=0'>
 			,COMPANY_ID	= #{companyId}
 			</if>
+			<!-- 추후 권한 관련 추가/수정시 하단 쿼리 삭제 필요 -->
+			<if test='accountTypeId == 1'>
+			,COMPANY_ID = null
+			</if>
 			,ACCOUNT_NAME = #{accountName}
 			,ACCOUNT_TEL = #{accountTel}
 			,ACCOUNT_EMAIL = #{accountEmail}

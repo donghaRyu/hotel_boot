@@ -504,7 +504,7 @@
 				</otherwise>
 			</choose>
 			,a.use_yn
-			,a.register_date
+			,DATE_FORMAT(a.register_date,'%Y-%m-%d %H:%i:%s') as register_date
 			,row_number() over(order by a.category_id asc) as rownum
 			,b.company_name
 		from mall_solution.category a
@@ -575,7 +575,7 @@
 			,a.product_price
 			,a.product_sold_out_yn
 			,a.use_yn
-			,a.register_date
+			,DATE_FORMAT(a.register_date,'%Y-%m-%d %H:%i:%s') as register_date
 			,row_number() over(order by a.product_id asc) as rownum
 			,b.company_name
 		from mall_solution.product a
@@ -633,7 +633,7 @@
 			,a.order_person
 			,a.order_phone
 			,a.receipt_status
-			,a.register_date
+			,DATE_FORMAT(a.register_date,'%Y-%m-%d %H:%i:%s') as register_date
 			,row_number() over(order by a.order_id asc) as rownum
 			,b.company_name
 			,c.room_name

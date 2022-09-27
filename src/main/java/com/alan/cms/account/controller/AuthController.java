@@ -75,11 +75,11 @@ public class AuthController {
 		res.addCookie(cookie);
 
 		AccountAuthVo accountAuthVo = (AccountAuthVo)valueOpsDataBase0.get(Constant.AUTH + accessToken);
-
     	if(!StringUtils.isEmpty(accountAuthVo)) {
     		valueOpsDataBase0.set(Constant.AUTH + accessToken, accountAuthVo, Constant.REDIS_AUTH_ACCOUNT_SESSION_TIMEOUT_SECOND, TimeUnit.SECONDS);
     		resultMap.put("isLogined", true);
     		resultMap.put("msg", messageSource.getMessage("login.sign.already", null, locale));
+    		resultMap.put("accountId", accountAuthVo.getAccountId());
     	}
 		return resultMap;
 	}

@@ -224,7 +224,7 @@
 	    from category
 	    WHERE
 	    <foreach open="(" close=")" collection="list" item="categoryVo" separator="OR" index="index">
-			(category_id = #{categoryId})
+			(category_id = #{categoryVo.categoryId})
 	    </foreach>
 	</delete>
 	
@@ -503,6 +503,7 @@
 			,a.order_status 
 			,a.order_person
 			,a.order_phone
+			,a.order_code
 			,a.receipt_status
 			,a.register_date
 			,row_number() over(order by a.order_id asc) as rownum
@@ -527,13 +528,13 @@
 			and c.room_name like CONCAT('%', #{roomName}, '%')
 		</if>
 		<if test='orderCode != null and orderCode != ""'>
-			and a.order_code = #{orderCode}
+			and a.order_code like CONCAT('%', #{orderCode}, '%')
 		</if>
 		<if test='orderPerson != null and orderPerson != ""'>
 			and a.order_person like CONCAT('%', #{orderPerson}, '%')
 		</if>
 		<if test='orderPhone != null and orderPhone != ""'>
-			and a.order_phone = #{orderPhone}
+			and a.order_phone like CONCAT('%', #{orderPhone}, '%')
 		</if>
 		<if test='orderStatus != null and orderStatus != ""'>
 			and a.order_status = #{orderStatus}
@@ -554,11 +555,14 @@
 				,a.room_id
 				,a.order_total_price
 				,a.order_status
+				,a.order_code
 				,a.order_person
 				,a.order_phone
 				,a.receipt_status
 				,a.register_date
 			from `order` a
+			left join hotel_solution.room c
+				on a.room_id = c.room_id
 			where 1=1
 			<if test='startDate != null and startDate != ""'>
 				and a.register_date <![CDATA[>=]]> #{startDate}
@@ -576,13 +580,13 @@
 				and c.room_name like CONCAT('%', #{roomName}, '%')
 			</if>
 			<if test='orderCode != null and orderCode != ""'>
-				and a.order_code = #{orderCode}
+				and a.order_code like CONCAT('%', #{orderCode}, '%')
 			</if>
 			<if test='orderPerson != null and orderPerson != ""'>
 				and a.order_person like CONCAT('%', #{orderPerson}, '%')
 			</if>
 			<if test='orderPhone != null and orderPhone != ""'>
-				and a.order_phone = #{orderPhone}
+				and a.order_phone like CONCAT('%', #{orderPhone}, '%')
 			</if>
 			<if test='orderStatus != null and orderStatus != ""'>
 				and a.order_status = #{orderStatus}

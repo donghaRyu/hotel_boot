@@ -123,7 +123,7 @@ _MULTILANG["category"] = '${category}';
 						<input type="hidden" name="productId" value="${data.product.productId }">
 						<input type="hidden" name="lang" value="${lang }">
 						<input type="hidden" name="companyId" value="${companyId }">
-						<input type="hidden" name="productImg" value="${productImg }">
+						<input type="hidden" name="productImg" value="${data.product.productImg }">
 						<div class="form-group">
 							<div class="form-row" id="companyPositionInfoWrap">
 							<c:if test="${accountTypeId == 1 }">

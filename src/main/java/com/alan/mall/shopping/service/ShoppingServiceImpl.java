@@ -314,6 +314,7 @@ public class ShoppingServiceImpl implements ShoppingService{
 				resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
 			}
 		} catch (Exception e) {
+			logger.debug("{}->",e);
 			resultMap.put("result", Constant.XHR_REQUEST_FAIL);
 			resultMap.put("msg", messageSource.getMessage("common.remove.fail", null, locale));
 			return resultMap;

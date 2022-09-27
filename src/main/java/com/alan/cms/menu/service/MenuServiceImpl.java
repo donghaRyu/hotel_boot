@@ -403,7 +403,7 @@ public class MenuServiceImpl implements MenuService {
 				if(childMenuList.size() > 0) {
 					String [] beforeAccountTypeIdListArr = beforeAccountTypeIdList.split(",");
 					ArrayList<String> minus = new ArrayList<String>();
-					//삭제된 값이 있는지 체크
+					//삭제된 값이 있는지 체크 권한 0,318(기존) 0(새로 입력)
 					for(String id : beforeAccountTypeIdListArr) {
 						if(!accountTypeIdList.contains(id)) {
 							minus.add(id);
@@ -418,7 +418,7 @@ public class MenuServiceImpl implements MenuService {
 						ArrayList<String> childAccountTypeIdArrayList = new ArrayList<String>();
 						String [] childAccountTypeIdListArr = vo.getAccountTypeIdList().split(",");
 						for(String s : childAccountTypeIdListArr) {
-							if(s.trim().length() > 0) {
+							if(s.trim().length() > 0 && !childAccountTypeIdArrayList.contains(s)) {	//has s 조건 추가 20220920 hwan
 								childAccountTypeIdArrayList.add(s);
 							}
 						}
@@ -429,7 +429,13 @@ public class MenuServiceImpl implements MenuService {
 
 						paramMenuList.add(paramMenuVo);
 					}
-					menuDao.updateMenuList(paramMenuList);
+					try {
+						menuDao.updateMenuList(paramMenuList);
+					} catch (Exception e) {
+						e.printStackTrace();
+						System.out.println(e);
+					}
+					
 				}
 			}
 
