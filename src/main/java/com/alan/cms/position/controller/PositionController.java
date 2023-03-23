@@ -23,6 +23,14 @@ import com.alan.cms.position.vo.RoomBuildingTypeVo;
 import com.alan.cms.position.vo.RoomFloorTypeVo;
 import com.alan.cms.position.vo.RoomTypeVo;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="공간 관리", description="공간 관리 관련 api")
 @Controller
 public class PositionController {
 
@@ -43,6 +51,12 @@ public class PositionController {
 	 * @throws Exception
 	 * @desc 공간 관리 페이지 이동
 	 */
+	@Operation(summary = "공간 관리 페이지", 
+			description = "공간 관리 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/positions", method = RequestMethod.GET)
 	public ModelAndView position(HttpServletRequest req, Locale locale, ModelAndView mav) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
@@ -69,9 +83,16 @@ public class PositionController {
 	 * @throws Exception
 	 * @desc companyId 값으로 등록된 공간정보 리스트 정보를 불러온다.
 	 */
+	@Operation(summary = "companyId 값으로 등록된 공간정보 리스트 정보 조회", 
+			description = "companyId 값으로 등록된 공간정보 리스트 정보를 불러온다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/info", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> positionInfoProc (HttpServletRequest req, @RequestBody CompanyVo companyVo, Locale locale) throws Exception{
+	public HashMap<String,Object> positionInfoProc (HttpServletRequest req, 
+			@Parameter(description="CompanyVo 객체", required=true)@RequestBody CompanyVo companyVo, Locale locale) throws Exception{
 		return positionService.getPositionInfoByCompanyId(req, companyVo, locale);
 	}
 
@@ -84,16 +105,29 @@ public class PositionController {
 	 * @throws Exception
 	 * @desc companyId 값으로 등록된 공간정보 리스트 정보를 불러온다.
 	 */
+	@Operation(summary = "현재 접속한 가맹점회원의 공간정보 조회", 
+			description = "현재 접속한 가맹점회원의 공간정보를 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/companyInfo", method = RequestMethod.POST)
 	@ResponseBody
 	public HashMap<String,Object> positionCompanyInfoProc (HttpServletRequest req, Locale locale) throws Exception{
 		return positionService.getCompanyPositionInfo(req, locale);
 	}
 
+	@Operation(summary = "건물 코드 등록", 
+			description = "건물 코드를 등록한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	//addCode  오버로딩 시작
 	@RequestMapping(value = "/position/roomBuildingTypeList", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> addCodeProc(HttpServletRequest req, @RequestBody RoomBuildingTypeVo roomBuildingTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> addCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomBuildingTypeVo 객체", required=true)@RequestBody RoomBuildingTypeVo roomBuildingTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.addCodeTms(req, roomBuildingTypeVo, locale);
@@ -106,10 +140,17 @@ public class PositionController {
 		}
 	}
 
+	@Operation(summary = "층 코드 등록", 
+			description = "층 코드를 등록한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	//수정
 	@RequestMapping(value = "/position/roomFloorTypeList", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> addCodeProc(HttpServletRequest req, @RequestBody RoomFloorTypeVo roomFloorTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> addCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomFloorTypeVo 객체", required=true)@RequestBody RoomFloorTypeVo roomFloorTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.addCodeTms(req, roomFloorTypeVo, locale);
@@ -122,9 +163,16 @@ public class PositionController {
 		}
 	}
 
+	@Operation(summary = "방 코드 등록", 
+			description = "방 코드를 등록한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/roomTypeList", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> addCodeProc(HttpServletRequest req, @RequestBody RoomTypeVo roomTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> addCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomTypeVo 객체", required=true)@RequestBody RoomTypeVo roomTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.addCodeTms(req, roomTypeVo, locale);
@@ -140,9 +188,16 @@ public class PositionController {
 
 
 	// updateCode 오버로딩 시작
+	@Operation(summary = "건물 코드 수정", 
+			description = "건물 코드를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/roomBuildingTypeList", method = RequestMethod.PUT)
 	@ResponseBody
-	public HashMap<String,Object> modifyCodeProc(HttpServletRequest req, @RequestBody RoomBuildingTypeVo roomBuildingTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> modifyCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomBuildingTypeVo 객체", required=true)@RequestBody RoomBuildingTypeVo roomBuildingTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.updateCodeTms(req, roomBuildingTypeVo, locale);
@@ -155,9 +210,16 @@ public class PositionController {
 		}
 	}
 
+	@Operation(summary = "층 코드 수정", 
+			description = "층 코드를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/roomFloorTypeList", method = RequestMethod.PUT)
 	@ResponseBody
-	public HashMap<String,Object> modifyCodeProc(HttpServletRequest req, @RequestBody RoomFloorTypeVo roomFloorTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> modifyCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomFloorTypeVo 객체", required=true)@RequestBody RoomFloorTypeVo roomFloorTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.updateCodeTms(req, roomFloorTypeVo, locale);
@@ -170,9 +232,16 @@ public class PositionController {
 		}
 	}
 
+	@Operation(summary = "방 코드 수정", 
+			description = "방 코드를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/roomTypeList", method = RequestMethod.PUT)
 	@ResponseBody
-	public HashMap<String,Object> modifyCodeProc(HttpServletRequest req, @RequestBody RoomTypeVo roomTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> modifyCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomTypeVo 객체", required=true)@RequestBody RoomTypeVo roomTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.updateCodeTms(req, roomTypeVo, locale);
@@ -186,10 +255,17 @@ public class PositionController {
 	}
 	//-- updateCode 오버로딩 끝
 
+	@Operation(summary = "건물 코드 삭제", 
+			description = "건물 코드를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	// deleteCode 오버로딩 시작
 	@RequestMapping(value = "/position/roomBuildingTypeList", method = RequestMethod.DELETE)
 	@ResponseBody
-	public HashMap<String,Object> removeCodeProc(HttpServletRequest req, @RequestBody RoomBuildingTypeVo roomBuildingTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> removeCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomBuildingTypeVo 객체", required=true)@RequestBody RoomBuildingTypeVo roomBuildingTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.removeCodeTms(req, roomBuildingTypeVo, locale);
@@ -203,9 +279,16 @@ public class PositionController {
 
 	}
 
+	@Operation(summary = "층 코드 삭제", 
+			description = "층 코드를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/roomFloorTypeList", method = RequestMethod.DELETE)
 	@ResponseBody
-	public HashMap<String,Object> removeCodeProc(HttpServletRequest req, @RequestBody RoomFloorTypeVo roomFloorTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> removeCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomFloorTypeVo 객체", required=true)@RequestBody RoomFloorTypeVo roomFloorTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.removeCodeTms(req, roomFloorTypeVo, locale);
@@ -219,9 +302,16 @@ public class PositionController {
 
 	}
 
+	@Operation(summary = "방 코드 삭제", 
+			description = "방 코드를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/position/roomTypeList", method = RequestMethod.DELETE)
 	@ResponseBody
-	public HashMap<String,Object> removeCodeProc(HttpServletRequest req, @RequestBody RoomTypeVo roomTypeVo, Locale locale) throws Exception{
+	public HashMap<String,Object> removeCodeProc(HttpServletRequest req, 
+			@Parameter(description="RoomTypeVo 객체", required=true)@RequestBody RoomTypeVo roomTypeVo, Locale locale) throws Exception{
 		AccountVo session = (AccountVo)req.getAttribute("user");
 		if(session.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
 			return positionService.removeCodeTms(req, roomTypeVo, locale);

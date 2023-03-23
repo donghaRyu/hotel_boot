@@ -28,6 +28,14 @@ import com.alan.cms.room.service.RoomServiceImpl;
 import com.alan.cms.room.vo.RoomVo;
 import com.alan.spring.aop.annotations.CheckUser;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="엑셀", description="엑셀 관련 api")
 @Controller
 public class ExcelController {
 
@@ -46,7 +54,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 데이터 다운 로드(공통)
 	 */
-	@Description(value = "엑셀 데이터 다운 로드(공통)")
+	@Operation(summary = "엑셀 데이터 다운로드", description = "엑셀 데이터 다운로드 로직")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/excelDownload")
 	public void excelDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -65,7 +77,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 데이터 다운 로드(쇼핑) Ver2
 	 */
-	@Description(value = "엑셀 데이터 다운 로드(공통) Ver2")
+	@Operation(summary = "엑셀 데이터 다운로드(쇼핑기능부분)", description = "기존 공통 엑셀 데이터 다운로드기능에서 쇼핑 부분만 별도 구현")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/excelDownloadVer2")
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public void excelDownProcVer2(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
@@ -81,7 +97,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(셋탑 등록 전용)
 	 */
-	@Description(value = "엑셀 양식 다운로드(셋탑 등록 전용)")
+	@Operation(summary = "엑셀 양식 다운로드(셋탑 등록 전용)", description = "셋탑 등록 전용 엑셀 양식을 다운로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/roomSampleDownload")
 	public void roomSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -100,7 +120,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(디스플레이 등록 전용)
 	 */
-	@Description(value = "엑셀 양식 다운로드(디스플레이 등록 전용)")
+	@Operation(summary = "엑셀 양식 다운로드(디스플레이 등록 전용)", description = "디스플레이 등록 전용 엑셀 양식을 다운로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/displaySampleDownload")
 	public void displaySampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -119,7 +143,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(IoT Group 등록 전용)
 	 */
-	@Description(value = "엑셀 양식 다운로드(IoT Group 등록 전용)")
+	@Operation(summary = "엑셀 양식 다운로드(IoT Group 등록 전용)", description = "IoT Group 등록 전용 엑셀 양식을 다운로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/iotGroupSampleDownload")
 	public void iotGroupSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -138,7 +166,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(IoT Receiver 등록 전용)
 	 */
-	@Description(value = "엑셀 양식 다운로드(IoT Receiver 등록 전용)")
+	@Operation(summary = "엑셀 양식 다운로드(IoT Receiver 등록 전용)", description = "IoT Receiver 등록 전용 엑셀 양식을 다운로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/iotReceiverSampleDownload")
 	public void iotReceiverSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -157,7 +189,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 엑셀 양식 다운로드(IoT Controller 등록 전용)
 	 */
-	@Description(value = "엑셀 양식 다운로드(IoT Controller 등록 전용)")
+	@Operation(summary = "엑셀 양식 다운로드(IoT Controller 등록 전용)", description = "IoT Controller 등록 전용 엑셀 양식을 다운로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/iotControllerSampleDownload")
 	public void iotControllerSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -176,7 +212,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 상품 등록 엑셀 양식 다운로드
 	 */
-	@Description(value = "상품 등록 엑셀 양식 다운로드")
+	@Operation(summary = "엑셀 양식 다운로드(상품 등록 전용)", description = "상품 등록 전용 엑셀 양식을 다운로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/excel/productSampleDownload")
 	public void productSampleDownProc(HttpServletRequest req, HttpServletResponse response,Locale locale) throws Exception {
 		excelService.downloadProductSampleExcelFile(req, response, locale);
@@ -190,7 +230,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 객실 엑셀 업로드(객실 등록 전용)
 	 */
-	@Description(value = "객실 엑셀 업로드(객실 등록 전용)")
+	@Operation(summary = "엑셀 업로드(객실 등록 전용)", description = "객실 등록 전용 엑셀을 업로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/roomListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> roomListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -212,7 +256,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 디스플레이 엑셀 업로드 (디스플레이 등록 전용)
 	 */
-	@Description(value = "디스플레이 엑셀 업로드 (디스플레이 등록 전용)")
+	@Operation(summary = "엑셀 업로드(디스플레이 등록 전용)", description = "디스플레이 등록 전용 엑셀을 업로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/displayListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> displayListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -234,7 +282,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Group 엑셀 업로드 (IoT Group 등록 전용)
 	 */
-	@Description(value = "IoT Group 엑셀 업로드 (IoT Group 등록 전용)")
+	@Operation(summary = "엑셀 업로드(IoT Group 등록 전용)", description = "IoT Group 등록 전용 엑셀을 업로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/iotGroupListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> iotGroupListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -256,7 +308,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Controller 엑셀 업로드 (IoT Controller 등록 전용)
 	 */
-	@Description(value = "IoT Controller 엑셀 업로드 (IoT Controller 등록 전용)")
+	@Operation(summary = "엑셀 업로드(IoT Controller 등록 전용)", description = "IoT Controller 등록 전용 엑셀을 업로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/iotControllerListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> iotControllerListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -278,7 +334,11 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Receiver 엑셀 업로드 (IoT Receiver 등록 전용)
 	 */
-	@Description(value = "IoT Receiver 엑셀 업로드 (IoT Receiver 등록 전용)")
+	@Operation(summary = "엑셀 업로드(IoT Receiver 등록 전용)", description = "IoT Receiver 등록 전용 엑셀을 업로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/iotReceiverListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> iotReceiverListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -292,7 +352,11 @@ public class ExcelController {
 		return resultMap;
 	}
 	
-	@Description(value = "Product 엑셀 업로드 (Product 등록 전용)")
+	@Operation(summary = "엑셀 업로드(상품 등록 전용)", description = "상품 등록 전용 엑셀을 업로드 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/productListExcelUpload", method = RequestMethod.POST)
 	public HashMap<String,Object> productListExcelProc(MultipartHttpServletRequest request, Locale locale) throws Exception{
@@ -311,7 +375,12 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 객실등록양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
-	@Description(value = "객실등록양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
+	@Operation(summary = "객실등록양식 다운로드 전 해당 가맹점의 의존 데이터 체크", 
+			description = "객실등록양식 다운로드 전 roomBuildingTypeVoList, roomFloorTypeVoList, roomTypeVoList 등 해당 가맹점의 의존 데이터를 체크한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkRoomDefendancy", method = RequestMethod.POST)
 	public HashMap<String,Object> checkRoomDefendancy(HttpServletRequest req, Locale locale, @RequestBody RoomVo roomVo) throws Exception{
@@ -327,7 +396,12 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc 디스플레이 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
-	@Description(value = "디스플레이 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
+	@Operation(summary = "디스플레이 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크", 
+			description = "디스플레이 등록 양식 다운로드 전 roomList, themeList, displayTypeList 등 해당 가맹점의 의존 데이터를 체크한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkDisplayDefendancy", method = RequestMethod.POST)
 	public HashMap<String,Object> checkDisplayDefendancy(HttpServletRequest req, Locale locale, @RequestBody DisplayVo displayVo) throws Exception{
@@ -343,7 +417,12 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Group 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
-	@Description(value = "IoT Group 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
+	@Operation(summary = "IoT Group 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크", 
+			description = "IoT Group 등록 양식 다운로드 전 해당 가맹점의 의존 데이터를 체크한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkIotGroupDefendency", method = RequestMethod.POST)
 	public HashMap<String,Object> checkIotGroupDefendency(HttpServletRequest req, Locale locale, @RequestBody IotGroupVo iotGroupVo) throws Exception{
@@ -359,7 +438,13 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Receiver 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
-	@Description(value = "IoT Receiver 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
+	
+	@Operation(summary = "IoT Receiver 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크", 
+			description = "IoT Receiver 등록 양식 다운로드 전 해당 가맹점의 의존 데이터를 체크한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkIotReceiverDefendency", method = RequestMethod.POST)
 	public HashMap<String,Object> checkIotReceiverDefendency(HttpServletRequest req, Locale locale, @RequestBody IotReceiverVo iotReceiverVo) throws Exception{
@@ -375,7 +460,12 @@ public class ExcelController {
 	 * @throws Exception
 	 * @desc IoT Controller 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크
 	 */
-	@Description(value = "IoT Controller 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크")
+	@Operation(summary = "IoT Controller 등록 양식 다운로드 전 해당 가맹점의 의존 데이터 체크", 
+			description = "IoT Controller 등록 양식 다운로드 전 해당 가맹점의 의존 데이터를 체크한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@ResponseBody
 	@RequestMapping(value = "/excel/checkIotControllerDefendency", method = RequestMethod.POST)
 	public HashMap<String,Object> checkIotControllerDefendency(HttpServletRequest req, Locale locale, @RequestBody IotControllerVo iotControllerVo) throws Exception{

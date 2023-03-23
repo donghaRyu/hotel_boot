@@ -13,6 +13,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="Main", description="메인페에지, 로그인페이지 관련 api")
 @Controller
 public class HomeController {
 
@@ -31,6 +38,12 @@ public class HomeController {
 	 * @throws Exception
 	 *
 	 */
+	@Operation(summary = "로그인 페이지로 이동", 
+			description = "로그인 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String login(HttpServletRequest req, HttpServletResponse res) throws Exception{
 		return "/home/login";
@@ -43,6 +56,12 @@ public class HomeController {
 	 * @return
 	 * @throws Exception
 	 */
+	@Operation(summary = "메인 페이지로 이동", 
+			description = "메인 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/main", method = RequestMethod.GET)
 	public String main(HttpServletRequest req, Locale locale) throws Exception{
 		return "/home/main";

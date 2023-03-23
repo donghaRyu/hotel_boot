@@ -7,14 +7,17 @@ import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.alan.api.common.RestResultVo;
 import com.alan.api.mobile.service.ApiMobileServiceImpl;
 
-@Controller
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="모바일앱 api", description="모바일 앱 api")
+@RestController
 public class ApiMobileController {
 
 	@Autowired

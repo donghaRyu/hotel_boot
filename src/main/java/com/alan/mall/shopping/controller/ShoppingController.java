@@ -1,44 +1,39 @@
 package com.alan.mall.shopping.controller;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
-
 import javax.servlet.http.HttpServletRequest;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
 import org.springframework.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Description;
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.FormHttpMessageConverter;
-import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.alan.cms.account.vo.AccountVo;
 import com.alan.cms.company.service.CompanyServiceImpl;
 import com.alan.cms.constant.Constant;
-import com.alan.cms.room.vo.RoomVo;
-import com.alan.mall.shopping.service.ShoppingService;
 import com.alan.mall.shopping.service.ShoppingServiceImpl;
 import com.alan.mall.shopping.vo.CategoryVo;
 import com.alan.mall.shopping.vo.OrderDetailVo;
 import com.alan.mall.shopping.vo.OrderVo;
 import com.alan.mall.shopping.vo.ProductVo;
 import com.alan.spring.aop.annotations.CheckUser;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.media.Content;
 
 
 /**
@@ -47,6 +42,7 @@ import com.alan.spring.aop.annotations.CheckUser;
  * @작성자 : 최승환
  * @변경이력 : 신규
  */
+@Tag(name="쇼핑", description="쇼핑 관련 api")
 @Controller
 public class ShoppingController {
 	
@@ -73,6 +69,11 @@ public class ShoppingController {
 	  * @param manageVo
 	  * @param locale
 	  */
+	@Operation(summary = "카테고리 리스트 조회", description = "전체 카테고리 리스트를 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/categorys", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public ModelAndView categorys(HttpServletRequest req, ModelAndView mav, CategoryVo categoryVo, Locale locale ) throws Exception{
@@ -99,6 +100,11 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "카테고리 신규 등록 페이지", description = "카테고리 신규 등록 페이지를 불러온다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/category", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public ModelAndView addCategory(HttpServletRequest req, ModelAndView mav, CategoryVo categoryVo, Locale locale) throws Exception{
@@ -127,10 +133,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "카테고리 신규 등록 프로세스", description = "신규 카테고리를 등록한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/category", method = RequestMethod.POST)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> addCategoryProc(HttpServletRequest req, @RequestBody CategoryVo categoryVo, Locale locale) throws Exception {
+	public HashMap<String,Object> addCategoryProc(HttpServletRequest req, 
+			@Parameter(description="CategoryVo 객체", required=true)@RequestBody CategoryVo categoryVo, Locale locale) throws Exception {
 //		//Multi_lang을 위한 접두사 생성 작업
 //		String[] naming = req.getRequestURI().split("/");
 //		//naming[0]은 무조건 "" 스트링 이므로 제외 naming[1]부터 시작
@@ -155,9 +167,15 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "카테고리 수정 페이지", description = "카테고리 수정 페이지를 불러온다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/category/{categoryId}", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
-	public ModelAndView modifyCategory(HttpServletRequest req, ModelAndView mav, Locale locale, @PathVariable int categoryId) throws Exception{
+	public ModelAndView modifyCategory(HttpServletRequest req, ModelAndView mav, Locale locale, 
+			@Parameter(description="카테고리 아이디", required=true)@PathVariable int categoryId) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		CategoryVo categoryVo = new CategoryVo();
 		categoryVo.setCategoryId(categoryId);
@@ -192,10 +210,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "카테고리 수정 프로세스", description = "카테고리를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/category",method = RequestMethod.PUT)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> modifyCategoryProc(HttpServletRequest req, @RequestBody CategoryVo categoryVo, Locale locale) throws Exception {
+	public HashMap<String,Object> modifyCategoryProc(HttpServletRequest req, 
+			@Parameter(description="CategoryVo 객체", required=true)@RequestBody CategoryVo categoryVo, Locale locale) throws Exception {
 		
 		return shoppingService.updateCategory(categoryVo, locale);
 	}
@@ -213,10 +237,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "카테고리 삭제 프로세스", description = "단건 카테고리를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/category", method = RequestMethod.DELETE)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> removeCategoryProc(HttpServletRequest req, @RequestBody CategoryVo categoryVo, Locale locale) throws Exception {
+	public HashMap<String,Object> removeCategoryProc(HttpServletRequest req, 
+			@Parameter(description="CategoryVo 객체", required=true)@RequestBody CategoryVo categoryVo, Locale locale) throws Exception {
 		
 		return shoppingService.removeCategory(categoryVo, locale);
 	}
@@ -233,10 +263,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "카테고리 리스트 삭제 프로세스 (여러개 삭제)", description = "다건 카테고리를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/categorys", method = RequestMethod.DELETE)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> removeCategorysProc(HttpServletRequest req, @RequestBody ArrayList<CategoryVo> categoryVoList, Locale locale) throws Exception {
+	public HashMap<String,Object> removeCategorysProc(HttpServletRequest req, 
+			@Parameter(description="CategoryVo List 객체", required=true)@RequestBody ArrayList<CategoryVo> categoryVoList, Locale locale) throws Exception {
 		System.out.println("카테고리 삭제 진행!!!!!!!!!!!");
 		return shoppingService.removeCategoryList(categoryVoList, locale);
 	}
@@ -254,6 +290,11 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 리스트 조회", description = "전체 상품 리스트를 불러온다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/products", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public ModelAndView products(HttpServletRequest req, ModelAndView mav, ProductVo productVo, Locale locale ) throws Exception{
@@ -281,6 +322,11 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 신규 등록 페이지", description = "상품 신규 등록 페이지를 불러온다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/product", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public ModelAndView addProduct(HttpServletRequest req, ModelAndView mav, ProductVo productVo, Locale locale) throws Exception{
@@ -316,10 +362,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 정보 신규 등록 프로세스", description = "신규 상품 정보를 등록한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/product", method = RequestMethod.POST)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> addProductProc(HttpServletRequest req, @RequestBody ProductVo productVo, Locale locale) throws Exception {
+	public HashMap<String,Object> addProductProc(HttpServletRequest req, 
+			@Parameter(description="ProductVo 객체", required=true)@RequestBody ProductVo productVo, Locale locale) throws Exception {
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_COMPANY_USER) {
 			productVo.setCompanyId(accountVo.getCompanyId());
@@ -340,9 +392,15 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 정보 수정 페이지", description = "상품 정보 수정 페이지를 불러온다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/product/{productId}", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
-	public ModelAndView modifyProduct(HttpServletRequest req, ModelAndView mav, Locale locale, @PathVariable int productId) throws Exception{
+	public ModelAndView modifyProduct(HttpServletRequest req, ModelAndView mav, Locale locale, 
+			@Parameter(description="product 아이디",in=ParameterIn.PATH, required=true)@PathVariable int productId) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		ProductVo productVo = new ProductVo();
 		productVo.setProductId(productId);
@@ -375,10 +433,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 정보 수정 프로세스", description = "상품 정보를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/product", method = RequestMethod.PUT)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> modifyProductProc(HttpServletRequest req, @RequestBody ProductVo productVo, Locale locale) throws Exception {
+	public HashMap<String,Object> modifyProductProc(HttpServletRequest req, 
+			@Parameter(description="ProductVo 객체", required=true)@RequestBody ProductVo productVo, Locale locale) throws Exception {
 		
 		return shoppingService.updateProduct(productVo, locale);
 	}
@@ -395,10 +459,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 정보 삭제 프로세스", description = "단건 상품 정보를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/product", method = RequestMethod.DELETE)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> removeProductProc(HttpServletRequest req, @RequestBody ProductVo productVo, Locale locale) throws Exception {
+	public HashMap<String,Object> removeProductProc(HttpServletRequest req, 
+			@Parameter(description="ProductVo 객체", required=true)@RequestBody ProductVo productVo, Locale locale) throws Exception {
 		
 		return shoppingService.removeProduct(productVo, locale);
 	}
@@ -415,10 +485,16 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 정보 리스트 삭제 프로세스 (여러개 삭제)", description = "다건 상품 정보를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/products", method = RequestMethod.DELETE)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> removeProductsProc(HttpServletRequest req, @RequestBody ArrayList<ProductVo> productVoList, Locale locale) throws Exception {
+	public HashMap<String,Object> removeProductsProc(HttpServletRequest req, 
+			@Parameter(description="ProductVo List 객체", required=true)@RequestBody ArrayList<ProductVo> productVoList, Locale locale) throws Exception {
 		
 		return shoppingService.removeProductList(productVoList, locale);
 	}
@@ -434,11 +510,16 @@ public class ShoppingController {
 	 * @return
 	 * @throws Exception
 	 */
-	@Description(value = "특정회사에 대한 카테고리 선택 정보를 가져온다. ")
+	@Operation(summary = "특정회사에 대한 카테고리 선택 정보를 조회 프로세스", description = "특정 회사의 상품 정보를 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = ProductVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/product/categorys", method = RequestMethod.POST)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> productPositionProc(HttpServletRequest req, Locale locale, @RequestBody ProductVo productVo) throws Exception{
+	public HashMap<String,Object> productPositionProc(HttpServletRequest req, Locale locale, 
+			@Parameter(description="ProductVo 객체", required=true)@RequestBody ProductVo productVo) throws Exception{
 		
 		return shoppingService.getProductCategoryInfoByCompanyId(productVo, locale);
 	}
@@ -456,6 +537,11 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "주문 정보 리스트", description = "주문 정보 리스트를 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/shopping/orders", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	public ModelAndView orders(HttpServletRequest req, ModelAndView mav, OrderVo orderVo, Locale locale ) throws Exception{
@@ -482,9 +568,15 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "주문 세부 정보 조회", description = "주문 세부 정보를 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/order/{orderId}", method = RequestMethod.GET)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
-	public ModelAndView order(HttpServletRequest req, ModelAndView mav, @PathVariable int orderId, Locale locale ) throws Exception{
+	public ModelAndView order(HttpServletRequest req, ModelAndView mav, 
+			@Parameter(description="주문 아이디", in=ParameterIn.PATH,required=true)@PathVariable int orderId, Locale locale ) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		OrderDetailVo orderDetailVo = new OrderDetailVo();
 		orderDetailVo.setOrderId(orderId);
@@ -512,22 +604,28 @@ public class ShoppingController {
 	  * @return
 	  * @throws Exception
 	  */
+	@Operation(summary = "상품 수령 상태 수정 프로세스", description = "상품 수령 상태를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(schema = @Schema(implementation = CategoryVo.class))),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/shopping/order", method = RequestMethod.PATCH)
 	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
 	@ResponseBody
-	public HashMap<String,Object> updateOrderProc(HttpServletRequest req, @RequestBody OrderVo orderVo, Locale locale) throws Exception {
+	public HashMap<String,Object> updateOrderProc(HttpServletRequest req, 
+			@Parameter(description="OrderVo 객체", required=true)@RequestBody OrderVo orderVo, Locale locale) throws Exception {
 		
 		return shoppingService.updateOrder(orderVo, locale);
 	}
 	
-	@RequestMapping(value="/shopping/test", method = RequestMethod.GET)
-	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
-	public ModelAndView test(HttpServletRequest req, ModelAndView mav, Locale locale ) throws Exception{
-		logger.info("user는 {}",req.getAttribute("user"));
-		AccountVo accountVo = (AccountVo)req.getAttribute("user");
-		mav.setViewName("shopping/test");
-
-	    return mav;
-
-	}	
+//	@RequestMapping(value="/shopping/test", method = RequestMethod.GET)
+//	@CheckUser(checkUser = {Constant.ACCOUNT_TYPE_SYSUSER, Constant.ACCOUNT_TYPE_COMPANY_USER})
+//	public ModelAndView test(HttpServletRequest req, ModelAndView mav, Locale locale ) throws Exception{
+//		logger.info("user는 {}",req.getAttribute("user"));
+//		AccountVo accountVo = (AccountVo)req.getAttribute("user");
+//		mav.setViewName("shopping/test");
+//
+//	    return mav;
+//
+//	}	
 }

@@ -7,14 +7,17 @@ import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.alan.api.common.RestResultVo;
 import com.alan.api.display.vo.ApiRoomDetailVo;
 import com.alan.api.maid.service.MaidServiceImpl;
 
-@Controller
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="모바일앱 Maid api", description="Maid 전용 모바일 앱 api")
+@RestController
 public class MaidController {
 
 

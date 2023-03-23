@@ -18,6 +18,15 @@ import org.springframework.web.servlet.ModelAndView;
 import com.alan.cms.multiLang.service.MultiLangServiceImpl;
 import com.alan.cms.multiLang.vo.MultiLangVo;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="다국어", description="다국어 관련 api")
 @Controller
 public class MultiLangController {
 
@@ -34,6 +43,12 @@ public class MultiLangController {
 	 * @throws Exception
 	 * @desc 다국어 리스트 가져오기
 	 */
+	@Operation(summary = "다국어 리스트 조회", 
+			description = "다국어 리스트를 조회한다")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/multiLangs", method = RequestMethod.GET)
 	public ModelAndView multiLangs(HttpServletRequest req, Locale locale, ModelAndView mav, MultiLangVo multiLangVo) throws Exception{
 		mav.addObject("data", multiLangService.getMultiLangList(req, multiLangVo, locale));
@@ -51,6 +66,12 @@ public class MultiLangController {
 	 * @throws Exception
 	 * @desc 앱 배포 등록 페이지로 이동
 	 */
+	@Operation(summary = "앱 배포 등록 페이지로 이동", 
+			description = "앱 배포 등록 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/multiLang", method = RequestMethod.GET)
 	public ModelAndView addMultiLang(HttpServletRequest req, Locale locale, ModelAndView mav, MultiLangVo multiLangVo) throws Exception{
 		mav.addObject("data", multiLangService.getMultiLangInfo(req, new MultiLangVo() , locale));
@@ -60,8 +81,6 @@ public class MultiLangController {
 		}
 		return mav;
 	}
-
-
 
 	/**
 	 * @author 김태경
@@ -73,8 +92,15 @@ public class MultiLangController {
 	 * @throws Exception
 	 * @desc 앱 배포 수정 페이지로 이동
 	 */
+	@Operation(summary = "앱 배포 수정 페이지로 이동", 
+			description = "앱 배포 수정 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/multiLang/{multiLangId}", method = RequestMethod.GET)
-	public ModelAndView modifyMultiLang(HttpServletRequest req, Locale locale, ModelAndView mav, @PathVariable int multiLangId) throws Exception{
+	public ModelAndView modifyMultiLang(HttpServletRequest req, Locale locale, ModelAndView mav, 
+			@Parameter(description="다국어 아이디", in=ParameterIn.PATH, required=true)@PathVariable int multiLangId) throws Exception{
 		mav.addObject("data", multiLangService.getMultiLangInfo(req, new MultiLangVo().setMultiLangId(multiLangId), locale));
 		mav.setViewName("/solution/multiLangModify");
 		if(!StringUtils.isEmpty(req.getParameter("returnUrl"))) {
@@ -93,9 +119,16 @@ public class MultiLangController {
 	 * @throws Exception
 	 * @desc 앱 배포 파일및 정보 등록
 	 */
+	@Operation(summary = "앱 배포 파일 및 정보 등록", 
+			description = "앱 배포 파일 및 정보를 등록한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/multiLang", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> addMultiLangProc(HttpServletRequest req, @RequestBody MultiLangVo multiLangVo, Locale locale) throws Exception{
+	public HashMap<String,Object> addMultiLangProc(HttpServletRequest req, 
+			@Parameter(description="MultiLangVo 객체", required=true)@RequestBody MultiLangVo multiLangVo, Locale locale) throws Exception{
 		return multiLangService.addMultiLang(req, multiLangVo, locale);
 	}
 
@@ -109,9 +142,17 @@ public class MultiLangController {
 	 * @throws Exception
 	 * @desc 앱 배포 파일 및 정보 수정
 	 */
+	@Operation(summary = "앱 배포 파일 및 정보 수정", 
+			description = "앱 배포 파일 및 정보를 수정한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
+	
 	@RequestMapping(value = "/multiLang", method = RequestMethod.PUT)
 	@ResponseBody
-	public HashMap<String,Object> modifyMultiLangProc(HttpServletRequest req, @RequestBody MultiLangVo multiLangVo, Locale locale) throws Exception{
+	public HashMap<String,Object> modifyMultiLangProc(HttpServletRequest req, 
+			@Parameter(description="MultiLangVo 객체", required=true)@RequestBody MultiLangVo multiLangVo, Locale locale) throws Exception{
 		return multiLangService.modifyMultiLang(req, multiLangVo, locale);
 	}
 
@@ -125,9 +166,16 @@ public class MultiLangController {
 	 * @throws Exception
 	 * @desc 배포 정보를 삭제 한다.
 	 */
+	@Operation(summary = "앱 배포 정보 삭제 ", 
+			description = "앱 배포 정보를 삭제한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/multiLang", method = RequestMethod.DELETE)
 	@ResponseBody
-	public HashMap<String,Object> removeReleaseProc(HttpServletRequest req, Locale locale, @RequestBody MultiLangVo MultiLangVo) throws Exception{
+	public HashMap<String,Object> removeReleaseProc(HttpServletRequest req, Locale locale, 
+			@Parameter(description="MultiLangVo 객체", required=true)@RequestBody MultiLangVo MultiLangVo) throws Exception{
 		return multiLangService.removeMultiLang(req, MultiLangVo, locale);
 	}
 }

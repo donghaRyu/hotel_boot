@@ -19,6 +19,15 @@ import org.springframework.web.servlet.ModelAndView;
 import com.alan.cms.release.service.ReleaseServiceImpl;
 import com.alan.cms.release.vo.ReleaseVo;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="배포", description="배포 관련 api")
 @Controller
 public class ReleaseController {
 
@@ -35,6 +44,12 @@ public class ReleaseController {
 	 * @throws Exception
 	 * @desc 앱 배포 리스트 가져오기
 	 */
+	@Operation(summary = "앱 배포 리스트 조회", 
+			description = "앱 배포 리스트를 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/releases", method = RequestMethod.GET)
 	public ModelAndView releases(HttpServletRequest req, Locale locale, ModelAndView mav, ReleaseVo releaseVo) throws Exception{
 		mav.addObject("data", releaseService.getReleaseList(req, releaseVo, locale));
@@ -52,6 +67,12 @@ public class ReleaseController {
 	 * @throws Exception
 	 * @desc 앱 배포 등록 페이지로 이동
 	 */
+	@Operation(summary = "앱 배포 등록 페이지로 이동", 
+			description = "앱 배포 등록 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/release", method = RequestMethod.GET)
 	public ModelAndView addRelease(HttpServletRequest req, Locale locale, ModelAndView mav, ReleaseVo releaseVo) throws Exception{
 		mav.addObject("data", releaseService.getReleaseInfo(req, new ReleaseVo() , locale));
@@ -74,8 +95,15 @@ public class ReleaseController {
 	 * @throws Exception
 	 * @desc 앱 배포 수정 페이지로 이동
 	 */
+	@Operation(summary = "앱 배포 수정 페이지로 이동", 
+			description = "앱 배포 수정 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/release/{appReleaseId}", method = RequestMethod.GET)
-	public ModelAndView modifyRelease(HttpServletRequest req, Locale locale, ModelAndView mav, @PathVariable int appReleaseId) throws Exception{
+	public ModelAndView modifyRelease(HttpServletRequest req, Locale locale, ModelAndView mav, 
+			@Parameter(description="앱 배포 아이디",in=ParameterIn.PATH, required=true)@PathVariable int appReleaseId) throws Exception{
 		mav.addObject("data", releaseService.getReleaseInfo(req, new ReleaseVo().setAppReleaseId(appReleaseId), locale));
 		mav.setViewName("/solution/releaseWrite");
 		if(!StringUtils.isEmpty(req.getParameter("returnUrl"))) {
@@ -94,9 +122,16 @@ public class ReleaseController {
 	 * @throws Exception
 	 * @desc 앱 배포 파일및 정보 등록
 	 */
+	@Operation(summary = "앱 배포 파일 및 정보 등록", 
+			description = "앱 배포 파일 및 정보 등록")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/release/write", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> addReleaseProc(HttpServletRequest req, @ModelAttribute ReleaseVo releaseVo, Locale locale) throws Exception{
+	public HashMap<String,Object> addReleaseProc(HttpServletRequest req, 
+			@Parameter(description="ReleaseVo 객체", required=true)@ModelAttribute ReleaseVo releaseVo, Locale locale) throws Exception{
 		return releaseService.addRelease(req, releaseVo, locale);
 	}
 
@@ -110,9 +145,16 @@ public class ReleaseController {
 	 * @throws Exception
 	 * @desc 앱 배포 파일 및 정보 수정
 	 */
+	@Operation(summary = "앱 배포 파일 및 정보 수정", 
+			description = "앱 배포 파일 및 정보 수정")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/release/modify", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> modifyReleaseProc(HttpServletRequest req, @ModelAttribute ReleaseVo releaseVo, Locale locale) throws Exception{
+	public HashMap<String,Object> modifyReleaseProc(HttpServletRequest req, 
+			@Parameter(description="ReleaseVo 객체", required=true)@ModelAttribute ReleaseVo releaseVo, Locale locale) throws Exception{
 		return releaseService.modifyRelease(req, releaseVo, locale);
 	}
 
@@ -126,9 +168,16 @@ public class ReleaseController {
 	 * @throws Exception
 	 * @desc 배포 정보를 삭제 한다.
 	 */
+	@Operation(summary = "앱 배포 정보 삭제", 
+			description = "앱 배포 정보 삭제")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/release", method = RequestMethod.DELETE)
 	@ResponseBody
-	public HashMap<String,Object> removeReleaseProc(HttpServletRequest req, Locale locale, @RequestBody ReleaseVo releaseVo) throws Exception{
+	public HashMap<String,Object> removeReleaseProc(HttpServletRequest req, Locale locale, 
+			@Parameter(description="ReleaseVo 객체", required=true)@RequestBody ReleaseVo releaseVo) throws Exception{
 		return releaseService.removeRelease(req, releaseVo, locale);
 	}
 }

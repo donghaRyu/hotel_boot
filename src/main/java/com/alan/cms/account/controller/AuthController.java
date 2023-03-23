@@ -24,6 +24,12 @@ import com.alan.cms.account.service.AccountServiceImpl;
 import com.alan.cms.account.vo.AccountAuthVo;
 import com.alan.cms.constant.Constant;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 @Controller
 public class AuthController {
 
@@ -47,6 +53,11 @@ public class AuthController {
 	 * @throws Exception
 	 * @desc 쿠키 값으로 회원 로그인 여부만 확인 루트(로그인) 페이지에서만 사용
 	 */
+	@Operation(summary = "로그인 체크", description = "쿠키 값으로 회원 로그인 여부만 확인 루트(로그인) 페이지에서만 사용")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/loginCheck", method = RequestMethod.GET)
 	@ResponseBody
 	public HashMap<String,Object> loginCheck(HttpServletRequest req,HttpServletResponse res, Locale locale) throws Exception{

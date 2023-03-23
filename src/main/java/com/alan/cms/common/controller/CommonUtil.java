@@ -22,6 +22,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.JsonObject;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="유틸리티", description="공통 유틸리티 관련 api")
 @Controller
 @PropertySource({"classpath:config/${spring.profiles.active}.file.properties"})
 public class CommonUtil {
@@ -33,9 +41,14 @@ public class CommonUtil {
 	
 	private static final Logger logger = LoggerFactory.getLogger(CommonUtil.class);
 	
+	@Operation(summary = "이미지 파일 업로드", description = "이미치 파일을 업로드한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value="/uploadImageFile", produces = "application/json")
 	@ResponseBody
-	public String uploadImageFile(@RequestParam("file") MultipartFile multipartFile) {
+	public String uploadImageFile(@Parameter(description="이미지 파일", required=true)@RequestParam("file") MultipartFile multipartFile) {
 		
 		ObjectMapper mapper = new ObjectMapper();
 		ObjectNode jsonObject = mapper.createObjectNode();

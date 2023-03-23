@@ -23,6 +23,15 @@ import com.alan.cms.log.vo.RoomNotiLogVo;
 import com.alan.cms.manage.service.ManageServiceImpl;
 import com.alan.cms.manage.vo.ManageVo;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name="객실 관리", description="객실 관리 관련 api")
 @Controller
 public class ManageController {
 
@@ -39,6 +48,12 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 객실 관리 페이지 이동
 	 */
+	@Operation(summary = "객실 관리 페이지", 
+			description = "객실 관리 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/rooms", method = RequestMethod.GET)
 	public ModelAndView rooms(HttpServletRequest req, ModelAndView mav, ManageVo manageVo, Locale locale ) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -65,9 +80,16 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 통합관리자 전용 각 회사별 객실관리 정보 ( 객실 관리 채널 입장 )
 	 */
+	@Operation(summary = "통합관리자 전용 각 회사별 객실관리 정보 ( 객실 관리 채널 입장 )", 
+			description = "통합관리자 전용 각 회사별 객실관리 정보 ( 객실 관리 채널 입장 )")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/rooms/company", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> roomsCompanyProc(HttpServletRequest req, ModelAndView mav,@RequestBody ManageVo manageVo ) throws Exception{
+	public HashMap<String,Object> roomsCompanyProc(HttpServletRequest req, ModelAndView mav,
+			@Parameter(description="ManageVo 객체", required=true)@RequestBody ManageVo manageVo ) throws Exception{
 		return manageService.getRoomListTms(req,manageVo);
 	}
 
@@ -83,9 +105,17 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 객실관리 객실 클릭시 셋탑 프론트 요청및 객실 사용자 정보를 비동기 리턴한다.
 	 */
+	@Operation(summary = "객실관리 객실 클릭시 셋탑 프론트 요청및 객실 사용자 정보를 비동기 리턴", 
+			description = "객실관리 객실 클릭시 셋탑 프론트 요청및 객실 사용자 정보를 비동기 리턴한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/room/{companyId}/{clientId}", method = RequestMethod.GET)
 	@ResponseBody
-	public HashMap<String,Object> modifyRoom(HttpServletRequest req, Locale locale, @PathVariable("companyId") int companyId, @PathVariable("clientId") int clientId) throws Exception{
+	public HashMap<String,Object> modifyRoom(HttpServletRequest req, Locale locale, 
+			@Parameter(description="업체 아이디", required=true)@PathVariable("companyId") int companyId, 
+			@Parameter(description="클라이언트 아이디", required=true)@PathVariable("clientId") int clientId) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		HashMap<String,Object> resultMap = new HashMap<String,Object>();
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
@@ -96,7 +126,8 @@ public class ManageController {
 		return resultMap;
 	}
 
-
+	@Operation(summary = "현재 미사용", 
+			description = "현재 미사용")
 	@RequestMapping(value = "/manage/authExtention", method = RequestMethod.GET)
 	@ResponseBody
 	public HashMap<String,Object> authExtention(HttpServletRequest req) throws Exception{
@@ -114,6 +145,12 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 공지사항 관리 페이지 이동
 	 */
+	@Operation(summary = "공지사항 관리 페이지", 
+			description = "공지사항 관리 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/notices", method = RequestMethod.GET)
 	public ModelAndView notices(HttpServletRequest req, ModelAndView mav, ManageVo manageVo, Locale locale) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -141,9 +178,17 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc
 	 */
+	@Operation(summary = "공지사항 추가", 
+			description = "공지사항을 추가 한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
+	
 	@RequestMapping(value = "/manage/notices", method = RequestMethod.POST)
 	@ResponseBody
-	public HashMap<String,Object> addNoticesProc(HttpServletRequest req,@RequestBody ManageVo manageVo,Locale locale ) throws Exception{
+	public HashMap<String,Object> addNoticesProc(HttpServletRequest req,
+			@Parameter(description="ManageVo 객체", required=true)@RequestBody ManageVo manageVo,Locale locale ) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		HashMap<String,Object> resultMap = new HashMap<String,Object>();
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
@@ -163,6 +208,12 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 공지사항 관리 페이지 이동
 	 */
+	@Operation(summary = "공지사항 관리 페이지", 
+			description = "공지사항 관리 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/frontCallLogs", method = RequestMethod.GET)
 	public ModelAndView frontCallLogs(HttpServletRequest req, ModelAndView mav, RoomNotiLogVo clientNotiLogVo, Locale locale ) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -186,6 +237,12 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 미처리 요청을 조회한다.
 	 */
+	@Operation(summary = "미처리 요청 조회", 
+			description = "미처리 요청을 조회한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/notice/count", method = RequestMethod.GET)
 	@ResponseBody
 	public HashMap<String,Object> noticeCountProc(HttpServletRequest req, Locale locale) throws Exception{
@@ -203,6 +260,12 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc Notice 로그 페이지 이동
 	 */
+	@Operation(summary = "Notice 로그 페이지로 이동", 
+			description = "Notice 로그 페이지로 이동한다.")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/noticeLogs", method = RequestMethod.GET)
 	public ModelAndView lotLogs(HttpServletRequest req, ModelAndView mav, NoticeLogVo noticeLogVo, Locale locale ) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
@@ -228,9 +291,17 @@ public class ManageController {
 	 * @throws Exception
 	 * @desc 가맹점별, 공지 타입별 공지사항 리스트 조회 Ajax
 	 */
+	@Operation(summary = "가맹점별, 공지 타입별 공지사항 리스트 조회", 
+			description = "가맹점별, 공지 타입별 공지사항 리스트를 조회한다")
+	@ApiResponses(value = {
+	        @ApiResponse(responseCode = "200", description = "성공", content = @Content(mediaType="application/json")),
+	        @ApiResponse(responseCode = "400", description = "잘못된 요청")
+	})
 	@RequestMapping(value = "/manage/notice/{companyId}/{noticeType}", method = RequestMethod.GET)
 	@ResponseBody
-	public HashMap<String,Object> getNoticeListBefore(HttpServletRequest req, Locale locale, @PathVariable("companyId") int companyId, @PathVariable("noticeType") String noticeType) throws Exception{
+	public HashMap<String,Object> getNoticeListBefore(HttpServletRequest req, Locale locale, 
+			@Parameter(description="업체 아이디", required=true)@PathVariable("companyId") int companyId, 
+			@Parameter(description="notice 타입", required=true)@PathVariable("noticeType") String noticeType) throws Exception{
 		AccountVo accountVo = (AccountVo)req.getAttribute("user");
 		HashMap<String,Object> resultMap = new HashMap<String,Object>();
 		if(accountVo.getAccountTypeId() == Constant.ACCOUNT_TYPE_SYSUSER) {
