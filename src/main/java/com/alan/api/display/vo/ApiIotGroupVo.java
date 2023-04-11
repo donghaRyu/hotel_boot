@@ -2,11 +2,18 @@ package com.alan.api.display.vo;
 
 import java.util.ArrayList;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "모바일 앱 iot 그룹 관련 객체")
 public class ApiIotGroupVo {
 
+	@Schema(description = "iot 그룹 아이디")
 	private int iotGroupId;
+	@Schema(description = "iot 그룹 이름")
 	private String iotGroupName;
+	@Schema(description = "iot 그룹 코드")
     private String iotGroupCode;
+	@Schema(description = "iot 그룹 리스트")
     private ArrayList<ApiIotVo> iotList;
 
 	public int getIotGroupId() {

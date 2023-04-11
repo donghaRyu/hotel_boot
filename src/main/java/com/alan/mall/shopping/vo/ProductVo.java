@@ -1,25 +1,43 @@
 package com.alan.mall.shopping.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public class ProductVo extends CategoryVo{
+	@Schema(description = "상품 아이디")
 	private int productId = 0;
+	@Schema(description = "상품 이름(기본)")
 	private String productNameDefault = "";
+	@Schema(description = "상품 이름(한글)")
 	private String productNameKo = "";
+	@Schema(description = "상품 이름(영어)")
 	private String productNameUs = "";
+	@Schema(description = "상품 이름(중어)")
 	private String productNameCn = "";
+	@Schema(description = "상품 이름(일어)")
 	private String productNameJp = "";
+	@Schema(description = "상품 상세정보(기본)")
 	private String productDetailDefault = "";
+	@Schema(description = "상품 상세정보(한글)")
 	private String productDetailKo = "";
+	@Schema(description = "상품 상세정보(영어)")
 	private String productDetailUs = "";
+	@Schema(description = "상품 상세정보(중어)")
 	private String productDetailCn = "";
+	@Schema(description = "상품 상세정보(일어)")
 	private String productDetailJp = "";
+	@Schema(description = "상품 가격")
 	private int productPrice = 0;
+	@Schema(description = "상품 재고")
 	private int productStock = 0;
+	@Schema(description = "상품 매진 여부")
 	private String productSoldOutYn = "";
+	@Schema(description = "상품 이미지")
 	private String productImg = "";
 	
 	//multi lang을 위한 alias
+	@Schema(description = "상품 이름")
 	private String productName = "";
-	
+	@Schema(description = "상품 코드")
 	private String productCode = "";
 	
 	public int getProductId() {

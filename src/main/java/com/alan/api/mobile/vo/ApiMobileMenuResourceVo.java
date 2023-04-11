@@ -2,20 +2,36 @@ package com.alan.api.mobile.vo;
 
 import java.util.Date;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "모바일 앱 모바일 메뉴 리소스 관련 Vo")
 public class ApiMobileMenuResourceVo {
 
+	@Schema(description = "모바일 리소스 아이디")
 	private int mobileResourceId;
+	@Schema(description = "모바일 리소스 이름")
 	private String mobileResourceName;
+	@Schema(description = "모바일 리소스 파일 크기")
 	private String mobileResourceFileSize;
+	@Schema(description = "모바일 리소스 파일 타입")
 	private String mobileResourceFileType;
+	@Schema(description = "모바일 리소스 원본 이름")
 	private String mobileResourceNameOrigin;
+	@Schema(description = "모바일 리소스 url")
 	private String mobileResourceUrl;
+	@Schema(description = "모바일 리소스 thumb url")
 	private String mobileResourceThumbUrl;
+	@Schema(description = "모바일 순서")
 	private int mobileResourceOrder;
+	@Schema(description = "모바일 타이틀")
 	private String mobileTitle;
+	@Schema(description = "모바일 상세설명")
 	private String mobileDescription;
+	@Schema(description = "모바일 메뉴 아이디")
 	private int mobileMenuId;
+	@Schema(description = "업체 아이디")
 	private int companyId;
+	@Schema(description = "등록 일자")
 	private Date registerDate;
 
 	public int getMobileResourceId() {

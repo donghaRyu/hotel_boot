@@ -1,15 +1,23 @@
 package com.alan.mall.shopping.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public class OrderDetailVo extends OrderVo{
-	
+	@Schema(description = "주문 상세정보 아이디")
 	private int orderDetailId = 0;
+	@Schema(description = "주문 아이디")
 	private int orderId = 0;
+	@Schema(description = "상품 아이디")
 	private int productId = 0;
+	@Schema(description = "주문 수량")
 	private int orderDetailQuantity = 0;
+	@Schema(description = "주문 금액")
 	private int orderDetailPrice = 0;
+	@Schema(description = "상품 이름(기본)")
 	private String productNameDefault = "";
 	
 	//multi lang을 위한 alias
+	@Schema(description = "상품 이름")
 	private String productName = "";
 	
 	public int getOrderDetailId() {

@@ -2,19 +2,29 @@ package com.alan.mall.shopping.vo;
 
 import com.alan.cms.common.vo.PageVo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public class CategoryVo extends PageVo{
+	@Schema(description = "카테고리 아이디")
 	private int categoryId = 0;
+	@Schema(description = "업체 아이디")
 	private int companyId = 0;
+	@Schema(description = "업체 이름")
 	private String companyName = "";
-	
 	//multi lang을 위한 alias
+	@Schema(description = "카테고리 이름")
 	private String categoryName = "";
-	
+	@Schema(description = "카테고리 코드")
 	private String categoryCode = "";
+	@Schema(description = "카테고리 이름(기본)")
 	private String categoryNameDefault = "";
+	@Schema(description = "카테고리 이름(한글)")
 	private String categoryNameKo = "";
+	@Schema(description = "카테고리 이름(영어)")
 	private String categoryNameUs = "";
+	@Schema(description = "카테고리 이름(중어)")
 	private String categoryNameCn = "";
+	@Schema(description = "카테고리 이름(일어)")
 	private String categoryNameJp = "";
 	
 	public int getCategoryId() {

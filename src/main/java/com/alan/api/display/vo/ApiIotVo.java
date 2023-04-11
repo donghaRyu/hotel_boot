@@ -1,25 +1,47 @@
 package com.alan.api.display.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "모바일 앱 iot 관련 객체")
 public class ApiIotVo {
 
+	@Schema(description = "iot 아이디")
 	private int iotId;
+	@Schema(description = "iot 상태")
     private String iotStatus;
+	@Schema(description = "iot 이름")
     private String iotName;
+	@Schema(description = "iot 타입 아이디")
     private int iotTypeId;
+	@Schema(description = "iot 타입 코드")
     private String iotTypeCode;
+	@Schema(description = "iot 타입 이름")
     private String iotTypeName;
+	@Schema(description = "iot 타입 속성 이름")
     private String iotTypeAttrCode;
+	@Schema(description = "기본 값")
     private int defaultValue;
+	@Schema(description = "최댓값")
     private int maxValue;
+	@Schema(description = "최솟값")
     private int minValue;
+	@Schema(description = "속성 타입")
     private String attrType;
+	@Schema(description = "iot 컨트롤러 아이디")
     private int iotControllerId;
+	@Schema(description = "컨트롤러 맥주소")
     private String controllerMacAddress;
+	@Schema(description = "컨트롤러 위치")
     private String controllerPosition;
+	@Schema(description = "iot 리시버 아이디")
     private int iotReceiverId;
+	@Schema(description = "리시버 맥주소")
     private String receiverMacAddress;
+	@Schema(description = "리시버 위치")
     private String receiverPosition;
+	@Schema(description = "iot 그룹 코드")
     private String iotGroupCode;
+	@Schema(description = "iot 그룹 아이디")
     private int iotGroupId;
 
 	public int getIotId() {

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 import com.alan.cms.common.vo.PageVo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  * @author 김태경
  * @return none
@@ -14,29 +16,51 @@ import com.alan.cms.common.vo.PageVo;
  * @author user
  *
  */
+@Schema(description = "계정 관련 Vo")
 public class AccountVo extends PageVo {
-
+	@Schema(description = "계정 아이디")
 	private int accountId;
+	@Schema(description = "계정")
 	private String account;
+	@Schema(description = "계정 세션 아이디")
 	private String accountSessionId;
+	@Schema(description = "업체 아이디")
 	private int companyId;
+	@Schema(description = "계정 타입 아이디")
 	private int accountTypeId;
+	@Schema(description = "계정 비밀번호")
 	private String accountPassword;
+	@Schema(description = "새 비밀번호")
 	private String newPassword;
+	@Schema(description = "새 비밀번호 체크")
 	private String newPasswordCheck;
+	@Schema(description = "계정 이름")
 	private String accountName;
+	@Schema(description = "계정 전화번호")
 	private String accountTel;
+	@Schema(description = "계정 이메일")
 	private String accountEmail;
+	@Schema(description = "로그인 ip")
 	private String loginIp;
+	@Schema(description = "로그인 장치 타입")
 	private String loginDeviceType;
+	@Schema(description = "로그인 상태")
 	private String loginStatus;
+	@Schema(description = "엑세스 토큰")
 	private String accessToken;
+	@Schema(description = "서버 ip")
 	private String serverIp;
+	@Schema(description = "언어")
 	private String lang;
+	@Schema(description = "계정 아이디")
 	private String accountTypeCode;
+	@Schema(description = "계정 아이디")
 	private String accountTypeName;
+	@Schema(description = "계정 아이디")
 	private String companyName;
+	@Schema(description = "계정 아이디")
 	private ArrayList<Integer> companyIdList;
+	@Schema(description = "계정 아이디")
 	private int companyTypeId;
 
 	public int getAccountId() {

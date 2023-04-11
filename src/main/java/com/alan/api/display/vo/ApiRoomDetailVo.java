@@ -1,24 +1,43 @@
 package com.alan.api.display.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "모바일 앱 방 상세정보 관련 객체")
 public class ApiRoomDetailVo {
 
+	@Schema(description = "방 아이디")
 	private int roomId;
+	@Schema(description = "업체 아이디")
 	private int companyId;
+	@Schema(description = "방의 건물 타입 아이디")
 	private int roomBuildingTypeId;
+	@Schema(description = "방의 층 타입 아이디")
 	private int roomFloorTypeId;
+	@Schema(description = "방 이름")
 	private String roomName;
+	@Schema(description = "방 타입 아이디")
 	private int roomTypeId;
+	@Schema(description = "방의 고객 등급")
 	private String roomUserGrade;
+	@Schema(description = "방의 고객 지역")
 	private String roomUserRegion;
+	@Schema(description = "방의 고객 이름")
 	private String roomUserName;
+	@Schema(description = "방해금지 요청")
 	private String roomNotiInterruption;
+	@Schema(description = "청소 요청")
 	private String roomNotiCleaning;
+	@Schema(description = "식수 요청")
 	private String roomNotiWater;
+	@Schema(description = "수건 요청")
 	private String roomNotiTowel;
+	@Schema(description = "기타 요청")
 	private String roomNotiEtc;
+	@Schema(description = "체크인")
 	private String roomCheckIn;
-
+	@Schema(description = "방의 건물 타입 이름")
 	private String roomBuildingTypeName;
+	@Schema(description = "방의 층 타입 이름")
 	private String roomFloorTypeName;
 
 	public int getRoomId() {

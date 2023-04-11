@@ -2,17 +2,30 @@ package com.alan.mall.shopping.vo;
 
 import com.alan.cms.common.vo.PageVo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public class OrderVo extends PageVo{
+	@Schema(description = "주문 아이디")
 	private int orderId = 0;
+	@Schema(description = "업체 아이디")
 	private int companyId = 0;
+	@Schema(description = "업체 이름")
 	private String companyName = "";
+	@Schema(description = "방 아이디")
 	private int roomId = 0;
+	@Schema(description = "방 이름")
 	private String roomName = "";
+	@Schema(description = "주문 총 금액")
 	private int orderTotalPrice = 0;
+	@Schema(description = "주문 상태")
 	private String orderStatus = "";
+	@Schema(description = "주문 코드")
 	private String orderCode = "";
+	@Schema(description = "주문 고객")
 	private String orderPerson = "";
+	@Schema(description = "주문 고객 핸드폰 번호")
 	private String orderPhone = "";
+	@Schema(description = "수령 상태")
 	private String receiptStatus = "";
 	public int getOrderId() {
 		return orderId;

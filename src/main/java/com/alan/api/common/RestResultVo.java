@@ -2,6 +2,9 @@ package com.alan.api.common;
 
 import java.util.HashMap;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "restapi 결과값")
 public class RestResultVo {
 
 	private String result;
